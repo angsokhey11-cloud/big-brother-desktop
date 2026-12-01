@@ -50,3 +50,18 @@ assert "workspace.hidden" in signal and "home&&wasHome===false" in signal
 assert "active===document.body||active===document.documentElement" in restore
 assert main.count("QueueWorkspaceFocus();")==2 and "_accountingDialogDepth--;" in main
 print("PASS shared native workspace and dialog focus recovery guards")
+
+# Long accounting confirmations must keep their actions visible and fail closed.
+confirm_case=main.split("case CoreWebView2ScriptDialogKind.Confirm:",1)[1].split("case CoreWebView2ScriptDialogKind.Prompt:",1)[0]
+confirm=main.split("private bool ShowAccountingConfirmation(",1)[1].split("private bool TrySystemPrompt(",1)[0]
+assert "if (ShowAccountingConfirmation(title, message))" in confirm_case
+assert "args.Accept();" in confirm_case and "MessageBox.Show" not in confirm_case
+assert "Owner = this" in confirm and "SizeToContent = SizeToContent.Height" in confirm
+assert "MaxHeight = workArea.Height * 0.85" in confirm
+assert "VerticalScrollBarVisibility = ScrollBarVisibility.Auto" in confirm and "TextWrapping = TextWrapping.Wrap" in confirm
+assert "Grid.SetRow(buttons, 1);" in confirm and "Height = GridLength.Auto" in confirm
+assert "IsCancel = true, IsDefault = true" in confirm and "no.Focus()" in confirm
+assert "no.Click += (_, _) => dialog.DialogResult = false;" in confirm
+assert "yes.Click += (_, _) => dialog.DialogResult = true;" in confirm
+assert "return dialog.ShowDialog() == true;" in confirm and "Topmost" not in confirm
+print("PASS bounded scrollable accounting confirmation and fail-closed decision guards")

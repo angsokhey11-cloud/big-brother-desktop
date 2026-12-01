@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.10
+APPROVED_VERSION=0.3.35
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -181,3 +181,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - PC Invoice History requests ten invoices with products first, then twenty more at a time. Existing all-location view permission is preserved by the dedicated read RPC.
 - All nine shared mobile offline UI routes included in bundled source. Desktop business workflow and device acceptance still require testing.
 - Existing release workflow must pass compilation, bundling and regression guards before publication; no claim of completed CI or production acceptance.
+
+## Approved v0.3.35 — desktop accounting confirmation layout
+
+- User explicitly requested publication to the existing internal development update channel.
+- Long confirmation messages use a bounded, owned WPF dialog with scrollable text and separately visible Yes/No actions. Cancel is the default; existing WebView deferral and accounting authorization remain unchanged.
+- Synchronize assembly, package and regression version checks. Retain all previously approved v0.3.34 module pins; no accounting data, financial logic, schema or mobile changes.
+- Require successful main CI and existing release build, regression and packaging gates before publishing. Actual Windows display/DPI acceptance remains unverified.
