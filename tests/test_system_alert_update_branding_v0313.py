@@ -82,3 +82,13 @@ assert "IsCancel = true" in prompt and "if (dialog.ShowDialog() != true) return 
 assert "cancel.Click += (_, _) => dialog.DialogResult = false;" in prompt
 assert "ok.Click += (_, _) => dialog.DialogResult = true;" in prompt
 print("PASS long text-entry prompts preserve input, visible actions and cancellation")
+ 
+# Staff Salary Stop action must be present in the bundled Master Data frontend.
+salary=(root/"build/web/big-brother-master-data/staff-payment-settings.html").read_text(encoding="utf-8")
+assert 'data-stop-salary=' in salary and 'id="salaryStopDialog"' in salary
+assert 'id="salaryStopMonth" type="month" required' in salary
+assert 'rpc("bb_staff_relation_admin_stop_salary"' in salary
+assert 'p_expected_updated_at:row.updatedAt' in salary and 'p_stop_from:month+"-01"' in salary
+assert 'rpc("bb_staff_relation_admin_delete_salary"' in salary
+assert 'isSalaryStop(r)' in salary and '[SALARY STOP]' in salary
+print("PASS Stop Salary effective-month dialog bundled; Delete retained separately")
