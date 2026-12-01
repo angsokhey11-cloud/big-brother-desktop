@@ -1508,25 +1508,38 @@ internal sealed class MainWindow : Window
         string? initialValue, out string result)
     {
         result = "";
+        var workArea = SystemParameters.WorkArea;
         var dialog = new Window
         {
-            Title = title, Owner = this, Width = 460, Height = 230,
+            Title = title, Owner = this,
+            Width = Math.Min(580, workArea.Width * 0.85),
+            MaxHeight = workArea.Height * 0.85,
+            SizeToContent = SizeToContent.Height,
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false
         };
         var panel = new Grid { Margin = new Thickness(18) };
-        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         panel.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        panel.Children.Add(new TextBlock
+        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        // Keep the full prompt readable without allowing it to cover the input or actions.
+        var scroll = new ScrollViewer
         {
-            Text = message, TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness(0, 0, 0, 10)
-        });
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            MaxHeight = Math.Max(40, Math.Min(460, workArea.Height * 0.85 - 190)),
+            Content = new TextBlock
+            {
+                Text = message, TextWrapping = TextWrapping.Wrap,
+                FontSize = 14, Margin = new Thickness(0, 0, 10, 10)
+            }
+        };
+        panel.Children.Add(scroll);
         var input = new TextBox
         {
-            Text = initialValue ?? "", Height = 32,
+            Text = initialValue ?? "", MinHeight = 34,
+            Margin = new Thickness(0, 10, 0, 14),
             VerticalContentAlignment = VerticalAlignment.Center
         };
         Grid.SetRow(input, 1);
@@ -1538,14 +1551,14 @@ internal sealed class MainWindow : Window
         };
         var cancel = new Button
         {
-            Content = "Cancel", Width = 90, Height = 30,
+            Content = "Cancel", MinWidth = 100, MinHeight = 34,
             Margin = new Thickness(0, 0, 8, 0), IsCancel = true
         };
         cancel.Click += (_, _) => dialog.DialogResult = false;
         row.Children.Add(cancel);
         var ok = new Button
         {
-            Content = "OK", Width = 90, Height = 30, IsDefault = true
+            Content = "OK", MinWidth = 100, MinHeight = 34, IsDefault = true
         };
         ok.Click += (_, _) => dialog.DialogResult = true;
         row.Children.Add(ok);

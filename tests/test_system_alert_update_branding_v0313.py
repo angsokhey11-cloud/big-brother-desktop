@@ -65,3 +65,20 @@ assert "no.Click += (_, _) => dialog.DialogResult = false;" in confirm
 assert "yes.Click += (_, _) => dialog.DialogResult = true;" in confirm
 assert "return dialog.ShowDialog() == true;" in confirm and "Topmost" not in confirm
 print("PASS bounded scrollable accounting confirmation and fail-closed decision guards")
+ 
+# Salary setup deletion uses window.prompt, not window.confirm.
+prompt_case=main.split("case CoreWebView2ScriptDialogKind.Prompt:",1)[1].split("case CoreWebView2ScriptDialogKind.Beforeunload:",1)[0]
+prompt=main.split("private bool TrySystemPrompt(",1)[1].split("private void NavigateWorkspace(",1)[0]
+assert "TrySystemPrompt(title, message, args.DefaultText, out var answer)" in prompt_case
+assert "args.ResultText = answer;" in prompt_case and "args.Accept();" in prompt_case
+assert "Height = 230" not in prompt and "SizeToContent = SizeToContent.Height" in prompt
+assert "Owner = this" in prompt and "MaxHeight = workArea.Height * 0.85" in prompt
+assert "VerticalScrollBarVisibility = ScrollBarVisibility.Auto" in prompt and "TextWrapping = TextWrapping.Wrap" in prompt
+assert "panel.Children.Add(scroll);" in prompt
+assert prompt.count("Height = GridLength.Auto") == 2
+assert "Grid.SetRow(input, 1);" in prompt and "Grid.SetRow(row, 2);" in prompt
+assert "Text = initialValue ??" in prompt and "result = input.Text;" in prompt
+assert "IsCancel = true" in prompt and "if (dialog.ShowDialog() != true) return false;" in prompt
+assert "cancel.Click += (_, _) => dialog.DialogResult = false;" in prompt
+assert "ok.Click += (_, _) => dialog.DialogResult = true;" in prompt
+print("PASS long text-entry prompts preserve input, visible actions and cancellation")

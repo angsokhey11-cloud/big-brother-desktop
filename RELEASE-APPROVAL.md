@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.35
+APPROVED_VERSION=0.3.36
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -188,3 +188,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Long confirmation messages use a bounded, owned WPF dialog with scrollable text and separately visible Yes/No actions. Cancel is the default; existing WebView deferral and accounting authorization remain unchanged.
 - Synchronize assembly, package and regression version checks. Retain all previously approved v0.3.34 module pins; no accounting data, financial logic, schema or mobile changes.
 - Require successful main CI and existing release build, regression and packaging gates before publishing. Actual Windows display/DPI acceptance remains unverified.
+
+## Approved v0.3.36 — salary deletion text-entry prompt layout
+
+- Correct the actual staff salary deletion path: pinned Master Data staff-payment-settings.html invokes window.prompt and requires exact DELETE before its existing RPC. No change to that module or its deletion protections.
+- Replace the native fixed-height prompt with a content-sized bounded dialog, scrollable warning, and independently sized input and action rows. Retain prior confirmation fix and prompt cancellation semantics.
+- Synchronize version guards and package version. Existing development channel only; main CI and release checks required; real Windows layout acceptance pending.
