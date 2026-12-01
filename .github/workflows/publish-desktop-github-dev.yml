@@ -64,15 +64,15 @@ jobs:
           Write-Host "Approved build: $tag"
 
       # Release-specific gate: do not publish before the reviewed main CI succeeds.
-      - name: Verify exact v0.3.35 main development CI succeeded
+      - name: Verify exact v0.3.36 main development CI succeeded
         shell: pwsh
         timeout-minutes: 30
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for ($i=0; $i -lt 120; $i++) {
-            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/46604073853" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne '844b6fda94076ada535b629432b73eb3ed2ddf2c') { throw 'Could not verify approved main build' }
+            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/46615584570" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne '07039ba05a39750c02e4b52294b8567e52088246') { throw 'Could not verify approved main build' }
             if ($run.status -eq 'completed') {
               if ($run.conclusion -ne 'success') { throw "Main development CI did not pass: $($run.conclusion)" }
               Write-Host 'Exact approved main CI succeeded.'
