@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.36
+APPROVED_VERSION=0.3.37
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -194,3 +194,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Correct the actual staff salary deletion path: pinned Master Data staff-payment-settings.html invokes window.prompt and requires exact DELETE before its existing RPC. No change to that module or its deletion protections.
 - Replace the native fixed-height prompt with a content-sized bounded dialog, scrollable warning, and independently sized input and action rows. Retain prior confirmation fix and prompt cancellation semantics.
 - Synchronize version guards and package version. Existing development channel only; main CI and release checks required; real Windows layout acceptance pending.
+
+## Approved v0.3.37 — Stop Salary and active-only salary list
+
+- User requested the Desktop Stop Salary function and a clean list showing only active salary setups.
+- Bundle Master Data revision 1b804fa246e6be7d4a38f62e347d2101ef8e06c2. Select a stop month; preserve existing earnings and advances using the deployed admin-only RPC. Current positive salary rows are selected by effective dates; expired, stopped, zero and scheduled future rows are hidden by default. Optional Show history restores the records for review.
+- All other frontend pins, native dialog corrections, and release safeguards remain unchanged. No new database change in this release. Windows CI, publication and device acceptance must still pass.

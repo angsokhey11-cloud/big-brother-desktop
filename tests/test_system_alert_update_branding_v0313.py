@@ -92,3 +92,12 @@ assert 'p_expected_updated_at:row.updatedAt' in salary and 'p_stop_from:month+"-
 assert 'rpc("bb_staff_relation_admin_delete_salary"' in salary
 assert 'isSalaryStop(r)' in salary and '[SALARY STOP]' in salary
 print("PASS Stop Salary effective-month dialog bundled; Delete retained separately")
+
+# Default view excludes stopped, expired, zero and future salary setups.
+assert 'id="showSalaryHistory"' in salary and 'id="showSalaryHistory" checked' not in salary
+assert 'function isActiveSalary(r,today)' in salary
+assert '!isSalaryStop(r) && num(r.netSalary)>0' in salary
+assert 'from<=today && (!to || to>=today)' in salary
+assert '.filter(r=>showHistory || isActiveSalary(r,today))' in salary
+assert '$("showSalaryHistory").addEventListener("change",renderSalary)' in salary
+print("PASS active-only salary default and optional retained history")
