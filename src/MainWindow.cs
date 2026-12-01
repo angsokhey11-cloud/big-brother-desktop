@@ -1403,9 +1403,7 @@ internal sealed class MainWindow : Window
                         args.Accept();
                         break;
                     case CoreWebView2ScriptDialogKind.Confirm:
-                        if (MessageBox.Show(this, message, title,
-                                MessageBoxButton.YesNo, MessageBoxImage.Question) ==
-                            MessageBoxResult.Yes)
+                        if (ShowAccountingConfirmation(title, message))
                             args.Accept();
                         break;
                     case CoreWebView2ScriptDialogKind.Prompt:
@@ -1442,6 +1440,68 @@ internal sealed class MainWindow : Window
                 }
             }
         }), DispatcherPriority.Normal);
+    }
+
+    // Use a bounded, owned WPF confirmation instead of a native MessageBox.
+    // Long accounting warnings scroll independently of the decision buttons.
+    private bool ShowAccountingConfirmation(string title, string message)
+    {
+        var workArea = SystemParameters.WorkArea;
+        var dialog = new Window
+        {
+            Title = title,
+            Owner = this,
+            Width = Math.Min(560, workArea.Width * 0.85),
+            MaxHeight = workArea.Height * 0.85,
+            SizeToContent = SizeToContent.Height,
+            ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false
+        };
+        var layout = new Grid { Margin = new Thickness(20) };
+        layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var scroll = new ScrollViewer
+        {
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            MaxHeight = Math.Max(48, Math.Min(420, workArea.Height * 0.85 - 140)),
+            Content = new TextBlock
+            {
+                Text = message,
+                TextWrapping = TextWrapping.Wrap,
+                FontSize = 14,
+                Margin = new Thickness(0, 0, 10, 0)
+            }
+        };
+        layout.Children.Add(scroll);
+        var buttons = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(0, 18, 0, 0)
+        };
+        var no = new Button
+        {
+            Content = "No / Cancel", MinWidth = 110, MinHeight = 34,
+            Padding = new Thickness(12, 5, 12, 5),
+            Margin = new Thickness(0, 0, 8, 0),
+            IsCancel = true, IsDefault = true
+        };
+        no.Click += (_, _) => dialog.DialogResult = false;
+        buttons.Children.Add(no);
+        var yes = new Button
+        {
+            Content = "Yes / Confirm", MinWidth = 110, MinHeight = 34,
+            Padding = new Thickness(12, 5, 12, 5)
+        };
+        yes.Click += (_, _) => dialog.DialogResult = true;
+        buttons.Children.Add(yes);
+        Grid.SetRow(buttons, 1);
+        layout.Children.Add(buttons);
+        dialog.Content = layout;
+        dialog.Loaded += (_, _) => no.Focus();
+        return dialog.ShowDialog() == true;
     }
 
     private bool TrySystemPrompt(string title, string message,
