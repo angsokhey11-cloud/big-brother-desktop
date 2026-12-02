@@ -207,3 +207,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin Dashboard revision 6dc26d7e74d7be18da6a2e431c7718fd60f062bb; preserve all other frontend pins, native shell, signing/update identities, and v0.3.37 salary changes.
 - Include Physical Stock Control V2.7: warehouse-specific active and historical reports, report-aware product selection, refresh restoration, compact mobile UI, both closing modes, and standard BIG BROTHER alerts. Shared mobile theme protects button text contrast.
 - Use existing development prerelease channel only. Full bundled-source checks, Windows compilation, and release packaging must succeed before GitHub publication. Actual Windows and Android device acceptance remains pending. No new database migration or accounting write is performed by the build.
+
+- Release retry: synchronize the two remaining browser regression version assertions to 0.3.38. All behavioral checks remain enabled; successful release CI is required.
