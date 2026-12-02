@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.37
+APPROVED_VERSION=0.3.38
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -200,3 +200,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - User requested the Desktop Stop Salary function and a clean list showing only active salary setups.
 - Bundle Master Data revision 1b804fa246e6be7d4a38f62e347d2101ef8e06c2. Select a stop month; preserve existing earnings and advances using the deployed admin-only RPC. Current positive salary rows are selected by effective dates; expired, stopped, zero and scheduled future rows are hidden by default. Optional Show history restores the records for review.
 - All other frontend pins, native dialog corrections, and release safeguards remain unchanged. No new database change in this release. Windows CI, publication and device acceptance must still pass.
+
+## Approved v0.3.38 — Physical Stock Control and shared button contrast
+
+- User confirmed the PWA button contrast fix and explicitly requested publication of the new Physical Stock Control function and fixes to Android and Windows.
+- Pin Dashboard revision 6dc26d7e74d7be18da6a2e431c7718fd60f062bb; preserve all other frontend pins, native shell, signing/update identities, and v0.3.37 salary changes.
+- Include Physical Stock Control V2.7: warehouse-specific active and historical reports, report-aware product selection, refresh restoration, compact mobile UI, both closing modes, and standard BIG BROTHER alerts. Shared mobile theme protects button text contrast.
+- Use existing development prerelease channel only. Full bundled-source checks, Windows compilation, and release packaging must succeed before GitHub publication. Actual Windows and Android device acceptance remains pending. No new database migration or accounting write is performed by the build.
