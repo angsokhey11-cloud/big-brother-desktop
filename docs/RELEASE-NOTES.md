@@ -59,3 +59,10 @@ Not a stable production release; full Cloud authentication and accounting workfl
 - Pin Dashboard revision 6dc26d7e74d7be18da6a2e431c7718fd60f062bb; preserve all other frontend pins, native shell, signing/update identities, and v0.3.37 salary changes.
 - Include Physical Stock Control V2.7: warehouse-specific active and historical reports, report-aware product selection, refresh restoration, compact mobile UI, both closing modes, and standard BIG BROTHER alerts. Shared mobile theme protects button text contrast.
 - Use existing development prerelease channel only. Full bundled-source checks, Windows compilation, and release packaging must succeed before GitHub publication. Actual Windows and Android device acceptance remains pending. No new database migration or accounting write is performed by the build.
+
+
+## Desktop v0.3.39 — Physical Stock Control V2.11
+
+- Updated the installed Physical Stock Control module to match the latest deployed PWA.
+- Positive warehouse opening-product filter, required Stock Out invoice field, invoice sorting, compact product pairs, calendar-selected daily stock preview and day CSV export.
+- Existing development channel and updater preserved. Device acceptance testing remains required.

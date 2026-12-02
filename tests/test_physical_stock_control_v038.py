@@ -10,9 +10,14 @@ js = (p / "physical-stock-control-v2.js").read_text(encoding="utf-8")
 html = (p / "physical-stock-control.html").read_text(encoding="utf-8")
 dashboard = (p / "legacy-dashboard-v3.40.html").read_text(encoding="utf-8")
 assert "https://app.bigbrother.test/big-brother-dashboard/physical-stock-control.html" in dashboard
-assert "physical-stock-control-v2.js?v=2.7" in html
+assert "physical-stock-control-v2.js?v=2.11" in html
 assert "button-contrast" in html
 assert "close_only" in js and "BB_PSC_NAV_V2" in js and "stockOutAvailable" in js
 assert "physical-stock-control" in (p / "supabase-submenu-permissions.js").read_text(encoding="utf-8")
 assert "#bbSystemDialogRoot .bb-dialog-btn-primary" in (p / "bb-system-dialog-v1.js").read_text(encoding="utf-8")
-print("Bundled Physical Stock Control V2.7 routes, permissions, alerts and assets verified")
+css = (p / "physical-stock-control-v2.css").read_text(encoding="utf-8")
+assert "physical-stock-control-v2.css?v=2.11" in html
+for token in ("opening_products", "invoice-number", "compareRecords", "preview-date", "dailyPreviewSummary", "selectedRecords"):
+    assert token in js, f"Missing PSC V2.11 feature: {token}"
+assert ".transaction-product b{flex:none;white-space:nowrap}" in css
+print("Bundled Physical Stock Control V2.11 routes, permissions, alerts and assets verified")

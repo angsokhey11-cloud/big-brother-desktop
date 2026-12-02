@@ -63,19 +63,20 @@ jobs:
           "tag=$tag" >> $env:GITHUB_OUTPUT
           Write-Host "Approved build: $tag"
 
-      # Release-specific gate: do not publish before the reviewed main CI succeeds.
-      - name: Verify exact v0.3.37 main development CI succeeded
+      # Require the exact release commit's main-branch build, never a historical run.
+      - name: Verify exact approved main development CI succeeded
         shell: pwsh
         timeout-minutes: 30
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for ($i=0; $i -lt 120; $i++) {
-            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/46620645641" | ConvertFrom-Json
-            if ($LASTEXITCODE -ne 0 -or $run.head_sha -ne '383cacc854af703fc1957f8fcef5325ad1182590') { throw 'Could not verify approved main build' }
-            if ($run.status -eq 'completed') {
+            $response = gh api "repos/$env:GITHUB_REPOSITORY/actions/workflows/windows-desktop-dev.yml/runs?branch=main&head_sha=$env:GITHUB_SHA&event=push&per_page=20" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0) { throw 'Could not query approved main build' }
+            $run = $response.workflow_runs | Where-Object { $_.head_sha -eq $env:GITHUB_SHA -and $_.head_branch -eq 'main' } | Sort-Object id -Descending | Select-Object -First 1
+            if ($null -ne $run -and $run.status -eq 'completed') {
               if ($run.conclusion -ne 'success') { throw "Main development CI did not pass: $($run.conclusion)" }
-              Write-Host 'Exact approved main CI succeeded.'
+              Write-Host "Exact approved main CI succeeded: $($run.id)"
               exit 0
             }
             Start-Sleep -Seconds 10

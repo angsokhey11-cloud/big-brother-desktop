@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.38
+APPROVED_VERSION=0.3.39
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -209,3 +209,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Use existing development prerelease channel only. Full bundled-source checks, Windows compilation, and release packaging must succeed before GitHub publication. Actual Windows and Android device acceptance remains pending. No new database migration or accounting write is performed by the build.
 
 - Release retry: synchronize the two remaining browser regression version assertions to 0.3.38. All behavioral checks remain enabled; successful release CI is required.
+
+
+## Approved v0.3.39 — Physical Stock Control V2.11
+
+- User explicitly requested the latest Physical Stock Control update on Native APK and Windows App.
+- Pin the exact successfully deployed dashboard commit 2ba4ce43931cde9302393d527e103fc0436bcd4b. Opening product availability, required invoice entry, numeric invoice sorting, compact product display, daily calendar preview and date-scoped CSV export.
+- No changes to the other 31 module pins or native updater identity. No database migration is part of this release.
+- Require successful main development CI for the exact release commit; all existing release checks remain enabled.
