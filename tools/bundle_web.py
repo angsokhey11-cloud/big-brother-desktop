@@ -167,6 +167,15 @@ def bundle() -> None:
             git("-C", str(source), "remote", "add", "origin", f"https://github.com/{owner}/{name}.git")
             git("-C", str(source), "fetch", "--quiet", "--depth=1", "origin", sha)
             git("-C", str(source), "checkout", "--quiet", "--detach", "FETCH_HEAD")
+            # The Sangha user editor is a reviewed single-file update. Do not pull
+            # unrelated Notification Center commits into the installed application.
+            for relative, override_sha in item.get("fileOverrides", {}).items():
+                if name != "big-brother-notification-center" or relative != "staff-assistant-mapping.html":
+                    raise ValueError(f"Unapproved file override: {name}/{relative}")
+                if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
+                    raise ValueError(f"Unpinned file override: {name}/{relative}")
+                git("-C", str(source), "fetch", "--quiet", "--depth=1", "origin", override_sha)
+                git("-C", str(source), "checkout", "FETCH_HEAD", "--", relative)
             for entry in source.rglob("*"):
                 if not entry.is_file() or entry.is_symlink():
                     continue
@@ -231,6 +240,7 @@ def bundle() -> None:
         "assetBytes": bytes_count, "assetHash": digest.hexdigest(),
         "remainingExternalHosts": dict(sorted(hosts.items())),
         "sourceRevisions": {m["name"]: m["sha"] for m in lock["modules"]},
+        "fileOverrides": {m["name"]: m["fileOverrides"] for m in lock["modules"] if m.get("fileOverrides")},
     }
     (ROOT / "build" / "bundle-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Bundled {files} assets from {len(lock['modules'])} pinned repositories ({bytes_count:,} bytes).", flush=True)

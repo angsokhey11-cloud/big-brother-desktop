@@ -66,3 +66,20 @@ assert handler.count("finally{setDirectoryBusy(false,r)}")==2
 assert 'el("rows").inert=state' in review
 assert 'row.expanded=!row.expanded;renderRow(row)' in review
 print("PASS repeat directory save and customer focus guards")
+
+# Sangha per-user shortcut editor is bundled at the existing local route.
+import json
+import re
+import subprocess
+lock = json.loads((root/"config/modules.lock.json").read_text(encoding="utf-8"))
+module = next(m for m in lock["modules"] if m["name"] == "big-brother-notification-center")
+assert module["sha"] == "c636c02e6d5a14fc7a063d239e93815d2693fad2"
+assert module["fileOverrides"]["staff-assistant-mapping.html"] == "0bd3f375d786cdeb6273bdcacef9b89dd27df0f6"
+page = (directory/"big-brother-notification-center/staff-assistant-mapping.html").read_text(encoding="utf-8")
+for marker in ('id="permissionPanel"', 'id="permSave"', 'action:"save_menu_permissions"', 'function effectiveKeys', 'function renderPreview', 'revision:account.updated_at', 'function isBotAdmin'):
+    assert marker in page, "Missing Sangha permission UI: " + marker
+assert "'staff-assistant-mapping': {title:'Private Staff Mapping',path:'/big-brother-notification-center/staff-assistant-mapping.html'}" in code
+assert "/functions/v1/bb-staff-assistant-admin" in page
+script = re.search(r"<script>([\\s\\S]*?)</script>", page).group(1)
+subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=script, encoding="utf-8", check=True)
+print("PASS Sangha permission editor, local route, API and JavaScript syntax")

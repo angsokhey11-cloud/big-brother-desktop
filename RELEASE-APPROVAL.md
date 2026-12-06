@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.39
+APPROVED_VERSION=0.3.40
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -217,3 +217,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin the exact successfully deployed dashboard commit 2ba4ce43931cde9302393d527e103fc0436bcd4b. Opening product availability, required invoice entry, numeric invoice sorting, compact product display, daily calendar preview and date-scoped CSV export.
 - No changes to the other 31 module pins or native updater identity. No database migration is part of this release.
 - Require successful main development CI for the exact release commit; all existing release checks remain enabled.
+
+## Approved v0.3.40 — Sangha user menu permissions
+
+- User verified Sangha permissions in Telegram and requested the same management editor in Windows.
+- Pin only Notification Center staff-assistant-mapping.html to 0bd3f375d786cdeb6273bdcacef9b89dd27df0f6; preserve all 32 existing module base pins, the local tool allowlist and native shell.
+- The existing admin API now allows the exact installed origin https://app.bigbrother.test in addition to the existing Cloud origin; login and admin checks remain mandatory. No schema or accounting data changes in this desktop release.
+- Require exact main Windows CI and release packaging success before publication to the development prerelease channel. Real PC acceptance remains pending.
