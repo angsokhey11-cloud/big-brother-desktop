@@ -80,6 +80,8 @@ for marker in ('id="permissionPanel"', 'id="permSave"', 'action:"save_menu_permi
     assert marker in page, "Missing Sangha permission UI: " + marker
 assert "'staff-assistant-mapping': {title:'Private Staff Mapping',path:'/big-brother-notification-center/staff-assistant-mapping.html'}" in code
 assert "/functions/v1/bb-staff-assistant-admin" in page
-script = re.search(r"<script>([\\s\\S]*?)</script>", page).group(1)
+match = re.search(r"<script>(.*?)</script>", page, re.DOTALL)
+assert match is not None, "Sangha page inline JavaScript missing"
+script = match.group(1)
 subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=script, encoding="utf-8", check=True)
 print("PASS Sangha permission editor, local route, API and JavaScript syntax")
