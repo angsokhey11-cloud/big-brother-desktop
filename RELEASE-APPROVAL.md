@@ -224,3 +224,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin only Notification Center staff-assistant-mapping.html to 0bd3f375d786cdeb6273bdcacef9b89dd27df0f6; preserve all 32 existing module base pins, the local tool allowlist and native shell.
 - The existing admin API now allows the exact installed origin https://app.bigbrother.test in addition to the existing Cloud origin; login and admin checks remain mandatory. No schema or accounting data changes in this desktop release.
 - Require exact main Windows CI and release packaging success before publication to the development prerelease channel. Real PC acceptance remains pending.
+
+- Release retry: corrected the Sangha regression test's multiline inline-script extractor; all permission editor, routing, JavaScript syntax, packaging and exact-commit CI safeguards remain required.

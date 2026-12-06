@@ -72,3 +72,5 @@ Not a stable production release; full Cloud authentication and accounting workfl
 - Add the per-user Sangha shortcut editor, Select All/Clear All and menu preview to the existing Telegram Manager / Private Staff Mapping screen.
 - Use the same live admin-authorized backend and permissions as Cloud. No changes to APP or Serey permissions, existing staff assignments or other accounting modules.
 - Targeted single-file source pin, Windows local-origin compatibility and a bundled-page regression check. Existing development updater remains unchanged.
+
+- Release retry: corrected the Sangha regression test's multiline inline-script extractor; all permission editor, routing, JavaScript syntax, packaging and exact-commit CI safeguards remain required.
