@@ -74,7 +74,7 @@ import subprocess
 lock = json.loads((root/"config/modules.lock.json").read_text(encoding="utf-8"))
 module = next(m for m in lock["modules"] if m["name"] == "big-brother-notification-center")
 assert module["sha"] == "c636c02e6d5a14fc7a063d239e93815d2693fad2"
-assert module["fileOverrides"]["staff-assistant-mapping.html"] == "0bd3f375d786cdeb6273bdcacef9b89dd27df0f6"
+assert module["fileOverrides"]["staff-assistant-mapping.html"] == "b9ee33eaae5f5ef10cdfbf940d4508510daa2969"
 page = (directory/"big-brother-notification-center/staff-assistant-mapping.html").read_text(encoding="utf-8")
 for marker in ('id="permissionPanel"', 'id="permSave"', 'action:"save_menu_permissions"', 'function effectiveKeys', 'function renderPreview', 'revision:account.updated_at', 'function isBotAdmin'):
     assert marker in page, "Missing Sangha permission UI: " + marker
@@ -85,3 +85,12 @@ assert match is not None, "Sangha page inline JavaScript missing"
 script = match.group(1)
 subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=script, encoding="utf-8", check=True)
 print("PASS Sangha permission editor, local route, API and JavaScript syntax")
+
+# Explicit shortcut delegation: old Admin-only labels and disabled choices must not return.
+assert 'function eligibleKeys(account){return SHORTCUTS;}' in page
+assert 'const disabled=false;' in page
+assert '(Admin only)' not in page
+assert 'No Telegram or APP Admin promotion is required.' in page
+assert 'id="permAll">Select All</button>' in page
+assert 'account.menu_keys===null?SHORTCUTS.filter(x=>!x[2]||isBotAdmin(account))' in page, "Legacy access must not be expanded"
+print("PASS all thirteen Sangha shortcuts selectable; legacy defaults preserved")

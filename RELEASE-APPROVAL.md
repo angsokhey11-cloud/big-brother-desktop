@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.40
+APPROVED_VERSION=0.3.41
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -226,3 +226,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Require exact main Windows CI and release packaging success before publication to the development prerelease channel. Real PC acceptance remains pending.
 
 - Release retry: corrected the Sangha regression test's multiline inline-script extractor; all permission editor, routing, JavaScript syntax, packaging and exact-commit CI safeguards remain required.
+
+## Approved v0.3.41 — Sangha manual shortcut delegation
+
+- User explicitly requested delivery to the Windows development update channel.
+- Pin only Notification Center staff-assistant-mapping.html to b9ee33eaae5f5ef10cdfbf940d4508510daa2969. All 32 base module pins and native shell remain unchanged.
+- All thirteen shortcuts are selectable for verified staff; explicit saved permissions control access without Telegram or APP administrator promotion. Legacy unsaved access stays unchanged. Existing admin-only permission management, bank payment approval, and group-review authorization remain separate.
+- This package makes no database changes and does not alter any staff permissions. Main CI must pass for the exact commit before the existing publishing workflow can publish; real Windows and Telegram acceptance remains pending.
