@@ -238,7 +238,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## v0.3.42 — Desktop Batch Selling Tracker invoice product column
 
 - User requested desktop browser and Windows app only; mobile layout and mobile RPC remain unchanged.
-- Pin only Batch Selling Tracker to 5a749a3d70173a278eb949e301f7eb8623d6b530 (index.html change only).
-- Show original invoice product name and recorded unit price, maximum five entries per logical line, wrapping additional entries. No changes to invoice amounts, stock transactions, payments, permissions or mobile entry points.
+- Pin only Batch Selling Tracker to ea2d87d1ed6e1b965ba2c21e9fecb1e7397e5a29 (desktop index.html feature plus tracked SQL source; mobile files unchanged).
+- Show original invoice product name (quantity × recorded unit price), maximum five entries per logical line, wrapping additional entries. No changes to invoice amounts, stock transactions, payments, permissions or mobile entry points.
 - The cloud read-only desktop RPC was checked against the selected batch; 78 invoices had saved products and 90 priced lines. Older local databases without this RPC show price unavailable rather than a fabricated price. No SQL is run by this installer.
 - Require successful exact-main Windows CI and release packaging before any development prerelease; real-PC acceptance remains pending.
+
+- Correct the regression runner to pass UTF-8 to Node on Windows; retain all validation guards.
