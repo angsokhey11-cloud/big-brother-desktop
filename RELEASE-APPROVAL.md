@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.42
+APPROVED_VERSION=0.3.43
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -244,3 +244,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Require successful exact-main Windows CI and release packaging before any development prerelease; real-PC acceptance remains pending.
 
 - Correct the regression runner to pass UTF-8 to Node on Windows; retain all validation guards.
+
+
+## v0.3.43 — Receive Payment original invoice date
+
+- User requested original invoice date in the All Receivable single-payment header, separate from payment date.
+- Pin A/R to 7ac90a2ed229fed7186fae7dc24f01e39ca2d35f; only the legacy page header changes among shipped files. The intervening local-only SQL is excluded by the existing bundler. No migration or payment logic changes.
+- Staff Direct Request header remains unchanged. Date format and missing date are tested. Exact main CI required before development-channel publication; real-PC acceptance pending.
