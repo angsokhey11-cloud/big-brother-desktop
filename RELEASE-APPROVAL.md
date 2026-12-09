@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.41
+APPROVED_VERSION=0.3.42
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -233,3 +233,12 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin only Notification Center staff-assistant-mapping.html to b9ee33eaae5f5ef10cdfbf940d4508510daa2969. All 32 base module pins and native shell remain unchanged.
 - All thirteen shortcuts are selectable for verified staff; explicit saved permissions control access without Telegram or APP administrator promotion. Legacy unsaved access stays unchanged. Existing admin-only permission management, bank payment approval, and group-review authorization remain separate.
 - This package makes no database changes and does not alter any staff permissions. Main CI must pass for the exact commit before the existing publishing workflow can publish; real Windows and Telegram acceptance remains pending.
+
+
+## v0.3.42 — Desktop Batch Selling Tracker invoice product column
+
+- User requested desktop browser and Windows app only; mobile layout and mobile RPC remain unchanged.
+- Pin only Batch Selling Tracker to 5a749a3d70173a278eb949e301f7eb8623d6b530 (index.html change only).
+- Show original invoice product name and recorded unit price, maximum five entries per logical line, wrapping additional entries. No changes to invoice amounts, stock transactions, payments, permissions or mobile entry points.
+- The cloud read-only desktop RPC was checked against the selected batch; 78 invoices had saved products and 90 priced lines. Older local databases without this RPC show price unavailable rather than a fabricated price. No SQL is run by this installer.
+- Require successful exact-main Windows CI and release packaging before any development prerelease; real-PC acceptance remains pending.
