@@ -267,3 +267,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Cloud adds one read-only customer search RPC with current module/location authorization and no anonymous grants. No accounting rows or payment calculations changed. Existing Local Brain installations can use the explicit legacy search fallback if the new endpoint is missing.
 - Batch list and save controls retain backend authorization. Existing A/R selected invoices stay mounted; close or successful approval refreshes balances without automatic payment posting.
 - Require exact main Windows CI and publication checks. Real-PC signed-in acceptance pending; internal dev prerelease only.
+
+- Correct the prior cache-version regression assertion and align the bundled mobile entry loader with Location V2. Updated invoice module pin: ab7d585908cc2fbad2a61b0ef108f3523b6e8afb. All batch-restoration behavior checks remain enforced.
