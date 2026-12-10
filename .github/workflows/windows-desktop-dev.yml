@@ -148,9 +148,9 @@ jobs:
         run: |
           Push-Location build/web/big-brother-dashboard
           try {
-            node tests/tracker-parent-permission.cjs
+            node ../../../tests/tracker-parent-permission.cjs
             if ($LASTEXITCODE -ne 0) { throw 'Tracker permission regression' }
-            node tests/sales-section-visibility.cjs
+            node ../../../tests/sales-section-visibility.cjs
             if ($LASTEXITCODE -ne 0) { throw 'Empty section visibility regression' }
           } finally { Pop-Location }
 
