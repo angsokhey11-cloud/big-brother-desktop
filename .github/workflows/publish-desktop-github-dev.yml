@@ -192,6 +192,14 @@ jobs:
           python tests/test_bank_khqr_stand_bundled_v0315.py
           if ($LASTEXITCODE -ne 0) { throw "Bank Review STAND-identifier safeguard regression failed" }
 
+      - name: Verify bundled Invoice Location V2 and embedded A/R allocation
+        shell: pwsh
+        run: |
+          node tests/invoice-location-v0345.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Invoice location regression' }
+          node tests/embedded-allocation-v0345.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded A/R allocation regression' }
+
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
         run: node tests/desktop-invoice-range-v0344.cjs

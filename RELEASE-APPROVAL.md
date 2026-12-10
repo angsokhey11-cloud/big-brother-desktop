@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.44
+APPROVED_VERSION=0.3.45
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -258,3 +258,12 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - User approved Windows delivery of the desktop invoice-range update. Pin the invoice generator to bfd5f6563d9368029b622374c4c456ad14b4ae3e, an isolated snapshot of the previously installed revision plus only the tested range helper and loader change; do not implicitly enable the unrelated newer invoice PNG archive workflow.
 - Convert old saved positional skip values using their saved bounds; accept exact in-range invoice numbers only, deduplicate, and highlight invalid entries. Retain invoice sequence and completion guards.
 - Require exact-main Windows CI and release packaging before publication. No database changes, no mobile changes, no other module pins. Real-PC acceptance pending.
+
+
+## v0.3.45 — Invoice Location Control V2 and in-app A/R allocation
+
+- Owner approved the four discussed changes: assigned batch locations, location-first customer search with explicit other-location action, PP-01 Direct Sale default subject to assigned access, and Bank History allocation within the existing A/R modal.
+- Pin Invoice Generator to d5cd44a341a026ffd538400e39829c3ce0a0ecc4 (isolated from unrelated PNG archiving) and A/R to 77dbc12030ebca0379d55089dd87caa9256a4871; preserve remaining 30 module revisions and existing bank-history approval RPCs.
+- Cloud adds one read-only customer search RPC with current module/location authorization and no anonymous grants. No accounting rows or payment calculations changed. Existing Local Brain installations can use the explicit legacy search fallback if the new endpoint is missing.
+- Batch list and save controls retain backend authorization. Existing A/R selected invoices stay mounted; close or successful approval refreshes balances without automatic payment posting.
+- Require exact main Windows CI and publication checks. Real-PC signed-in acceptance pending; internal dev prerelease only.
