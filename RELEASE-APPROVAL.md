@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.45
+APPROVED_VERSION=0.3.46
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -269,3 +269,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Require exact main Windows CI and publication checks. Real-PC signed-in acceptance pending; internal dev prerelease only.
 
 - Correct the prior cache-version regression assertion and align the bundled mobile entry loader with Location V2. Updated invoice module pin: ab7d585908cc2fbad2a61b0ef108f3523b6e8afb. All batch-restoration behavior checks remain enforced.
+
+
+## v0.3.46 — Sales Support permission-aware sidebar
+
+- Owner approved Windows delivery of the two deployed dashboard fixes. Pin dashboard to 83f86179340532b619cb560f2f8d12af6449153a, an isolated snapshot of the prior installed dashboard with only the tracker-parent and empty-section changes; other 31 module revisions remain unchanged.
+- Preserve the existing permission checks, route restoration and collapsible sections. No new grants or database changes. Verify tracker-only access, denied siblings and dynamic section visibility in the actual bundled dashboard.
+- Require exact-main Windows CI and publication checks. Real-PC acceptance pending.

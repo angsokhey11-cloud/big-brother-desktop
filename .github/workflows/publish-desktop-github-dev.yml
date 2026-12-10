@@ -192,6 +192,17 @@ jobs:
           python tests/test_bank_khqr_stand_bundled_v0315.py
           if ($LASTEXITCODE -ne 0) { throw "Bank Review STAND-identifier safeguard regression failed" }
 
+      - name: Verify bundled Sales Support tracker-only access and section visibility
+        shell: pwsh
+        run: |
+          Push-Location build/web/big-brother-dashboard
+          try {
+            node tests/tracker-parent-permission.cjs
+            if ($LASTEXITCODE -ne 0) { throw 'Tracker permission regression' }
+            node tests/sales-section-visibility.cjs
+            if ($LASTEXITCODE -ne 0) { throw 'Empty section visibility regression' }
+          } finally { Pop-Location }
+
       - name: Verify bundled Invoice Location V2 and embedded A/R allocation
         shell: pwsh
         run: |
