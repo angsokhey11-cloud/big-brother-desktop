@@ -162,6 +162,16 @@ jobs:
           node tests/embedded-allocation-v0345.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Embedded A/R allocation regression' }
 
+      - name: Verify bundled Bank Assistant ledger and 30-row Invoice History
+        shell: pwsh
+        run: |
+          node tests/bank-assistant-ledger-v0347.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Bank Assistant ledger regression' }
+          node tests/desktop-history-buffer-v0347.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop history buffer regression' }
+          node tests/desktop-ledger-history-routes-v0347.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop ledger and history routes regression' }
+
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
         run: node tests/desktop-invoice-range-v0344.cjs
@@ -229,7 +239,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          vpk pack --packId BigBrother.Desktop --packVersion 0.3.46 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
+          vpk pack --packId BigBrother.Desktop --packVersion 0.3.47 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
           if ($LASTEXITCODE -ne 0) { throw "Windows Setup.exe packaging failed" }
           $setup = Get-ChildItem releases -Filter '*Setup.exe'
           if (-not $setup) { throw "No Windows Setup.exe produced" }

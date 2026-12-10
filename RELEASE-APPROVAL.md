@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.46
+APPROVED_VERSION=0.3.47
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -276,3 +276,13 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Owner approved Windows delivery of the two deployed dashboard fixes. Pin dashboard to 83f86179340532b619cb560f2f8d12af6449153a, an isolated snapshot of the prior installed dashboard with only the tracker-parent and empty-section changes; other 31 module revisions remain unchanged.
 - Preserve the existing permission checks, route restoration and collapsible sections. No new grants or database changes. Verify tracker-only access, denied siblings and dynamic section visibility in the actual bundled dashboard.
 - Require exact-main Windows CI and publication checks. Real-PC acceptance pending.
+
+
+## Approved v0.3.47 — Bank Assistant ledger and Invoice History buffer
+
+- User requested both confirmed working web updates in the installed Windows app.
+- Pin only A/R and Invoice History to the exact reviewed source commits. Retain other 30 modules and existing native shell, updater identity and browser profile.
+- Bank Assistant: numbered expandable customers, location/name filtering, oldest received dates first, separate currency totals, existing pending payment review.
+- Invoice History: first 30 with details, one full background snapshot, local 30-row reveal and immediate filters. Existing scope-specific read RPC and revision checks retained.
+- No database migrations, accounting writes or new staff rollout in Desktop packaging. Existing Cloud snapshot RPC already deployed.
+- Publication conditional on exact main Windows CI and existing release workflow validation. Real Windows acceptance test remains required. Unsigned internal development prerelease only.

@@ -74,3 +74,10 @@ Not a stable production release; full Cloud authentication and accounting workfl
 - Targeted single-file source pin, Windows local-origin compatibility and a bundled-page regression check. Existing development updater remains unchanged.
 
 - Release retry: corrected the Sangha regression test's multiline inline-script extractor; all permission editor, routing, JavaScript syntax, packaging and exact-commit CI safeguards remain required.
+
+
+## Desktop v0.3.47 — Bank Assistant V2 and Invoice History V3
+
+- Numbered customer bank ledger with expandable transaction rows and local filters.
+- Latest 30 invoices first, full background snapshot, local scrolling and immediate filters.
+- Only the two pinned accounting modules updated; existing financial approval rules and native features retained.
