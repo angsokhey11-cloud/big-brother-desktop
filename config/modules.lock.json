@@ -6,7 +6,7 @@
   "modules": [
     {
       "name": "big-brother-invoice-generator",
-      "sha": "d4bd888868f5e479072f616efda8ac7778d2cc9d"
+      "sha": "bfd5f6563d9368029b622374c4c456ad14b4ae3e"
     },
     {
       "name": "big-brother-invoice-reversal",

@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.43
+APPROVED_VERSION=0.3.44
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -251,3 +251,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - User requested original invoice date in the All Receivable single-payment header, separate from payment date.
 - Pin A/R to 7ac90a2ed229fed7186fae7dc24f01e39ca2d35f; only the legacy page header changes among shipped files. The intervening local-only SQL is excluded by the existing bundler. No migration or payment logic changes.
 - Staff Direct Request header remains unchanged. Date format and missing date are tested. Exact main CI required before development-channel publication; real-PC acceptance pending.
+
+
+## v0.3.44 — Exact invoice numbers in Skip field
+
+- User approved Windows delivery of the desktop invoice-range update. Pin the invoice generator to bfd5f6563d9368029b622374c4c456ad14b4ae3e, an isolated snapshot of the previously installed revision plus only the tested range helper and loader change; do not implicitly enable the unrelated newer invoice PNG archive workflow.
+- Convert old saved positional skip values using their saved bounds; accept exact in-range invoice numbers only, deduplicate, and highlight invalid entries. Retain invoice sequence and completion guards.
+- Require exact-main Windows CI and release packaging before publication. No database changes, no mobile changes, no other module pins. Real-PC acceptance pending.

@@ -192,6 +192,10 @@ jobs:
           python tests/test_bank_khqr_stand_bundled_v0315.py
           if ($LASTEXITCODE -ne 0) { throw "Bank Review STAND-identifier safeguard regression failed" }
 
+      - name: Verify bundled exact invoice skip numbers and saved migration
+        shell: pwsh
+        run: node tests/desktop-invoice-range-v0344.cjs
+
       - name: Guard audited A/R bank payment reversal UI
         shell: pwsh
         run: |
