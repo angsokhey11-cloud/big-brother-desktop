@@ -7,6 +7,7 @@ on:
     branches: [desktop-release]
     paths:
       - 'src/**'
+      - 'tests/**'
       - 'tools/**'
       - 'config/**'
       - '.github/workflows/publish-desktop-github-dev.yml'
@@ -229,7 +230,11 @@ jobs:
         shell: pwsh
         run: |
           python tests/test_ar_bank_payment_reversal_v0316.py
-          if ($LASTEXITCODE -ne 0) { throw "A/R payment reversal bundle regression" }
+          if ($LASTEXITCODE -ne 0) { throw 'A/R payment reversal bundle regression' }
+          python tests/test_batch_tracker_desktop_products_v0342.py
+          if ($LASTEXITCODE -ne 0) { throw 'Batch tracker product regression' }
+          python tests/test_ar_receive_invoice_date_v0343.py
+          if ($LASTEXITCODE -ne 0) { throw 'A/R receive invoice date regression' }
 
       - name: Generate BIG BROTHER Windows icon
         shell: pwsh
