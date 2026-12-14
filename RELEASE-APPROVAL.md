@@ -294,3 +294,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin the reviewed A/R module a11f6325995d91f1c508656cdccff16146e18ad6 only; includes prior Khmer OS System Excel export fix. Other module pins unchanged.
 - Both currency directions, manual actual exchange rate when not preapproved, original receipt currency/date and wallet balance retained; server enforces permission and balance. Batch payment behavior unchanged.
 - Cloud module FX checks passed (49340243320). Exact main Windows CI and package checks are required by existing publish gate; real device and live payment acceptance remain pending. Internal development prerelease only; no data mutation or new database migration in package.
+
+- Publication retry: update the three hard-coded version assertions to 0.3.48 (all existing behavioral and release guards retained); advance only the A/R pin to abd8c4d249e2658fa9a33399adaeaeeae32aebed to include its tested small-remainder preview. No change to original payment records. Exact retry main CI must pass before publication.

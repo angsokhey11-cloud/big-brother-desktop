@@ -12,3 +12,10 @@ assert.equal(q({currency:'KHR',remaining_amount:89000,approved_exchange_rate:1},
 assert.ok(src.includes('d.exchangeRate=Number(rate)'));
 assert.ok(!src.includes('x.invoice_currency===item.currency'));
 console.log('PASS: both FX directions, manual rate required, approved rate retained, insufficient funds blocked');
+
+const rounding=(currency,remaining,amount)=>q({currency,remaining_amount:remaining,approved_exchange_rate:1},currency,1,amount).roundingCandidate;
+assert.equal(rounding('KHR',10499,10000),499);
+assert.equal(rounding('KHR',10500,10000),0);
+assert.ok(Math.abs(rounding('USD',10.09,10)-0.09)<1e-8);
+assert.equal(rounding('USD',10.10,10),0);
+console.log('PASS wallet remainder preview boundaries');
