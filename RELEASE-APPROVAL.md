@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.47
+APPROVED_VERSION=0.3.48
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -286,3 +286,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Invoice History: first 30 with details, one full background snapshot, local 30-row reveal and immediate filters. Existing scope-specific read RPC and revision checks retained.
 - No database migrations, accounting writes or new staff rollout in Desktop packaging. Existing Cloud snapshot RPC already deployed.
 - Publication conditional on exact main Windows CI and existing release workflow validation. Real Windows acceptance test remains required. Unsigned internal development prerelease only.
+
+
+## Approved v0.3.48 — Cross-currency A/R wallet
+
+- User requested the existing cloud Receive Payment wallet update in native Windows and Android online app.
+- Pin the reviewed A/R module a11f6325995d91f1c508656cdccff16146e18ad6 only; includes prior Khmer OS System Excel export fix. Other module pins unchanged.
+- Both currency directions, manual actual exchange rate when not preapproved, original receipt currency/date and wallet balance retained; server enforces permission and balance. Batch payment behavior unchanged.
+- Cloud module FX checks passed (49340243320). Exact main Windows CI and package checks are required by existing publish gate; real device and live payment acceptance remain pending. Internal development prerelease only; no data mutation or new database migration in package.
