@@ -99,7 +99,66 @@ internal static class UpdateService
             status("Checking for BIG BROTHER Desktop updates…");
             checking = new UpdateTruckDialog(owner, "Checking for updates…", "Finding the latest application version");
             checking.Show();
-            var update = await manager.CheckForUpdatesAsync();
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            UpdateInfo? update;
+            if (localUpdateFolder is not null)
+            {
+                update = await manager.CheckForUpdatesAsync();
+            }
+            else
+            {
+                // Pending downloads were handled before any network access.
+                var hint = await FastUpdateDiscovery.ReadAsync();
+                Version.TryParse(manager.CurrentVersion?.ToString(), out var installed);
+                if (hint is { } h && installed is not null &&
+                    h.Version == installed && FastUpdateDiscovery.IsCurrentHintFresh(h.Version, h.Published))
+                {
+                    update = null;
+                    FastUpdateDiscovery.Log("fast current", timer.ElapsedMilliseconds);
+                }
+                else
+                {
+                    update = null;
+                    if (hint is { } next && installed is not null && next.Version > installed)
+                    {
+                        try
+                        {
+                            // Fixed repository and canonical version-derived tag only.
+                            var direct = new UpdateManager(new SimpleWebSource(
+                                GithubReleaseRepository + "/releases/download/desktop-dev-v" + next.Version + "/"));
+                            var candidate = await direct.CheckForUpdatesAsync().WaitAsync(TimeSpan.FromSeconds(8));
+                            if (candidate is not null &&
+                                candidate.TargetFullRelease.Version.ToString() == next.Version.ToString())
+                            {
+                                manager = direct;
+                                update = candidate;
+                                FastUpdateDiscovery.Log("direct release verified", timer.ElapsedMilliseconds);
+                            }
+                        }
+                        catch (Exception error)
+                        {
+                            FastUpdateDiscovery.Log("direct feed unavailable " + error.GetType().Name, timer.ElapsedMilliseconds);
+                        }
+                    }
+                    if (update is null)
+                    {
+                        status("Checking original BIG BROTHER release service…");
+                        // Bound the read-only discovery wait; never allow a late result
+                        // to prompt or install. Download itself retains Velopack's normal flow.
+                        try
+                        {
+                            update = await manager.CheckForUpdatesAsync().WaitAsync(TimeSpan.FromSeconds(15));
+                            if (update is null && installed is not null) FastUpdateDiscovery.RecordCurrent(installed);
+                            FastUpdateDiscovery.Log("original release check", timer.ElapsedMilliseconds);
+                        }
+                        catch (Exception error)
+                        {
+                            FastUpdateDiscovery.Log("original check unavailable " + error.GetType().Name, timer.ElapsedMilliseconds);
+                            throw;
+                        }
+                    }
+                }
+            }
             if (update == null)
             {
                 status("BIG BROTHER Desktop is up to date");
