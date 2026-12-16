@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.49: personal invoice and customer A/R workspaces, keyboard product list. -->
-    <Version>0.3.49</Version>
+    <!-- v0.3.50: responsive accounting and native browser docking. -->
+    <Version>0.3.50</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

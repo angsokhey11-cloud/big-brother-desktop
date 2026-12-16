@@ -459,6 +459,7 @@ internal sealed class MainWindow : Window
         // the normal Windows title bar.
         Content = _body;
         _body.ClipToBounds = true;
+        _body.SizeChanged += (_, _) => _globalBrowser.Position();
 
         _workspaceView.DefaultBackgroundColor = System.Drawing.Color.White;
         _body.Children.Add(_workspaceView);

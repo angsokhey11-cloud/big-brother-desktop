@@ -34,6 +34,19 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
     private Window? _browserWindow;
     private Window? _dialog;
     private readonly Grid _layout = new();
+    private readonly Grid _dockHost = new();
+    private readonly Thumb _dockDivider = new()
+    {
+        Background = Paint("#8caed2"),
+        Visibility = Visibility.Collapsed,
+        ToolTip = "Drag to resize the browser and accounting workspace"
+    };
+    private const double DockEdge = 48;
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct NativePoint { public int X; public int Y; }
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool GetCursorPos(out NativePoint point);
     private readonly Grid _content = new();
     private readonly Border _home = new();
     private readonly StackPanel _tabButtons = new() { Orientation = Orientation.Horizontal };
@@ -169,12 +182,20 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
             ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false,
             ShowActivated = false, Topmost = false
         };
+        _dockHost.Children.Add(_layout);
+        _dockHost.Children.Add(_dockDivider);
+        _dockDivider.DragDelta += (_, _) => ResizeDock();
+        _dockDivider.DragCompleted += (_, _) =>
+        {
+            if (_dockDivider.IsMouseCaptured) _dockDivider.ReleaseMouseCapture();
+            SettingsStore.Save(_settings);
+        };
         _browserWindow = new Window
         {
             // Owned, non-topmost tool window: normal Windows z-order keeps
             // it with accounting, behind other apps, without focus-loss hiding.
             Owner = _owner, Title = "BIG BROTHER Browser",
-            Content = _layout,
+            Content = _dockHost,
             Width = _settings.PanelWidth > 0 ? _settings.PanelWidth : 740,
             Height = _settings.PanelHeight > 0 ? _settings.PanelHeight : 540,
             Background = Brushes.White, WindowStyle = WindowStyle.None,
@@ -269,15 +290,18 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
             Background = Brushes.Transparent,
             Padding = new Thickness(12, 0, 0, 0),
             Cursor = Cursors.SizeAll,
-            ToolTip = "Hold and drag here to move this browser",
+            ToolTip = "Drag to any workspace edge to dock, or away from an edge to float",
             Child = Label("⋮⋮", 19, "#d8e8fa", true)
         };
         drag.MouseLeftButtonDown += (_, e) =>
         {
             if (e.LeftButton != MouseButtonState.Pressed || _browserWindow is null) return;
+            UndockForDrag();
             try { _browserWindow.DragMove(); }
-            catch (InvalidOperationException) { /* released between events */ }
+            catch (InvalidOperationException) { /* released between events */ return; }
             RememberBounds();
+            SnapAfterDrag();
+            Position();
         };
         title.Children.Add(drag);
 
@@ -731,8 +755,12 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         _bubbleWindow.Left = origin.X + Math.Min(182, Math.Max(8, _owner.ActualWidth - 70));
         _bubbleWindow.Top = origin.Y + 25;
         MigratePosition();
-        var width = Math.Clamp(_browserWindow.Width, 390, Math.Max(390, _owner.ActualWidth - 12));
-        var height = Math.Clamp(_browserWindow.Height, 260, Math.Max(260, _owner.ActualHeight - 12));
+        if (_panelOpen && TryPositionDock()) return;
+        ClearDockInsets();
+        var width = Math.Clamp(IsDocked ? _settings.PanelWidth : _browserWindow.Width,
+            390, Math.Max(390, _owner.ActualWidth - 16));
+        var height = Math.Clamp(IsDocked ? _settings.PanelHeight : _browserWindow.Height,
+            260, Math.Max(260, _owner.ActualHeight - 16));
         _browserWindow.Width = width;
         _browserWindow.Height = height;
         var preferredX = _settings.PanelX >= 0 ? _settings.PanelX :
@@ -744,9 +772,148 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
             Math.Max(8, _owner.ActualHeight - height - 8));
     }
 
+    private bool IsDocked => _settings.BrowserDockSide is "left" or "right" or "top" or "bottom";
+
+    private Grid? AccountingBody => _owner.Content as Grid;
+    private WebView2? AccountingView => AccountingBody?.Children.OfType<WebView2>().FirstOrDefault();
+
+    private static Point ScreenOrigin(FrameworkElement element)
+    {
+        var screen = element.PointToScreen(new Point(0, 0));
+        var transform = PresentationSource.FromVisual(element)?
+            .CompositionTarget?.TransformFromDevice ?? Matrix.Identity;
+        return transform.Transform(screen);
+    }
+
+    private bool TryPositionDock()
+    {
+        var body = AccountingBody;
+        var view = AccountingView;
+        var window = _browserWindow;
+        if (!IsDocked || body is null || view is null || window is null ||
+            body.ActualWidth < 750 || body.ActualHeight < 480) return false;
+        var side = _settings.BrowserDockSide;
+        var horizontal = side is "left" or "right";
+        var span = horizontal ? body.ActualWidth : body.ActualHeight;
+        var minimum = horizontal ? 390d : 260d;
+        var reserve = horizontal ? 360d : 220d;
+        var fraction = double.IsFinite(_settings.BrowserDockFraction)
+            ? _settings.BrowserDockFraction : 0.40;
+        var extent = Math.Clamp(span * fraction, minimum, span - reserve);
+        var origin = ScreenOrigin(body);
+        var inset = side switch
+        {
+            "left" => new Thickness(extent, 0, 0, 0),
+            "right" => new Thickness(0, 0, extent, 0),
+            "top" => new Thickness(0, extent, 0, 0),
+            _ => new Thickness(0, 0, 0, extent)
+        };
+        view.Margin = inset;
+        window.Width = horizontal ? extent : body.ActualWidth;
+        window.Height = horizontal ? body.ActualHeight : extent;
+        window.Left = origin.X + (side == "right" ? body.ActualWidth - extent : 0);
+        window.Top = origin.Y + (side == "bottom" ? body.ActualHeight - extent : 0);
+        const double grip = 8;
+        _layout.Margin = side switch
+        {
+            "left" => new Thickness(0, 0, grip, 0),
+            "right" => new Thickness(grip, 0, 0, 0),
+            "top" => new Thickness(0, 0, 0, grip),
+            _ => new Thickness(0, grip, 0, 0)
+        };
+        _dockDivider.HorizontalAlignment = side == "left" ? HorizontalAlignment.Right
+            : side == "right" ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
+        _dockDivider.VerticalAlignment = side == "top" ? VerticalAlignment.Bottom
+            : side == "bottom" ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+        _dockDivider.Width = horizontal ? grip : double.NaN;
+        _dockDivider.Height = horizontal ? double.NaN : grip;
+        _dockDivider.Cursor = horizontal ? Cursors.SizeWE : Cursors.SizeNS;
+        _dockDivider.Visibility = Visibility.Visible;
+        if (_resizeGrip is not null) _resizeGrip.Visibility = Visibility.Collapsed;
+        return true;
+    }
+
+    private void ClearDockInsets()
+    {
+        if (AccountingView is { } view) view.Margin = new Thickness(0);
+        _layout.Margin = new Thickness(0);
+        _dockDivider.Visibility = Visibility.Collapsed;
+        if (_resizeGrip is not null) _resizeGrip.Visibility = Visibility.Visible;
+    }
+
+    private void ResizeDock()
+    {
+        var body = AccountingBody;
+        var window = _browserWindow;
+        if (!IsDocked || body is null || window is null) return;
+        var side = _settings.BrowserDockSide;
+        var horizontal = side is "left" or "right";
+        var span = horizontal ? body.ActualWidth : body.ActualHeight;
+        if (span <= 0) return;
+        if (CursorInBody() is not { } cursor) return;
+        var extent = side switch
+        {
+            "left" => cursor.X + 4,
+            "right" => span - cursor.X + 4,
+            "top" => cursor.Y + 4,
+            _ => span - cursor.Y + 4
+        };
+        _settings.BrowserDockFraction = Math.Clamp(extent / span, 0.1, 0.9);
+        Position();
+    }
+
+    private Point? CursorInBody()
+    {
+        var body = AccountingBody;
+        if (body is null || !GetCursorPos(out var cursor)) return null;
+        return body.PointFromScreen(new Point(cursor.X, cursor.Y));
+    }
+
+    private void UndockForDrag()
+    {
+        if (!IsDocked || _browserWindow is null || AccountingBody is not { } body) return;
+        var cursor = CursorInBody();
+        _settings.BrowserDockSide = "floating";
+        ClearDockInsets();
+        if (cursor is { } p)
+        {
+            var origin = OwnerOrigin(_owner);
+            var bodyOrigin = ScreenOrigin(body);
+            _settings.PanelX = bodyOrigin.X - origin.X + p.X - 24;
+            _settings.PanelY = bodyOrigin.Y - origin.Y + p.Y - 18;
+        }
+        _browserWindow.Width = Math.Max(390, _settings.PanelWidth);
+        _browserWindow.Height = Math.Max(260, _settings.PanelHeight);
+        Position();
+    }
+
+    private void SnapAfterDrag()
+    {
+        var body = AccountingBody;
+        var cursor = CursorInBody();
+        if (body is null || cursor is not { } p ||
+            p.X < -DockEdge || p.Y < -DockEdge ||
+            p.X > body.ActualWidth + DockEdge || p.Y > body.ActualHeight + DockEdge) return;
+        var distances = new[] {
+            (Side: "left", Distance: Math.Abs(p.X)),
+            (Side: "right", Distance: Math.Abs(body.ActualWidth - p.X)),
+            (Side: "top", Distance: Math.Abs(p.Y)),
+            (Side: "bottom", Distance: Math.Abs(body.ActualHeight - p.Y))
+        };
+        var nearest = distances.OrderBy(x => x.Distance).First();
+        if (nearest.Distance > DockEdge) return;
+        _settings.BrowserDockSide = nearest.Side;
+        SettingsStore.Save(_settings);
+    }
+
     private void RememberBounds()
     {
         if (_browserWindow is null || !_owner.IsLoaded) return;
+        if (IsDocked)
+        {
+            SettingsStore.Save(_settings);
+            return;
+        }
         var origin = _owner.WindowState == WindowState.Minimized
             ? _lastOwnerOrigin ?? new Point(0, 0) : OwnerOrigin(_owner);
         _settings.PanelX = _browserWindow.Left - origin.X;
@@ -792,6 +959,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
             return;
         }
 
+        ClearDockInsets();
         if (_browserWindow.IsVisible) _browserWindow.Hide();
         var accountingActive = _owner.IsActive || _bubbleWindow.IsActive ||
             _dialog?.IsActive == true;
@@ -821,6 +989,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
 
     public void Hide()
     {
+        ClearDockInsets();
         if (_browserWindow?.IsVisible == true) _browserWindow.Hide();
         if (_bubbleWindow?.IsVisible == true) _bubbleWindow.Hide();
         ReleaseGrip();
@@ -829,6 +998,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
     private void ReleaseGrip()
     {
         if (_resizeGrip?.IsMouseCaptured == true) _resizeGrip.ReleaseMouseCapture();
+        if (_dockDivider.IsMouseCaptured) _dockDivider.ReleaseMouseCapture();
     }
 
     // Restores access even when Invoice Generator has the sidebar collapsed.

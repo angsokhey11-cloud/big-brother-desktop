@@ -12,6 +12,8 @@ internal sealed class WorkstationSettings
     public string BrowserUrl { get; set; } = "https://web.telegram.org/";
     public double PanelX { get; set; } = -1;
     public double PanelY { get; set; } = 64;
+    public string BrowserDockSide { get; set; } = "floating";
+    public double BrowserDockFraction { get; set; } = 0.40;
     public double PanelWidth { get; set; } = 740;
     public double PanelHeight { get; set; } = 540;
     public List<string> Bookmarks { get; set; } = new();
