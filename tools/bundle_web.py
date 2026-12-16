@@ -137,6 +137,24 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
     return head + helper + "\n" + tail.replace(approval, approval + native, 1)
 
 
+def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
+    if repo != "big-brother-invoice-generator" or relative != "index.html":
+        return data
+    # Inject only the tested PWA screen CSS; retain pinned desktop keyboard
+    # picker, personal invoice workspace and all financial code.
+    css = (ROOT / "tools" / "invoice_viewport_fit.css").read_text(encoding="utf-8")
+    marker = "      document.open();"
+    if data.count(marker) != 1:
+        raise RuntimeError("Invoice viewport loader marker changed")
+    script = (
+        "      const bbNativeFit = " + json.dumps('<style id="bbDesktopPwaViewportFitV1">' + css + "</style>") + ";\n"
+        "      const bbNativeFitHead = html.toLowerCase().indexOf('</head>');\n"
+        "      if (bbNativeFitHead < 0) throw Error('Invoice viewport head missing');\n"
+        "      html = html.slice(0,bbNativeFitHead) + bbNativeFit + html.slice(bbNativeFitHead);\n"
+    )
+    return data.replace(marker, script + marker, 1)
+
+
 def bundle() -> None:
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     owner = lock["owner"]
@@ -214,6 +232,7 @@ def bundle() -> None:
                     )
                     data = patch_desktop_native_ar_album(name, rel.as_posix(), data)
                     data = patch_desktop_native_ar_pdf(name, rel.as_posix(), data)
+                    data = patch_desktop_invoice_viewport(name, rel.as_posix(), data)
                     for url in HTTP_RE.findall(data):
                         host = urlparse(url).netloc.lower()
                         if host not in ("app.bigbrother.test", "angsokhey11-cloud.github.io"):
