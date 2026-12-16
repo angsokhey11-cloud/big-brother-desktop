@@ -13,3 +13,12 @@ console.log('PASS packaged desktop workspace routes, local origin, creator and c
 
 assert(w.includes("button('Upload Invoice',()=>openChild(row,'upload')"));assert(w.includes("path='/big-brother-real-invoice/index.html'"));assert(w.includes("p_pending:scanMode"));assert(!w.includes("window.addEventListener('focus'"));assert(w.includes("['Created','Invoice / Customer','Invoice date','Payment','Total','Scan','Actions']"));
 const scanner=read('big-brother-real-invoice/index.html');assert(scanner.includes('bb_invoice_workspace_scan_target_v1'));assert(scanner.includes('bb-invoice-workspace-uploaded'));console.log('PASS personal pending scan action and request guards');
+
+const sale=read('big-brother-daily-sale-summary/legacy-google-v1.html'),saleLoader=read('big-brother-daily-sale-summary/index.html'),saleAdapter=read('big-brother-daily-sale-summary/supabase-daily-sales-adapter.js');
+const cash=read('big-brother-daily-cash-collection/legacy-google-v4.7.html'),cashLoader=read('big-brother-daily-cash-collection/index.html'),receipts=read('big-brother-daily-cash-collection/closing-receipts-v1.js'),refund=read('big-brother-daily-cash-collection/admin-salesman-refund-overview-v1.js');
+for(const code of [saleAdapter,receipts,refund])new Function(code);
+for(const page of [sale,saleLoader,cash,cashLoader,scanner])for(const m of page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(m[1].trim())new Function(m[1]);
+assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261217-batch-source2'));
+assert(cashLoader.includes('20261217-date-salesman5'));assert(cashLoader.includes('bb-dcc-compact-actions'));assert(cashLoader.includes('bb-dcc-selected-salesman{display:none!important}'));assert(cash.includes('dccDisplayCollectionDate'));assert(cash.includes('dccSalesmanHeader'));
+assert(receipts.includes('width:90vw;height:90dvh'));assert(receipts.includes('@page{size:A4 landscape'));assert(receipts.includes('bb_dcc_closing_receipts_v1'));assert(refund.includes("createElement('details')"));assert(refund.includes("if(section.open&&!loaded)"));
+console.log('PASS packaged batch sales, compact cash and landscape receipt contracts');
