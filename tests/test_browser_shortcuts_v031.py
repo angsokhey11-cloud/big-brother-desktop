@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Browser Workspace v0.3.51 shortcuts, URL and local profile regression."""
+"""Browser Workspace shortcuts, URL and local profile regression."""
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 browser=(root/"src/GlobalBrowserWorkspace.cs").read_text(encoding="utf-8")
 store=(root/"src/SettingsStore.cs").read_text(encoding="utf-8")
 proj=(root/"src/BBDesktop.csproj").read_text(encoding="utf-8")
+import re
+approval=(root/"RELEASE-APPROVAL.md").read_text(encoding="utf-8")
+versions=re.findall(r"^APPROVED_VERSION=(\d+\.\d+\.\d+)$", approval, re.M)
+assert len(versions)==1, "Exactly one approved development version required"
+version=versions[0]
+
 checks={
     "Live URL tracks SourceChanged": "web.SourceChanged += (_, _) =>" in browser
         and "SyncAddress();" in browser,
@@ -47,7 +53,7 @@ checks={
     "URL bar collapse preserved": "SetAddressVisibility();" in browser
         and "BrowserAddressBarVisible" in browser,
     "Existing persistent WebView2 profile reused": "SettingsStore.BrowserProfile" in browser,
-    "Correct development version": "<Version>0.3.51</Version>" in proj,
+    "Correct development version": f"<Version>{version}</Version>" in proj,
 }
 for k,v in checks.items():
     assert v,"FAILED "+k
