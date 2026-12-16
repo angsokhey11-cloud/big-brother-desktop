@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.52
+APPROVED_VERSION=0.3.53
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -330,3 +330,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Update the three reviewed Invoice Generator scripts via exact per-file overrides, retaining the installed loader, mobile entry, keyboard picker and existing Telegram archive behavior. Includes existing auth refresh hardening from reviewed adapter, batch range/reset, personal Pending Scan, Created-first, and no focus-triggered reload. Pin Real Invoice Scanner for exact-ID upload.
 - Pin Daily Sale Summary and Daily Cash Collection to reviewed main commits, including batch/direct sale groups, receipt history and immediate submission preview, 90% landscape receipt, compact action row, lazy refund details, date display and salesman headers. Unrelated reports and other module pins unchanged.
 - No database migration or accounting writes in Windows package. Existing cloud RPCs required. Exact-main Windows CI and package validation must pass before publication; native acceptance remains pending.
+
+
+## Approved scope v0.3.53 — Fast Daily Sale Summary and priced invoice confirmation
+
+- Owner confirmed the updated PWA report previews and priced confirmation and requested Windows delivery. Internal development channel only.
+- Advance only Daily Sale Summary to 8eb598f608baa9809dae3cc7441ff17a860a6fc1; use deployed lightweight overview and on-demand detail RPCs, first 15 groups and local progressive rendering, 90% previews, compact metadata, wider landscape PDF and HD image pages. Preserve report totals, access checks, legacy compatibility and Telegram mobile-friendly output.
+- Add exact invoice source override e3ef3352492c415e2dd45c6484404df0fe7cbea4, verified identical to the installed source outside the confirmation block. Numbered product names, quantities, unit prices, actual line totals, separate prices and applicable discount. Preserve all existing financial logic, native viewport patch, loader and prior overrides. Remaining module pins unchanged.
+- No database migration, accounting writes, Android release or stable staff rollout. Exact main Windows CI and verified package publication required; real Windows acceptance remains pending.
