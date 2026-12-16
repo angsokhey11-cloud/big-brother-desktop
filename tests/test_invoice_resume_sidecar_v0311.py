@@ -41,12 +41,12 @@ check(
     "Mobile PWA generator uses revised Supabase adapter",
 )
 check(
-    'body.bb-sidebar-collapsed #moduleWorkspace:has(#moduleFrame[data-module="invoice"])' in side,
-    "Sidebar collapse docks only the Invoice Generator iframe",
+    'body.bb-sidebar-collapsed #moduleWorkspace:has(#moduleFrame[data-module="invoice"])' not in side,
+    "Sidebar collapse never reserves invoice-only native browser space",
 )
 check(
-    "width:calc(100% - 430px)" in side and "@media(min-width:1440px)" in side,
-    "Wide desktop screens reserve 430px right-side browser workspace",
+    "width:calc(100% - 430px)" not in side and "#moduleFrame{display:block;width:100%!important" in side,
+    "Every active iframe fills its actual available workspace",
 )
 check(
     "dashboard-sidebar-toggle-v1.js?v=20261123-invoice-sidecar1" in dash,
@@ -56,4 +56,4 @@ check(
     "big-brother-invoice-generator/index.html?embed=1&v=20261123-batch-restore-sidecar1" in dash,
     "Installed Dashboard loads the corrected Invoice Generator version",
 )
-print("All installed Invoice resume and right-browser-dock regression checks passed.")
+print("All installed Invoice resume and responsive workspace regression checks passed.")
