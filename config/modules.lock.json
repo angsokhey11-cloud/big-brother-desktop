@@ -10,7 +10,8 @@
       "fileOverrides": {
         "desktop-invoice-range-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
         "invoice-workspace-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
-        "supabase-adapter.js": "c22be35f54291639bfcfce01b6fabce840715d3b"
+        "supabase-adapter.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
+        "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4"
       }
     },
     {
@@ -38,7 +39,7 @@
     },
     {
       "name": "big-brother-daily-sale-summary",
-      "sha": "9cb02f2798b6c6db30373fb843b67abeb9ce922c"
+      "sha": "8eb598f608baa9809dae3cc7441ff17a860a6fc1"
     },
     {
       "name": "bigbrother-staff-management",
