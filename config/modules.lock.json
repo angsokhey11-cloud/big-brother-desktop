@@ -14,7 +14,10 @@
     },
     {
       "name": "big-brother-dashboard",
-      "sha": "83f86179340532b619cb560f2f8d12af6449153a"
+      "sha": "83f86179340532b619cb560f2f8d12af6449153a",
+      "fileOverrides": {
+        "dashboard-sidebar-toggle-v1.js": "a80eba1ac17fd479c63f90709b0961cf8311614b"
+      }
     },
     {
       "name": "invoice-history",
