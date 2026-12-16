@@ -29,7 +29,12 @@ assert 'is "left" or "right" or "top" or "bottom"' in browser
 assert "view.Margin = inset;" in browser
 assert "view.Margin = new Thickness(0);" in browser
 assert "if (_panelOpen && TryPositionDock()) return;" in browser
-assert "SnapAfterDrag();" in browser and "UndockForDrag();" in browser
+assert "SnapAfterDrag(dragStart);" in browser and "UndockForDrag();" in browser
+assert "p.X - start.X >= 12" in browser
+assert "p.X - start.X >= Math.Abs(p.Y - start.Y)" in browser
+assert "body.PointFromScreen(_dockHost.PointToScreen(" in browser
+assert "rightEdge >= body.ActualWidth - DockEdge" in browser
+assert 'side = "right";' in browser
 assert "_dockDivider.DragDelta" in browser and "CursorInBody()" in browser
 assert "_dockDivider.ReleaseMouseCapture();" in browser
 assert "_body.SizeChanged += (_, _) => _globalBrowser.Position();" in main
