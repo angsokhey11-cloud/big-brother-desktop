@@ -909,7 +909,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         // contact in the accounting body's own DPI-correct coordinates.
         // Preserve existing pointer-based docking (including top/bottom).
         if (side is null && dragStart is { } start &&
-            p.X - start.X >= 12 && p.X >= body.ActualWidth / 2 &&
+            p.X - start.X >= 12 && p.X - start.X >= Math.Abs(p.Y - start.Y) &&
             _dockHost.IsLoaded && _dockHost.ActualWidth > 0)
         {
             var rightEdge = body.PointFromScreen(_dockHost.PointToScreen(
