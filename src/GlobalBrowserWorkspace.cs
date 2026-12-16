@@ -184,7 +184,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         };
         _dockHost.Children.Add(_layout);
         _dockHost.Children.Add(_dockDivider);
-        _dockDivider.DragDelta += (_, e) => ResizeDock(e.HorizontalChange, e.VerticalChange);
+        _dockDivider.DragDelta += (_, _) => ResizeDock();
         _dockDivider.DragCompleted += (_, _) =>
         {
             if (_dockDivider.IsMouseCaptured) _dockDivider.ReleaseMouseCapture();
@@ -757,8 +757,10 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         MigratePosition();
         if (_panelOpen && TryPositionDock()) return;
         ClearDockInsets();
-        var width = Math.Clamp(_browserWindow.Width, 390, Math.Max(390, _owner.ActualWidth - 12));
-        var height = Math.Clamp(_browserWindow.Height, 260, Math.Max(260, _owner.ActualHeight - 12));
+        var width = Math.Clamp(IsDocked ? _settings.PanelWidth : _browserWindow.Width,
+            390, Math.Max(390, _owner.ActualWidth - 16));
+        var height = Math.Clamp(IsDocked ? _settings.PanelHeight : _browserWindow.Height,
+            260, Math.Max(260, _owner.ActualHeight - 16));
         _browserWindow.Width = width;
         _browserWindow.Height = height;
         var preferredX = _settings.PanelX >= 0 ? _settings.PanelX :
@@ -839,7 +841,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         if (_resizeGrip is not null) _resizeGrip.Visibility = Visibility.Visible;
     }
 
-    private void ResizeDock(double dx, double dy)
+    private void ResizeDock()
     {
         var body = AccountingBody;
         var window = _browserWindow;
@@ -848,9 +850,15 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         var horizontal = side is "left" or "right";
         var span = horizontal ? body.ActualWidth : body.ActualHeight;
         if (span <= 0) return;
-        var delta = side switch { "left" => dx, "right" => -dx, "top" => dy, _ => -dy };
-        var extent = horizontal ? window.Width : window.Height;
-        _settings.BrowserDockFraction = Math.Clamp((extent + delta) / span, 0.1, 0.9);
+        if (CursorInBody() is not { } cursor) return;
+        var extent = side switch
+        {
+            "left" => cursor.X + 4,
+            "right" => span - cursor.X + 4,
+            "top" => cursor.Y + 4,
+            _ => span - cursor.Y + 4
+        };
+        _settings.BrowserDockFraction = Math.Clamp(extent / span, 0.1, 0.9);
         Position();
     }
 
