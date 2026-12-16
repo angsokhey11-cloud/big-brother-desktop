@@ -12,6 +12,8 @@ on:
       - '.github/workflows/windows-desktop-dev.yml'
       - '.github/workflows/publish-desktop-github-dev.yml'
       - 'RELEASE-APPROVAL.md'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
