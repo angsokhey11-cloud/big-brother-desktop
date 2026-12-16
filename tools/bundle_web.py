@@ -167,10 +167,13 @@ def bundle() -> None:
             git("-C", str(source), "remote", "add", "origin", f"https://github.com/{owner}/{name}.git")
             git("-C", str(source), "fetch", "--quiet", "--depth=1", "origin", sha)
             git("-C", str(source), "checkout", "--quiet", "--detach", "FETCH_HEAD")
-            # The Sangha user editor is a reviewed single-file update. Do not pull
-            # unrelated Notification Center commits into the installed application.
+            # Explicitly reviewed single-file frontend overrides. Do not pull
+            # unrelated upstream changes into the installed application.
             for relative, override_sha in item.get("fileOverrides", {}).items():
-                if name != "big-brother-notification-center" or relative != "staff-assistant-mapping.html":
+                if (name, relative) not in {
+                     ("big-brother-notification-center", "staff-assistant-mapping.html"),
+                     ("big-brother-dashboard", "dashboard-sidebar-toggle-v1.js"),
+                 }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
                     raise ValueError(f"Unpinned file override: {name}/{relative}")
