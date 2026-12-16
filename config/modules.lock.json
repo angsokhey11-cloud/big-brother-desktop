@@ -6,7 +6,12 @@
   "modules": [
     {
       "name": "big-brother-invoice-generator",
-      "sha": "9e0867bfce62524bc9fd7a28774b9455f0fb2ace"
+      "sha": "9e0867bfce62524bc9fd7a28774b9455f0fb2ace",
+      "fileOverrides": {
+        "desktop-invoice-range-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
+        "invoice-workspace-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
+        "supabase-adapter.js": "c22be35f54291639bfcfce01b6fabce840715d3b"
+      }
     },
     {
       "name": "big-brother-invoice-reversal",
@@ -33,7 +38,7 @@
     },
     {
       "name": "big-brother-daily-sale-summary",
-      "sha": "da72a212191e880ea610b8eea25d073362db8688"
+      "sha": "9cb02f2798b6c6db30373fb843b67abeb9ce922c"
     },
     {
       "name": "bigbrother-staff-management",
@@ -61,7 +66,7 @@
     },
     {
       "name": "big-brother-daily-cash-collection",
-      "sha": "2767b868dc55501932dfeb8c9529bda1bfade84f"
+      "sha": "cbd2cbbf65bc01ea2b69109d742a9c747f8c8a6e"
     },
     {
       "name": "big-brother-daily-receivable-cash-summary",
@@ -132,7 +137,7 @@
     },
     {
       "name": "big-brother-real-invoice",
-      "sha": "e984a49f6821ee0036e74ff5873c7a50ea1e7037"
+      "sha": "a8cfad02c8a9bc7f47d7417d234671ea273d980e"
     },
     {
       "name": "big-brother-stock-allocation",
