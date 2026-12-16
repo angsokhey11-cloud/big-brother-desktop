@@ -228,6 +228,14 @@ jobs:
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
         run: node tests/desktop-invoice-range-v0344.cjs
+      - name: Verify desktop-only invoice workspace and keyboard product list
+        run: |
+          node tests/desktop-product-list-v0349.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Product selector regression failed' }
+          node tests/customer-workspace-v0349.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Customer workspace regression failed' }
+          node tests/desktop-invoice-workspace-v0349.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Invoice workspace regression failed' }
 
       - name: Guard audited A/R bank payment reversal UI
         shell: pwsh

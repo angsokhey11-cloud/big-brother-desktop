@@ -6,7 +6,7 @@
   "modules": [
     {
       "name": "big-brother-invoice-generator",
-      "sha": "ab7d585908cc2fbad2a61b0ef108f3523b6e8afb"
+      "sha": "9e0867bfce62524bc9fd7a28774b9455f0fb2ace"
     },
     {
       "name": "big-brother-invoice-reversal",
@@ -18,11 +18,11 @@
     },
     {
       "name": "invoice-history",
-      "sha": "e17f4d4161c49fc091c8bc15cb89aec2d8d7ef83"
+      "sha": "4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49"
     },
     {
       "name": "big-brother-ar",
-      "sha": "abd8c4d249e2658fa9a33399adaeaeeae32aebed"
+      "sha": "02cc27a81cda8396556f46ba78e9f42ae38472bb"
     },
     {
       "name": "big-brother-payment-history",

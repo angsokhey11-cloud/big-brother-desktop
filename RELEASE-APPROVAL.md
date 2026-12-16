@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.48
+APPROVED_VERSION=0.3.49
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -298,3 +298,12 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Publication retry: update the three hard-coded version assertions to 0.3.48 (all existing behavioral and release guards retained); advance only the A/R pin to abd8c4d249e2658fa9a33399adaeaeeae32aebed to include its tested small-remainder preview. No change to original payment records. Exact retry main CI must pass before publication.
 
 - Retry: reviewed the A/R pin delta; reversal script unchanged, original loader, admin authorization and token checks retained. Update the exact pin assertion to the reviewed A/R revision. No other module changes.
+
+
+## Approved v0.3.49 — Desktop Invoice Generator workspaces
+
+- Owner confirmed desktop PWA works and explicitly requested Windows only, no mobile APK release.
+- Invoice Generator isolated from installed v0.3.48 revision: only index loader, product picker, and workspace script change (9e0867bfce62524bc9fd7a28774b9455f0fb2ace). Preserve native layout, existing mobile loader, invoice sequence, stock guards, and previous Telegram workflow. Do not implicitly enable unrelated PNG archive changes.
+- Pin Invoice History to 4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49 and A/R to 02cc27a81cda8396556f46ba78e9f42ae38472bb for exact-ID embedded previews, existing editor and scoped payment engine. Includes already approved history Edit permission and wallet preview. Remaining 29 module pins unchanged.
+- Personal list by authenticated creator, first 30 with keyset paging, selected-customer-only A/R, server-enforced edit and All Receivable receive permission, preserve active draft. Product list search, arrow navigation, approved Kirisu yogurt placement, hide nonpositive Direct Sale stock. Existing payment, invoice and stock engines reused.
+- Cloud read-only isolation tests and source regression checks passed; user confirmed PWA. No database changes in Windows installer, no mobile branch touched. Native acceptance remains pending. Exact main CI and existing release checks required before internal dev publication.

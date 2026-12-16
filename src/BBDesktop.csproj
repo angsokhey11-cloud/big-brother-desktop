@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.48: single-invoice A/R wallet FX and Khmer Excel export. -->
-    <Version>0.3.48</Version>
+    <!-- v0.3.49: personal invoice and customer A/R workspaces, keyboard product list. -->
+    <Version>0.3.49</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>
