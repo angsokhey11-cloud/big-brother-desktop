@@ -5,6 +5,12 @@ root=Path(__file__).resolve().parents[1]
 shell=(root/"src/MainWindow.cs").read_text(encoding="utf-8")
 browser=(root/"src/GlobalBrowserWorkspace.cs").read_text(encoding="utf-8")
 project=(root/"src/BBDesktop.csproj").read_text(encoding="utf-8")
+import re
+approval=(root/"RELEASE-APPROVAL.md").read_text(encoding="utf-8")
+versions=re.findall(r"^APPROVED_VERSION=(\d+\.\d+\.\d+)$", approval, re.M)
+assert len(versions)==1, "Exactly one approved development version required"
+version=versions[0]
+
 checks={
     "Logo CSS applies only to installed desktop workspace":
         "private const string HideWebInvoiceBubbleScript" in shell
@@ -29,7 +35,7 @@ checks={
         "launcherContent.Children.Add(globe);" in browser
         and "launcherContent.Children.Add(browserLabel);" in browser
         and "bubble.Click += (_, _) => Open();" in browser,
-    "Correct in-place update version": "<Version>0.3.51</Version>" in project,
+    "Correct in-place update version": f"<Version>{version}</Version>" in project,
 }
 for title, ok in checks.items():
     assert ok, "FAILED " + title
