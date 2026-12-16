@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.51
+APPROVED_VERSION=0.3.52
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -322,3 +322,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Internal development channel only; exact main CI must pass before publish. Live timing and direct GitHub asset-feed behavior require real-PC acceptance. Discovery timeout bounds UI wait, not underlying Velopack network cancellation.
 
 - v0.3.51 also includes the owner-reported native right docking fix: detect right window edge contact during a rightward drag even if the left-hand grip cannot reach the screen boundary. Preserve other pointer-based edges and floating mode. Real-PC acceptance still required.
+
+
+## Approved scope v0.3.52 — Session 1 accounting workflow delivery
+
+- Owner explicitly requested Windows delivery of the PWA changes. Preserve existing native four-edge browser docking, updater, local origin and settings. Internal development channel only.
+- Update the three reviewed Invoice Generator scripts via exact per-file overrides, retaining the installed loader, mobile entry, keyboard picker and existing Telegram archive behavior. Includes existing auth refresh hardening from reviewed adapter, batch range/reset, personal Pending Scan, Created-first, and no focus-triggered reload. Pin Real Invoice Scanner for exact-ID upload.
+- Pin Daily Sale Summary and Daily Cash Collection to reviewed main commits, including batch/direct sale groups, receipt history and immediate submission preview, 90% landscape receipt, compact action row, lazy refund details, date display and salesman headers. Unrelated reports and other module pins unchanged.
+- No database migration or accounting writes in Windows package. Existing cloud RPCs required. Exact-main Windows CI and package validation must pass before publication; native acceptance remains pending.
