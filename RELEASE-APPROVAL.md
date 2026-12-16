@@ -320,3 +320,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Owner requested faster Windows update detection. Add a small public dev pointer on a separate branch, published only after verified prerelease assets exist. Read with a four-second HTTP timeout, resolve known new tag with the Velopack static source, and retain original GitHub prerelease discovery as a bounded fallback. Revalidate stale current hints daily.
 - Preserve local pending-restart recovery, offline folder updates, existing verified package download and separate user consent for download and restart. No accounting module pin, schema, mobile or PWA changes.
 - Internal development channel only; exact main CI must pass before publish. Live timing and direct GitHub asset-feed behavior require real-PC acceptance. Discovery timeout bounds UI wait, not underlying Velopack network cancellation.
+
+- v0.3.51 also includes the owner-reported native right docking fix: detect right window edge contact during a rightward drag even if the left-hand grip cannot reach the screen boundary. Preserve other pointer-based edges and floating mode. Real-PC acceptance still required.

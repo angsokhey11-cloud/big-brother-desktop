@@ -296,11 +296,12 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         drag.MouseLeftButtonDown += (_, e) =>
         {
             if (e.LeftButton != MouseButtonState.Pressed || _browserWindow is null) return;
+            var dragStart = CursorInBody();
             UndockForDrag();
             try { _browserWindow.DragMove(); }
             catch (InvalidOperationException) { /* released between events */ return; }
             RememberBounds();
-            SnapAfterDrag();
+            SnapAfterDrag(dragStart);
             Position();
         };
         title.Children.Add(drag);
@@ -887,7 +888,7 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
         Position();
     }
 
-    private void SnapAfterDrag()
+    private void SnapAfterDrag(Point? dragStart)
     {
         var body = AccountingBody;
         var cursor = CursorInBody();
@@ -901,8 +902,23 @@ internal sealed partial class GlobalBrowserWorkspace : IDisposable
             (Side: "bottom", Distance: Math.Abs(body.ActualHeight - p.Y))
         };
         var nearest = distances.OrderBy(x => x.Distance).First();
-        if (nearest.Distance > DockEdge) return;
-        _settings.BrowserDockSide = nearest.Side;
+        var side = nearest.Distance <= DockEdge ? nearest.Side : null;
+        // The grip is on the LEFT of the browser. A native window drag may
+        // reach the monitor's right boundary with its right edge long before
+        // the pointer can reach the workspace's right edge. Detect that
+        // contact in the accounting body's own DPI-correct coordinates.
+        // Preserve existing pointer-based docking (including top/bottom).
+        if (side is null && dragStart is { } start &&
+            p.X - start.X >= 12 && p.X - start.X >= Math.Abs(p.Y - start.Y) &&
+            _dockHost.IsLoaded && _dockHost.ActualWidth > 0)
+        {
+            var rightEdge = body.PointFromScreen(_dockHost.PointToScreen(
+                new Point(_dockHost.ActualWidth, 0))).X;
+            if (rightEdge >= body.ActualWidth - DockEdge)
+                side = "right";
+        }
+        if (side is null) return;
+        _settings.BrowserDockSide = side;
         SettingsStore.Save(_settings);
     }
 
