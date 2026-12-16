@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.50
+APPROVED_VERSION=0.3.51
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -314,3 +314,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin the reviewed dashboard layout script as a single-file override. Apply the existing PWA invoice responsive CSS to the pinned Windows invoice loader, retaining the keyboard picker, personal invoice workspace, customer A/R and financial logic. All existing module revisions, database and Android remain unchanged.
 - Four-edge native docking, adjustable split, floating browser, restore full accounting viewport on minimize/close, persisted side and ratio. Existing HWND WebView2 and separate persistent browser profile retained. Narrow workspaces fall back to floating when there is insufficient usable space.
 - Exact main CI must pass before publication. Real Windows drag, multi-monitor DPI, focus, layout and sharing acceptance remain pending; test without writing dummy accounting transactions.
+
+## Approved scope v0.3.51 — Fast update discovery
+
+- Owner requested faster Windows update detection. Add a small public dev pointer on a separate branch, published only after verified prerelease assets exist. Read with a four-second HTTP timeout, resolve known new tag with the Velopack static source, and retain original GitHub prerelease discovery as a bounded fallback. Revalidate stale current hints daily.
+- Preserve local pending-restart recovery, offline folder updates, existing verified package download and separate user consent for download and restart. No accounting module pin, schema, mobile or PWA changes.
+- Internal development channel only; exact main CI must pass before publish. Live timing and direct GitHub asset-feed behavior require real-PC acceptance. Discovery timeout bounds UI wait, not underlying Velopack network cancellation.
