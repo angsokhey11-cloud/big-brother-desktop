@@ -175,6 +175,9 @@ jobs:
           python tests/test_no_legacy_pwa_browser_v0310.py
           if ($LASTEXITCODE -ne 0) { throw "Retired PWA Browser or native Browser fallback failed" }
 
+      - name: Verify fast update discovery safety contracts
+        run: python tests/test_fast_update_discovery_v0351.py
+
       - name: Verify responsive workspace and native four-edge docking
         run: python tests/test_responsive_workspace_v0350.py
 
@@ -357,3 +360,24 @@ jobs:
           if ($asset.Count -ne 1) { throw 'Direct EXE release asset not found' }
           if ($asset[0].size -gt 2097152) { throw 'Online setup release asset unexpectedly large' }
           Write-Host "Direct downloadable branded Windows Setup EXE is published: $($asset[0].size) bytes"
+
+      - name: Publish fast discovery pointer after all release assets are visible
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $release = gh release view $env:TAG --repo $env:GITHUB_REPOSITORY --json isDraft,isPrerelease,publishedAt,assets,tagName | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $release.isDraft -or -not $release.isPrerelease -or $release.tagName -ne $env:TAG) { throw 'Approved prerelease not visible' }
+          if (-not ($release.assets | Where-Object { $_.name -eq 'releases.dev.json' -and $_.size -gt 0 })) { throw 'Published dev feed missing' }
+          if (-not ($release.assets | Where-Object { $_.name -like "*-$env:VERSION-dev-full.nupkg" -and $_.size -gt 0 })) { throw 'Published versioned full package missing' }
+          $endpoint = "repos/$env:GITHUB_REPOSITORY/contents/latest-desktop-dev.json"
+          $old = gh api "${endpoint}?ref=desktop-update-feed" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or -not $old.sha) { throw 'Discovery pointer branch unavailable' }
+          $previous = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($old.content)) | ConvertFrom-Json
+          if ($previous.version -and ([version]$previous.version -gt [version]$env:VERSION)) { throw 'Refusing to regress discovery version' }
+          $pointer = @{ schema=1; channel='dev'; version=$env:VERSION; tag=$env:TAG; publishedUtc=([DateTimeOffset]$release.publishedAt).ToString('O') } | ConvertTo-Json -Compress
+          $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pointer))
+          gh api --method PUT $endpoint -f "message=Publish verified dev update pointer $env:VERSION" -f "content=$encoded" -f "branch=desktop-update-feed" -f "sha=$($old.sha)" --jq .commit.sha
+          if ($LASTEXITCODE -ne 0) { throw 'Release published but fast discovery pointer not updated; original GitHub fallback remains available' }
