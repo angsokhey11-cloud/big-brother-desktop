@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.49
+APPROVED_VERSION=0.3.50
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -307,3 +307,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin Invoice History to 4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49 and A/R to 02cc27a81cda8396556f46ba78e9f42ae38472bb for exact-ID embedded previews, existing editor and scoped payment engine. Includes already approved history Edit permission and wallet preview. Remaining 29 module pins unchanged.
 - Personal list by authenticated creator, first 30 with keyset paging, selected-customer-only A/R, server-enforced edit and All Receivable receive permission, preserve active draft. Product list search, arrow navigation, approved Kirisu yogurt placement, hide nonpositive Direct Sale stock. Existing payment, invoice and stock engines reused.
 - Cloud read-only isolation tests and source regression checks passed; user confirmed PWA. No database changes in Windows installer, no mobile branch touched. Native acceptance remains pending. Exact main CI and existing release checks required before internal dev publication.
+
+## Approved scope v0.3.50 — Responsive Windows workspace and native browser docking
+
+- Owner tested shared PWA responsive workspace and requested both native browser docking and responsive desktop layouts. Internal development package only; no stable staff rollout approved.
+- Pin the reviewed dashboard layout script as a single-file override. Apply the existing PWA invoice responsive CSS to the pinned Windows invoice loader, retaining the keyboard picker, personal invoice workspace, customer A/R and financial logic. All existing module revisions, database and Android remain unchanged.
+- Four-edge native docking, adjustable split, floating browser, restore full accounting viewport on minimize/close, persisted side and ratio. Existing HWND WebView2 and separate persistent browser profile retained. Narrow workspaces fall back to floating when there is insufficient usable space.
+- Exact main CI must pass before publication. Real Windows drag, multi-monitor DPI, focus, layout and sharing acceptance remain pending; test without writing dummy accounting transactions.
