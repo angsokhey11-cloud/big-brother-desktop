@@ -140,8 +140,9 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
 def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
     if repo != "big-brother-invoice-generator" or relative != "index.html":
         return data
-    # Retain the installed loader, changing only the three reviewed Session 1 script versions.
+    # Retain the installed loader, changing only reviewed invoice asset versions.
     for previous, current in (
+        ("desktop-source-v20260924-invoiceseq1.html?v=20261120-date-default1", "desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2"),
         ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261217-range-batch2"),
         ("invoice-workspace-v1.js?v=20261216-workspace2", "invoice-workspace-v1.js?v=20261217-personal-scan-upload1"),
         ("desktop-invoice-range-v1.js?v=20261210-exact-skip1", "desktop-invoice-range-v1.js?v=20261217-batch-reset2"),
@@ -203,6 +204,7 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "desktop-invoice-range-v1.js"),
                      ("big-brother-invoice-generator", "invoice-workspace-v1.js"),
                      ("big-brother-invoice-generator", "supabase-adapter.js"),
+                     ("big-brother-invoice-generator", "desktop-source-v20260924-invoiceseq1.html"),
                  }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
