@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.52: Session 1 accounting workflow updates. -->
-    <Version>0.3.52</Version>
+    <!-- v0.3.53: Fast sale summaries and priced invoice confirmation. -->
+    <Version>0.3.53</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>
