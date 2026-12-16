@@ -33,7 +33,7 @@ check(
     "Stale Batch invoice-number RPC responses cannot replace a newer selection",
 )
 check(
-    "supabase-adapter.js?v=20261210-location-v2" in invoice_loader,
+    "supabase-adapter.js?v=20261217-range-batch2" in invoice_loader,
     "Desktop generator uses revised Supabase adapter",
 )
 check(
