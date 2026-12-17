@@ -53,7 +53,10 @@
     },
     {
       "name": "big-brother-stock-managemenet",
-      "sha": "01f80d059213639f37ea3c8941a5e14846136b84"
+      "sha": "01f80d059213639f37ea3c8941a5e14846136b84",
+      "fileOverrides": {
+        "back-sale-prefill-v1.js": "729748d5f3ab2a65540236e8ae332811c781a065"
+      }
     },
     {
       "name": "big-brother-purchase-recorder",
@@ -148,7 +151,7 @@
     },
     {
       "name": "big-brother-stock-allocation",
-      "sha": "75d05c92415b44fdd239286964c4465343241529"
+      "sha": "796ed946d5a31343991af30da4d11903ebc167cc"
     }
   ]
 }
