@@ -346,3 +346,5 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Update only reviewed Invoice Generator adapter and three Invoice History assets with exact per-file pins. Direct Sale number editable; reload highest saved Direct Sale + 1 on reset; manual lower number does not reset sequence. Existing Batch Sale range handling and all prior desktop overrides retained.
 - Existing system-wide customer ID + normalized invoice number unique index and save preflight remain authoritative across sale types. History correction preserves internal invoice ID, permissions and linked financial/stock records. No database migration or accounting writes.
 - Exact main Windows CI, existing release verification and native device acceptance required.
+
+- Retry: inaccessible cache-only History loader commit replaced by the exact same two version substitutions on the installed loader. All other approved source pins and verification gates unchanged.
