@@ -138,6 +138,13 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
 
 
 def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
+    if repo == "invoice-history" and relative == "index.html":
+        for previous in ("legacy-google-v4.6.3.html?v=20261214-edit-permission1",
+                         "supabase-history-adapter.js?v=20261216-workspace2"):
+            if data.count(previous) != 1:
+                raise RuntimeError("History cache marker changed: " + previous)
+            data = data.replace(previous, previous.split("?v=")[0] + "?v=20261217-paper-number1", 1)
+        return data
     if repo != "big-brother-invoice-generator" or relative != "index.html":
         return data
     # Retain the installed loader, changing only reviewed invoice asset versions.
@@ -207,7 +214,6 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "desktop-source-v20260924-invoiceseq1.html"),
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
-                     ("invoice-history", "index.html"),
                  }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
