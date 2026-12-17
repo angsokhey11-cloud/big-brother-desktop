@@ -11,7 +11,9 @@
         "desktop-invoice-range-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
         "invoice-workspace-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
         "supabase-adapter.js": "1a29cc0cece26c0dad6caf40c6aee4504fc273f5",
-        "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4"
+        "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4",
+        "split-payment-v1.js": "4cda2ace08d9ab8334cdd9322b632a47618f125e",
+        "invoice-bank-currency-equivalent-v1.js": "984664dc332c5a6a6e42f1a2a188edc71d78f930"
       }
     },
     {
