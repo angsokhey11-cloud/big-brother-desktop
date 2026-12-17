@@ -138,6 +138,11 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
 
 
 def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
+    if repo == "big-brother-stock-managemenet" and relative in ("index.html", "mobile.html"):
+        previous = "back-sale-prefill-v1.js?v=" + ("20261024-manual-refresh1" if relative == "index.html" else "20261003-damagevisibility1")
+        if data.count(previous) != 1:
+            raise RuntimeError("Back Sale import loader marker changed")
+        return data.replace(previous, "back-sale-prefill-v1.js?v=20261217-prefill-lock1", 1)
     if repo == "invoice-history" and relative == "index.html":
         for previous in ("legacy-google-v4.6.3.html?v=20261214-edit-permission1",
                          "supabase-history-adapter.js?v=20261216-workspace2"):
@@ -218,6 +223,7 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "invoice-bank-currency-equivalent-v1.js"),
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
+                     ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
                  }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
