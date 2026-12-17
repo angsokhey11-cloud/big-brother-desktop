@@ -38,3 +38,7 @@ const pending=confirm({currency:'USD',grandTotal:23,items:[{productCode:'TEST',p
 assert(markup.includes('>5 btl</div>'));assert(markup.includes('>$15.00</div>'));assert(markup.includes('>$8.00</div>'));assert(markup.includes('>$4.00</div>'));assert(markup.includes('>Milk</div>'));assert(!markup.includes('>TEST</div>'));
 handlers['.bb-invoice-prompt-complete']();pending.then(value=>assert.equal(value,true)).catch(e=>{console.error(e);process.exitCode=1});
 console.log('PASS fast sale overview, lazy detail, wide report and priced confirmation contracts');
+
+const seqAdapter=read('big-brother-invoice-generator/supabase-adapter.js'),editSource=read('invoice-history/legacy-google-v4.6.3.html');
+assert(seqAdapter.includes("if (!document.getElementById('batchNumber')?.value) return '';"));assert(seqAdapter.includes('const locked=false;'));assert(seqAdapter.includes('request===bbDirectSequenceRequest'));assert(seqAdapter.includes("'bb_sales_check_invoice_customer'"));assert(editSource.includes('invoiceNumberField.readOnly=false'));assert(editSource.includes('invoiceId:currentEditInvoice.invoiceId'));assert(a.includes('uq_invoices_invoice_no_customer_id'));assert(h.includes('20261217-paper-number1'));
+console.log('PASS editable paper number, server direct reset, customer-wide duplicate and exact-ID History correction contracts');
