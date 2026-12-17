@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.53
+APPROVED_VERSION=0.3.54
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -338,3 +338,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Advance only Daily Sale Summary to 8eb598f608baa9809dae3cc7441ff17a860a6fc1; use deployed lightweight overview and on-demand detail RPCs, first 15 groups and local progressive rendering, 90% previews, compact metadata, wider landscape PDF and HD image pages. Preserve report totals, access checks, legacy compatibility and Telegram mobile-friendly output.
 - Add exact invoice source override e3ef3352492c415e2dd45c6484404df0fe7cbea4, verified identical to the installed source outside the confirmation block. Numbered product names, quantities, unit prices, actual line totals, separate prices and applicable discount. Preserve all existing financial logic, native viewport patch, loader and prior overrides. Remaining module pins unchanged.
 - No database migration, accounting writes, Android release or stable staff rollout. Exact main Windows CI and verified package publication required; real Windows acceptance remains pending.
+
+
+## Approved scope v0.3.54 — Editable paper invoice numbers
+
+- Owner confirmed PWA and requested Windows and Android delivery. Internal development channel only.
+- Update only reviewed Invoice Generator adapter and three Invoice History assets with exact per-file pins. Direct Sale number editable; reload highest saved Direct Sale + 1 on reset; manual lower number does not reset sequence. Existing Batch Sale range handling and all prior desktop overrides retained.
+- Existing system-wide customer ID + normalized invoice number unique index and save preflight remain authoritative across sale types. History correction preserves internal invoice ID, permissions and linked financial/stock records. No database migration or accounting writes.
+- Exact main Windows CI, existing release verification and native device acceptance required.
