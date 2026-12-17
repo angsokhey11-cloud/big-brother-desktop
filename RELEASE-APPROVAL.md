@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.55
+APPROVED_VERSION=0.3.56
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -356,3 +356,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin two reviewed payment scripts and refresh only their desktop loader versions. Preserve prior invoice numbering, history and all other module pins.
 - USD/KHR split remainder, explicit fill actions, partial outstanding credit, full bank shortfall, registered/entered balance caps. No new RPCs or database modifications. Existing settlement and validation remain authoritative.
 - Exact main CI and release verification required; device acceptance pending.
+
+
+## Approved scope v0.3.56 — Prefill single-submit protection
+
+- Owner requested Windows and Android packaging of the reviewed PWA prefill fixes. Development channel only.
+- Advance Stock Allocation module by exactly four reviewed files; pin Back Sale claim-before-fill script and refresh its two loader versions. Preserve prior payment scripts and all other module pins.
+- Back Sale Receive, Stock Allocation and Batch Transfer: synchronous save lock and same-page stable retry ID. Back Sale key-in: claim before form population, block stock save during import. No database writes or cleanup of existing duplicate reports.
+- Exact main CI and release verification required. Native device acceptance pending.
