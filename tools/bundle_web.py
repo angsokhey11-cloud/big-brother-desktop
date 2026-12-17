@@ -153,6 +153,8 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261217-paper-number1"),
         ("invoice-workspace-v1.js?v=20261216-workspace2", "invoice-workspace-v1.js?v=20261217-personal-scan-upload1"),
         ("desktop-invoice-range-v1.js?v=20261210-exact-skip1", "desktop-invoice-range-v1.js?v=20261217-batch-reset2"),
+        ("split-payment-v1.js?v=20260924-cashbank1", "split-payment-v1.js?v=20261217-payment-balance1"),
+        ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261217-payment-balance1"),
     ):
         if data.count(previous) != 1:
             raise RuntimeError(f"Invoice session 1 loader marker changed: {previous}")
@@ -212,6 +214,8 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "invoice-workspace-v1.js"),
                      ("big-brother-invoice-generator", "supabase-adapter.js"),
                      ("big-brother-invoice-generator", "desktop-source-v20260924-invoiceseq1.html"),
+                     ("big-brother-invoice-generator", "split-payment-v1.js"),
+                     ("big-brother-invoice-generator", "invoice-bank-currency-equivalent-v1.js"),
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
                  }:
