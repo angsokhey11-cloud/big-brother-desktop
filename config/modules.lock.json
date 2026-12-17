@@ -30,8 +30,7 @@
       "sha": "4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49",
       "fileOverrides": {
         "legacy-google-v4.6.3.html": "41511df954d71bf46b3494708703db52c154699b",
-        "supabase-history-adapter.js": "fc8b842a3aa4b97e1a788c6ec907c6bd3ed28c1d",
-        "index.html": "df40a2b7b77c6008f397ddedca186ada56a6a40f"
+        "supabase-history-adapter.js": "fc8b842a3aa4b97e1a788c6ec907c6bd3ed28c1d"
       }
     },
     {
