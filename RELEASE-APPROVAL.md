@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.54
+APPROVED_VERSION=0.3.55
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -348,3 +348,11 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Exact main Windows CI, existing release verification and native device acceptance required.
 
 - Retry: inaccessible cache-only History loader commit replaced by the exact same two version substitutions on the installed loader. All other approved source pins and verification gates unchanged.
+
+
+## Approved scope v0.3.55 — Payment balance suggestions
+
+- Owner requested Windows and Android delivery. Development channel only.
+- Pin two reviewed payment scripts and refresh only their desktop loader versions. Preserve prior invoice numbering, history and all other module pins.
+- USD/KHR split remainder, explicit fill actions, partial outstanding credit, full bank shortfall, registered/entered balance caps. No new RPCs or database modifications. Existing settlement and validation remain authoritative.
+- Exact main CI and release verification required; device acceptance pending.
