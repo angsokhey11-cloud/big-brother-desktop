@@ -10,7 +10,7 @@
       "fileOverrides": {
         "desktop-invoice-range-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
         "invoice-workspace-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
-        "supabase-adapter.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
+        "supabase-adapter.js": "1a29cc0cece26c0dad6caf40c6aee4504fc273f5",
         "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4"
       }
     },
@@ -27,7 +27,12 @@
     },
     {
       "name": "invoice-history",
-      "sha": "4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49"
+      "sha": "4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49",
+      "fileOverrides": {
+        "legacy-google-v4.6.3.html": "41511df954d71bf46b3494708703db52c154699b",
+        "supabase-history-adapter.js": "fc8b842a3aa4b97e1a788c6ec907c6bd3ed28c1d",
+        "index.html": "df40a2b7b77c6008f397ddedca186ada56a6a40f"
+      }
     },
     {
       "name": "big-brother-ar",
