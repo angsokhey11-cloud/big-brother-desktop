@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.56
+APPROVED_VERSION=0.3.57
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -364,3 +364,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Advance Stock Allocation module by exactly four reviewed files; pin Back Sale claim-before-fill script and refresh its two loader versions. Preserve prior payment scripts and all other module pins.
 - Back Sale Receive, Stock Allocation and Batch Transfer: synchronous save lock and same-page stable retry ID. Back Sale key-in: claim before form population, block stock save during import. No database writes or cleanup of existing duplicate reports.
 - Exact main CI and release verification required. Native device acceptance pending.
+
+## Approved scope v0.3.57 — Inline registered bank payments
+
+- Owner approved the PWA inline selector and requested native Windows and Android delivery. Development channel only.
+- Pin reviewed bank protection, currency equivalent and adapter assets; refresh desktop and mobile loaders. Preserve other module pins and existing database validation. No database changes.
+- Exact main CI and release verification required; native device acceptance pending.
