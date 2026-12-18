@@ -33,11 +33,11 @@ check(
     "Stale Batch invoice-number RPC responses cannot replace a newer selection",
 )
 check(
-    "supabase-adapter.js?v=20261217-paper-number1" in invoice_loader,
+    "supabase-adapter.js?v=20261218-unified-wallet1" in invoice_loader,
     "Desktop generator uses revised Supabase adapter",
 )
 check(
-    "supabase-adapter.js?v=20261210-location-v2" in mobile_loader,
+    "supabase-adapter.js?v=20261218-unified-wallet1" in mobile_loader,
     "Mobile PWA generator uses revised Supabase adapter",
 )
 check(
@@ -56,4 +56,9 @@ check(
     "big-brother-invoice-generator/index.html?embed=1&v=20261123-batch-restore-sidecar1" in dash,
     "Installed Dashboard loads the corrected Invoice Generator version",
 )
+bank = (invoice_dir / "bank-payment-protection-v2.js").read_text(encoding="utf-8")
+for loader in (invoice_loader, mobile_loader):
+    check("bank-payment-protection-v2.js?v=20261218-inline-wallet2" in loader, "Native invoice loader uses the inline bank selector")
+check("Select Bank Payments</button>" not in bank and "box.appendChild(overlay);redraw();" in bank, "Registered bank list renders inline")
+check("walletSnapshot()" in bank and "BBInvoiceMultiSourceSelection" in bank, "Registered wallet validation and multi-source settlement retained")
 print("All installed Invoice resume and responsive workspace regression checks passed.")
