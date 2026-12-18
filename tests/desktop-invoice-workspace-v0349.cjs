@@ -45,7 +45,7 @@ console.log('PASS editable paper number, server direct reset, customer-wide dupl
 
 const splitBalance=read('big-brother-invoice-generator/split-payment-v1.js'),bankBalance=read('big-brother-invoice-generator/invoice-bank-currency-equivalent-v1.js');
 for(const script of [splitBalance,bankBalance])new Function(script);
-for(const file of ['split-payment-v1.js','invoice-bank-currency-equivalent-v1.js'])assert(i.includes(file+'?v=20261217-payment-balance1'));
+for(const loader of [i,m]){assert(loader.includes('split-payment-v1.js?v=20261217-payment-balance1'));assert(loader.includes('invoice-bank-currency-equivalent-v1.js?v=20261218-unified-wallet1'));}
 const balanceNodes={};
 for(const id of ['paymentMethod','grandTotal','currency','splitCashAmount','splitBankAmount','amountPaid','bbPartialPaymentBalance','splitPaymentHelp','bbApplyCashRemainder','bbApplyBankRemainder','bbPaymentBalanceNote','bbActualBankAmount','bbActualBankCurrency','exchangeRate','transactionId','bbInvoiceBankEquivalentV1','bbBankEquivalentText','bbBankEquivalentAvailable','bbBankEquivalentApply'])balanceNodes[id]={value:'',textContent:'',style:{},dispatchEvent(){},setAttribute(){},removeAttribute(){}};
 const balanceDoc={getElementById:id=>balanceNodes[id]||null,readyState:'loading',addEventListener(){}};
