@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.57
+APPROVED_VERSION=0.3.58
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -370,3 +370,8 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Owner approved the PWA inline selector and requested native Windows and Android delivery. Development channel only.
 - Pin reviewed bank protection, currency equivalent and adapter assets; refresh desktop and mobile loaders. Preserve other module pins and existing database validation. No database changes.
 - Exact main CI and release verification required; native device acceptance pending.
+
+## Approved scope v0.3.58 — Remove legacy bank wallet conflict
+
+- Owner reported duplicate wallet and failed invoice completion on Windows. Remove the two obsolete pilot loader entries; retain unified selector and existing atomic server validation. No database changes.
+- Guard desktop and mobile loaders against legacy overrides. Exact main CI required before dev publication; device acceptance pending.
