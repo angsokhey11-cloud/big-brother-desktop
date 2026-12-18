@@ -235,6 +235,8 @@ def bundle() -> None:
             for relative, override_sha in item.get("fileOverrides", {}).items():
                 if (name, relative) not in {
                      ("big-brother-notification-center", "staff-assistant-mapping.html"),
+                     ("big-brother-notification-center", "bank-transaction-bulk-review.html"),
+                     ("big-brother-admin-work", "bank-register.html"),
                      ("big-brother-dashboard", "dashboard-sidebar-toggle-v1.js"),
                      ("big-brother-invoice-generator", "desktop-invoice-range-v1.js"),
                      ("big-brother-invoice-generator", "invoice-workspace-v1.js"),
