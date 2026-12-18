@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.58
+APPROVED_VERSION=0.3.59
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -375,3 +375,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 
 - Owner reported duplicate wallet and failed invoice completion on Windows. Remove the two obsolete pilot loader entries; retain unified selector and existing atomic server validation. No database changes.
 - Guard desktop and mobile loaders against legacy overrides. Exact main CI required before dev publication; device acceptance pending.
+
+## Approved scope v0.3.59 — Bank Review outlet allocation
+
+- Owner requested Windows delivery of Bank Review shared payer A/R allocation and inactive customer filter.
+- Pin only reviewed Bank Review and manual Bank Register HTML; preserve other modules and existing native wallet correction. Backend already deployed; no additional database changes in this release.
+- Exact main CI must pass before publication; authenticated end-to-end acceptance pending.
