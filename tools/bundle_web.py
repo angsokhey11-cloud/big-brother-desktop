@@ -163,6 +163,15 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         return data
     if repo != "big-brother-invoice-generator" or relative != "index.html":
         return data
+    # The unified selector owns the wallet API. The old pilot overwrites it.
+    for legacy in (
+        "preview/multi-source-wallet-preview.js?v=20261026-dev2",
+        "preview/multi-source-wallet-panel.js?v=20261027-customer-isolation1",
+    ):
+        lines = data.splitlines(keepends=True)
+        if sum(legacy in line for line in lines) != 1:
+            raise RuntimeError("Legacy wallet loader marker changed: " + legacy)
+        data = "".join(line for line in lines if legacy not in line)
     # Retain the installed loader, changing only reviewed invoice asset versions.
     for previous, current in (
         ("desktop-source-v20260924-invoiceseq1.html?v=20261120-date-default1", "desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2"),
