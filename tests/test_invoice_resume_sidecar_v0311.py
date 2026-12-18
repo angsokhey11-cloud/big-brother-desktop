@@ -58,6 +58,7 @@ check(
 )
 bank = (invoice_dir / "bank-payment-protection-v2.js").read_text(encoding="utf-8")
 for loader in (invoice_loader, mobile_loader):
+    check("preview/multi-source-wallet-preview.js" not in loader and "preview/multi-source-wallet-panel.js" not in loader, "Legacy pilot cannot override unified wallet selection")
     check("bank-payment-protection-v2.js?v=20261218-inline-wallet2" in loader, "Native invoice loader uses the inline bank selector")
 check("Select Bank Payments</button>" not in bank and "box.appendChild(overlay);redraw();" in bank, "Registered bank list renders inline")
 check("walletSnapshot()" in bank and "BBInvoiceMultiSourceSelection" in bank, "Registered wallet validation and multi-source settlement retained")
