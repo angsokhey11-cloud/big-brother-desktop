@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.59
+APPROVED_VERSION=0.3.60
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -381,3 +381,8 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Owner requested Windows delivery of Bank Review shared payer A/R allocation and inactive customer filter.
 - Pin only reviewed Bank Review and manual Bank Register HTML; preserve other modules and existing native wallet correction. Backend already deployed; no additional database changes in this release.
 - Exact main CI must pass before publication; authenticated end-to-end acceptance pending.
+
+## Approved scope v0.3.60 — Batch Report product order
+
+- Owner requested Windows and Android delivery of approved default product sorting in Batch Report and Batch Editor.
+- Pin reviewed stock report assets only; preserve all accounting and stock logic and previous Bank Review changes. Exact main CI required before Windows publication; native acceptance pending.
