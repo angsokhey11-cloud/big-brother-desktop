@@ -116,7 +116,13 @@
     },
     {
       "name": "big-brother-stock-report",
-      "sha": "bb6eedecee02afd35042fffe385eccf6ca6f96dd"
+      "sha": "bb6eedecee02afd35042fffe385eccf6ca6f96dd",
+      "fileOverrides": {
+        "batch-v2-page.js": "7fb45e98d123383c3a01f785f3c35be8fbd980d7",
+        "batch-report.html": "9eb5cb1d24fd12823d61c45d68f93cfaf7da8606",
+        "batch-mobile.html": "9eb5cb1d24fd12823d61c45d68f93cfaf7da8606",
+        "closed-batch.html": "9eb5cb1d24fd12823d61c45d68f93cfaf7da8606"
+      }
     },
     {
       "name": "big-brother-damaged-stock",
