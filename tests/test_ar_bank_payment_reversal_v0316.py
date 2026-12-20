@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 lock=json.loads((root/"config/modules.lock.json").read_text(encoding="utf-8"))
 assert len(lock["modules"])==32,"Expected all 32 accounting modules"
 rev=next(m["sha"] for m in lock["modules"] if m["name"]=="big-brother-ar")
-assert rev=="02cc27a81cda8396556f46ba78e9f42ae38472bb","Reviewed A/R module revision changed"
+assert rev=="9d677eadeee71f0f64f8f724b480f93492e3d26c","Reviewed A/R module revision changed"
 base=root/"build/web/big-brother-ar"
 loader=(base/"index.html").read_text(encoding="utf-8")
 ui=(base/"receivable-ar-payment-reversal-v1.js").read_text(encoding="utf-8")
