@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.63
+APPROVED_VERSION=0.3.64
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -401,3 +401,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved v0.3.63 changes
 
 - Mixed USD and KHR purchases, independent balances and supplier settlement rates.
+
+## Approved v0.3.64 changes
+
+- Currency-aware purchase edits and multi-invoice supplier payments.
