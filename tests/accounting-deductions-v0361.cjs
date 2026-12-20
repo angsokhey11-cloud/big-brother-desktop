@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'../build/web');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const ar=read('big-brother-ar/ar-bank-assistant-v1.js');
+for(const x of ['ledgerEntries','bb_customer_balance_refund_edit_date_v1','bb_customer_balance_refund_reverse_v1','Select consolidated balance'])assert(ar.includes(x),x);
+const wallet=read('big-brother-invoice-generator/bank-payment-protection-v2.js');
+for(const x of ['walletEntries','allocateConsolidation','consolidation_id'])assert(wallet.includes(x),x);
+assert(read('big-brother-invoice-generator/index.html').includes('bank-payment-protection-v2.js?v=20261220-consolidated-wallet1'));
+assert(read('big-brother-invoice-generator/invoice-customer-bank-balance-header-v1.js').includes('consolidation_id'));
+const cash=read('big-brother-daily-cash-collection/admin-close-salesman-refunds-v1.js');
+for(const x of ['amountUSD','autoRate','Use calculated rate','bbCustomerRefundChoices'])assert(cash.includes(x),x);
+assert(read('big-brother-daily-cash-collection/admin-salesman-refund-overview-v1.js').includes('Salesman Cash Deductions'));
+for(const p of ['index.html','mobile.html'])assert(read('big-brother-daily-cash-collection/'+p).includes('20261220-recorded-expense-fx1'));
+console.log('PASS packaged consolidated wallets, refund history, deductions and closing rate');
