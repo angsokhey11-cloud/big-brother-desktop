@@ -154,7 +154,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         for previous, current in (
             ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261218-unified-wallet1"),
             ("split-payment-v1.js?v=20260925-mobile-desktopcore1", "split-payment-v1.js?v=20261217-payment-balance1"),
-            ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261218-inline-wallet2"),
+            ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261220-consolidated-wallet1"),
             ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261218-unified-wallet1"),
         ):
             if data.count(previous) != 1:
@@ -177,10 +177,11 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         ("desktop-source-v20260924-invoiceseq1.html?v=20261120-date-default1", "desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2"),
         ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261218-unified-wallet1"),
         ("invoice-workspace-v1.js?v=20261216-workspace2", "invoice-workspace-v1.js?v=20261217-personal-scan-upload1"),
+        ("invoice-customer-bank-balance-header-v1.js?v=20261020-bulk-bank-v1", "invoice-customer-bank-balance-header-v1.js?v=20261220-consolidated-wallet1"),
         ("desktop-invoice-range-v1.js?v=20261210-exact-skip1", "desktop-invoice-range-v1.js?v=20261217-batch-reset2"),
         ("split-payment-v1.js?v=20260924-cashbank1", "split-payment-v1.js?v=20261217-payment-balance1"),
         ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261218-unified-wallet1"),
-        ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261218-inline-wallet2"),
+        ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261220-consolidated-wallet1"),
     ):
         if data.count(previous) != 1:
             raise RuntimeError(f"Invoice session 1 loader marker changed: {previous}")
@@ -249,6 +250,7 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "split-payment-v1.js"),
                      ("big-brother-invoice-generator", "invoice-bank-currency-equivalent-v1.js"),
                      ("big-brother-invoice-generator", "bank-payment-protection-v2.js"),
+                     ("big-brother-invoice-generator", "invoice-customer-bank-balance-header-v1.js"),
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
                      ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
