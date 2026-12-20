@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.61
+APPROVED_VERSION=0.3.62
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -393,3 +393,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Pin A/R consolidated balance and refund edit/reversal, expense source, cash collection deductions/receipts and automatic closing rate, and Admin Work. Preserve desktop-only invoice and browser integration and unrelated module pins.
 - Update invoice wallet and header assets only; maintain existing server permission and transaction protection. No database mutations in this package.
 - Exact main CI and release checks required. Native-device acceptance pending.
+
+## Approved scope v0.3.62 — Batch workspace
+
+- Owner requested Windows delivery of compact stock reports, invoice products and centered conditional adjustment columns. Preserve stock and permission checks. Device acceptance pending.

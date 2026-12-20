@@ -119,7 +119,7 @@
       "name": "big-brother-stock-report",
       "sha": "bb6eedecee02afd35042fffe385eccf6ca6f96dd",
       "fileOverrides": {
-        "batch-v2-page.js": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
+        "batch-v2-page.js": "fb774bb49abc0a21d62a3abe08321ed1ce56565b",
         "batch-mobile.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
         "batch-report.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
         "closed-batch.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a"
