@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.60
+APPROVED_VERSION=0.3.61
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -386,3 +386,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 
 - Owner requested Windows and Android delivery of approved default product sorting in Batch Report and Batch Editor.
 - Pin reviewed stock report assets only; preserve all accounting and stock logic and previous Bank Review changes. Exact main CI required before Windows publication; native acceptance pending.
+
+## Approved scope v0.3.61 — Consolidated balances and salesman cash deductions
+
+- Owner requested native Windows and Android delivery after accepting the PWA accounting changes.
+- Pin A/R consolidated balance and refund edit/reversal, expense source, cash collection deductions/receipts and automatic closing rate, and Admin Work. Preserve desktop-only invoice and browser integration and unrelated module pins.
+- Update invoice wallet and header assets only; maintain existing server permission and transaction protection. No database mutations in this package.
+- Exact main CI and release checks required. Native-device acceptance pending.
