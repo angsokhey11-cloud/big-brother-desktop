@@ -19,7 +19,7 @@ const cash=read('big-brother-daily-cash-collection/legacy-google-v4.7.html'),cas
 for(const code of [saleAdapter,receipts,refund])new Function(code);
 for(const page of [sale,saleLoader,cash,cashLoader,scanner])for(const m of page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(m[1].trim())new Function(m[1]);
 assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261217-wide-preview4'));
-assert(cashLoader.includes('20261217-date-salesman5'));assert(cashLoader.includes('bb-dcc-compact-actions'));assert(cashLoader.includes('bb-dcc-selected-salesman{display:none!important}'));assert(cash.includes('dccDisplayCollectionDate'));assert(cash.includes('dccSalesmanHeader'));
+assert(cashLoader.includes('20261220-deduction-rate2'));assert(cashLoader.includes('bb-dcc-compact-actions'));assert(cashLoader.includes('bb-dcc-selected-salesman{display:none!important}'));assert(cash.includes('dccDisplayCollectionDate'));assert(cash.includes('dccSalesmanHeader'));
 assert(receipts.includes('width:90vw;height:90dvh'));assert(receipts.includes('@page{size:A4 landscape'));assert(receipts.includes('bb_dcc_closing_receipts_v1'));assert(refund.includes("createElement('details')"));assert(refund.includes("if(section.open&&!loaded)"));
 console.log('PASS packaged batch sales, compact cash and landscape receipt contracts');
 
