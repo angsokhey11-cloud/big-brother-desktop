@@ -62,19 +62,19 @@
     },
     {
       "name": "big-brother-purchase-recorder",
-      "sha": "191dc7bf68771e7f4af57ed227ddcefa34f60afb"
+      "sha": "f160c05ed1acd7ea299843ce5e86427a24302270"
     },
     {
       "name": "big-brother-puchase-history",
-      "sha": "6f1578b1d50e895b49b91e10cdd2181aee40d406"
+      "sha": "51f03345df9dcc6a4c926d72dc8fc6ccf287fde9"
     },
     {
       "name": "big-brother-purchase-payable-invoice",
-      "sha": "71b5c12a23d6d00a1343d75f2e535e54e2a2aa51"
+      "sha": "f9c30b0028143797b5f8fbcc56b140062cd88fda"
     },
     {
       "name": "big-brother-purchase-payment-history",
-      "sha": "dba0838849d1022ea3eba9b43b2976b4040651ff"
+      "sha": "21a244deb3cd8f359a3d24ee5b716fac3d9c6ff6"
     },
     {
       "name": "big-brother-daily-cash-collection",

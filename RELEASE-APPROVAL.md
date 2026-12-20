@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.62
+APPROVED_VERSION=0.3.63
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -397,3 +397,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved scope v0.3.62 — Batch workspace
 
 - Owner requested Windows delivery of compact stock reports, invoice products and centered conditional adjustment columns. Preserve stock and permission checks. Device acceptance pending.
+
+## Approved v0.3.63 changes
+
+- Mixed USD and KHR purchases, independent balances and supplier settlement rates.
