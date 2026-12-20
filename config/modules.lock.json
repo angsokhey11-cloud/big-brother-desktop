@@ -14,7 +14,8 @@
         "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4",
         "split-payment-v1.js": "4cda2ace08d9ab8334cdd9322b632a47618f125e",
         "invoice-bank-currency-equivalent-v1.js": "a8067241a68084a9150527a5b58d95a55be882e5",
-        "bank-payment-protection-v2.js": "0fb1fadc97cc33b4647a99aedd9502393da7780d"
+        "bank-payment-protection-v2.js": "ef5af20d27127ee1958eadda5b6b872109914875",
+        "invoice-customer-bank-balance-header-v1.js": "ef5af20d27127ee1958eadda5b6b872109914875"
       }
     },
     {
@@ -38,7 +39,7 @@
     },
     {
       "name": "big-brother-ar",
-      "sha": "02cc27a81cda8396556f46ba78e9f42ae38472bb"
+      "sha": "9d677eadeee71f0f64f8f724b480f93492e3d26c"
     },
     {
       "name": "big-brother-payment-history",
@@ -77,7 +78,7 @@
     },
     {
       "name": "big-brother-daily-cash-collection",
-      "sha": "cbd2cbbf65bc01ea2b69109d742a9c747f8c8a6e"
+      "sha": "e61643c7e54a548eeaddd8964300d50dd9b5156a"
     },
     {
       "name": "big-brother-daily-receivable-cash-summary",
@@ -85,7 +86,7 @@
     },
     {
       "name": "big-brother-admin-work",
-      "sha": "622c1079559bba7055073ddf0bb6e46f734750ff",
+      "sha": "d8d326b6a069328f04d723633bb17e91c2531a48",
       "fileOverrides": {
         "bank-register.html": "892182fc3cd9b57c4bb8e444561d47981a7d37ea"
       }
@@ -112,7 +113,7 @@
     },
     {
       "name": "big-brother-expenses",
-      "sha": "d5fef9584826c2905830e4cd6d440fd95833997d"
+      "sha": "00d41bf32439d19f6f580ec0f6f42591b781eeba"
     },
     {
       "name": "big-brother-stock-report",
