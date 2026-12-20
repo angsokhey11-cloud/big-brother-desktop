@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const dash=read('big-brother-dashboard/legacy-dashboard-v3.40.html');
 assert(dash.includes('https://app.bigbrother.test/invoice-history/index.html?embed=1'));
 assert(dash.includes('https://app.bigbrother.test/big-brother-ar/index.html?embed=1&view=all'));
-for(const p of ['index.html','all-receivable-engine-mobile.html'])assert(read('big-brother-ar/'+p).includes('ar-bank-assistant-v1.js?v=20261210-bba-ledger2'));
+for(const p of ['index.html','all-receivable-engine-mobile.html'])assert(read('big-brother-ar/'+p).includes('ar-bank-assistant-v1.js?v=20261220-refund-date3'));
 const index=read('invoice-history/index.html'),all=read('invoice-history/invoice-history-all.html');
 assert(index.includes('installHistoryDesktopBufferV3()'));
 assert(index.includes('supabase-history-adapter.js?v=20261217-paper-number1'));
