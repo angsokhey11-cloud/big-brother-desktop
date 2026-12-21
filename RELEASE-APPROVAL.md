@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.67
+APPROVED_VERSION=0.3.68
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -421,3 +421,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved v0.3.67 — Purchase product picker polish
 
 - Thin dividers, regular product names, muted codes, one-based row numbering, responsive rows and preserved keyboard/touch selection. Only the Purchase Recorder module pin changes; all accounting and native release gates remain unchanged.
+
+## Approved v0.3.68 — Invoice product rows and Direct Sale date
+
+- Scope: one shared invoice script override and two installed loader cache marker substitutions. Drag/keyboard ordering retains unique line identity, preview and save order; date display syncs on reset. Preserve batch limits and all other pins.

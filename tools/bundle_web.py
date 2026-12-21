@@ -264,6 +264,7 @@ def bundle() -> None:
                      ("invoice-history", "supabase-history-adapter.js"),
                      ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
                      ("big-brother-invoice-generator", "desktop-product-picker-v1.js"),
+                     ("big-brother-invoice-generator", "batch-selling-date-window-v1.js"),
                      ("big-brother-stock-managemenet", "desktop-keyin-parity-v1.js"),
                      ("big-brother-stock-managemenet", "stock-allocation-prefill-v1.js"),
                      ("big-brother-stock-managemenet", "batch-transfer-prefill-v1.js"),
@@ -312,6 +313,9 @@ def bundle() -> None:
                     data = patch_desktop_native_ar_album(name, rel.as_posix(), data)
                     data = patch_desktop_native_ar_pdf(name, rel.as_posix(), data)
                     data = patch_desktop_invoice_viewport(name, rel.as_posix(), data)
+                    if name == "big-brother-invoice-generator" and rel.as_posix() in ("index.html", "mobile.html"):
+                        data = data.replace("batch-selling-date-window-v1.js?v=20261118-sticky-batch-date-v2", "batch-selling-date-window-v1.js?v=20261221-row-order-date3")
+
                     for url in HTTP_RE.findall(data):
                         host = urlparse(url).netloc.lower()
                         if host not in ("app.bigbrother.test", "angsokhey11-cloud.github.io"):
