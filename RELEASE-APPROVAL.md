@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.64
+APPROVED_VERSION=0.3.65
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -405,3 +405,10 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved v0.3.64 changes
 
 - Currency-aware purchase edits and multi-invoice supplier payments.
+
+## Approved v0.3.65 — responsive purchase workspace
+
+- Owner approved the three responsive purchase modules for PC, Windows, PWA and bundled Android, including the standard development updater.
+- Latest 30 records first; one background snapshot, client-side incremental display, full filtered totals. Compact responsive tables, receipt and payment forms. Received item identity and backend quantity floor preserved.
+- Mocked browser regression passed across 320, 390, 768 and 1440px. Production RPC read checks and rolled-back quantity guard checks passed; CI and in-app acceptance remain separate.
+- No unrelated module pins changed. Release only after main CI succeeds.
