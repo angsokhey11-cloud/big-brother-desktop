@@ -254,6 +254,14 @@ def bundle() -> None:
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
                      ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
+                     ("big-brother-invoice-generator", "desktop-product-picker-v1.js"),
+                     ("big-brother-invoice-generator", "mobile.html"),
+                     ("big-brother-stock-managemenet", "desktop-keyin-parity-v1.js"),
+                     ("big-brother-stock-managemenet", "stock-allocation-prefill-v1.js"),
+                     ("big-brother-stock-managemenet", "batch-transfer-prefill-v1.js"),
+                     ("big-brother-stock-managemenet", "mobile.html"),
+                     ("big-brother-stock-report", "index.html"),
+                     ("big-brother-stock-report", "batch-v2-page.js"),
                  }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):

@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.65
+APPROVED_VERSION=0.3.66
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -412,3 +412,8 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Latest 30 records first; one background snapshot, client-side incremental display, full filtered totals. Compact responsive tables, receipt and payment forms. Received item identity and backend quantity floor preserved.
 - Mocked browser regression passed across 320, 390, 768 and 1440px. Production RPC read checks and rolled-back quantity guard checks passed; CI and in-app acceptance remain separate.
 - No unrelated module pins changed. Release only after main CI succeeds.
+
+## Approved v0.3.66 change — Company product arrangement
+
+- Central live company product arrangement, dedicated Product Details mobile entry, and shared product order for invoice, purchase, stock key-in, prefill, and live/batch reports. Preserve existing pinned native and accounting modules except the explicitly reviewed ordering files.
+- Existing database migration is applied separately; no automatic database migration from the installer.

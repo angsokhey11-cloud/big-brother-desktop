@@ -15,7 +15,9 @@
         "split-payment-v1.js": "4cda2ace08d9ab8334cdd9322b632a47618f125e",
         "invoice-bank-currency-equivalent-v1.js": "a8067241a68084a9150527a5b58d95a55be882e5",
         "bank-payment-protection-v2.js": "ef5af20d27127ee1958eadda5b6b872109914875",
-        "invoice-customer-bank-balance-header-v1.js": "ef5af20d27127ee1958eadda5b6b872109914875"
+        "invoice-customer-bank-balance-header-v1.js": "ef5af20d27127ee1958eadda5b6b872109914875",
+        "desktop-product-picker-v1.js": "84d671f169c4dccebf96cb2839c2f627d822c89c",
+        "mobile.html": "84d671f169c4dccebf96cb2839c2f627d822c89c"
       }
     },
     {
@@ -57,7 +59,11 @@
       "name": "big-brother-stock-managemenet",
       "sha": "01f80d059213639f37ea3c8941a5e14846136b84",
       "fileOverrides": {
-        "back-sale-prefill-v1.js": "729748d5f3ab2a65540236e8ae332811c781a065"
+        "back-sale-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
+        "desktop-keyin-parity-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
+        "stock-allocation-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
+        "batch-transfer-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
+        "mobile.html": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7"
       }
     },
     {
@@ -101,11 +107,11 @@
     },
     {
       "name": "big-brother-products-editor",
-      "sha": "38e750838b4b1dc49355d06a1fe4106fd5abda2c"
+      "sha": "d23614bd4cf47256d822295aa8f06092598e540d"
     },
     {
       "name": "big-brother-sales-support",
-      "sha": "4a2ef90c56b5dd00bd3dbe179326c2d1b4848d4d"
+      "sha": "78fa1702c9884632f3c6ee5e9db25f3a933d1bf9"
     },
     {
       "name": "big-brother-public-cal",
@@ -119,10 +125,11 @@
       "name": "big-brother-stock-report",
       "sha": "bb6eedecee02afd35042fffe385eccf6ca6f96dd",
       "fileOverrides": {
-        "batch-v2-page.js": "fb774bb49abc0a21d62a3abe08321ed1ce56565b",
+        "batch-v2-page.js": "d35a26abf5be979f848534c0ce329a38308b2292",
         "batch-mobile.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
         "batch-report.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
-        "closed-batch.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a"
+        "closed-batch.html": "06d8527e2ca9fad7ef722cc2aec39426cce5c22a",
+        "index.html": "d35a26abf5be979f848534c0ce329a38308b2292"
       }
     },
     {
@@ -163,7 +170,7 @@
     },
     {
       "name": "big-brother-stock-allocation",
-      "sha": "796ed946d5a31343991af30da4d11903ebc167cc"
+      "sha": "3314a7c2c09df65b62b85544c099f79123addcc4"
     }
   ]
 }
