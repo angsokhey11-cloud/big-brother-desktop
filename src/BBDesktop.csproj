@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.66: Company product order and Product Details. -->
-    <Version>0.3.66</Version>
+    <!-- v0.3.67: Responsive purchase product picker. -->
+    <Version>0.3.67</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

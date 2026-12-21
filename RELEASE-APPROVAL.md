@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.66
+APPROVED_VERSION=0.3.67
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -417,3 +417,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 
 - Central live company product arrangement, dedicated Product Details mobile entry, and shared product order for invoice, purchase, stock key-in, prefill, and live/batch reports. Preserve existing pinned native and accounting modules except the explicitly reviewed ordering files.
 - Existing database migration is applied separately; no automatic database migration from the installer.
+
+## Approved v0.3.67 — Purchase product picker polish
+
+- Thin dividers, regular product names, muted codes, one-based row numbering, responsive rows and preserved keyboard/touch selection. Only the Purchase Recorder module pin changes; all accounting and native release gates remain unchanged.
