@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.68: Invoice row ordering and Direct Sale date sync. -->
-    <Version>0.3.68</Version>
+    <!-- v0.3.69: Repair invoice feature script loading. -->
+    <Version>0.3.69</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

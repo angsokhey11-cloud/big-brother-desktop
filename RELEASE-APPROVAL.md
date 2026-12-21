@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.68
+APPROVED_VERSION=0.3.69
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -425,3 +425,8 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved v0.3.68 — Invoice product rows and Direct Sale date
 
 - Scope: one shared invoice script override and two installed loader cache marker substitutions. Drag/keyboard ordering retains unique line identity, preview and save order; date display syncs on reset. Preserve batch limits and all other pins.
+
+## Approved v0.3.69 — Invoice loader repair
+
+- Restore the date/order script in the bundled desktop loader and keep the mobile product-order script outside the printable template.
+- Run the rendered loader regression on both entry points before packaging. No database or accounting logic changes.

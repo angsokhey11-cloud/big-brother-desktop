@@ -169,7 +169,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         if data.count(head_marker) != 1 or data.count(body_marker) != 1:
             raise RuntimeError("Mobile product ordering injection markers changed")
         data = data.replace(head_marker, "        +'<scr'+'ipt src=\"../big-brother-products-editor/company-product-order.js?v=20261221-order1\"></scr'+'ipt>'\n" + head_marker, 1)
-        return data.replace(body_marker, "      html=html.replace('</body>','<scr'+'ipt>(function(){const base=getInvoiceSearchPool;getInvoiceSearchPool=function(){const rows=base.apply(this,arguments);return rows.slice().sort((a,b)=>window.BBProductOrder?.compare(a,b)||0)};document.getElementById(\"productSearch\")?.addEventListener(\"focus\",()=>window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))}));window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))});})();</scr'+'ipt></body>');\n" + body_marker, 1)
+        return data.replace(body_marker, "      const bbOrderBody=html.toLowerCase().lastIndexOf('</body>');if(bbOrderBody<0)throw Error('Invoice body missing');html=html.slice(0,bbOrderBody)+'<scr'+'ipt>(function(){const base=getInvoiceSearchPool;getInvoiceSearchPool=function(){const rows=base.apply(this,arguments);return rows.slice().sort((a,b)=>window.BBProductOrder?.compare(a,b)||0)};document.getElementById(\"productSearch\")?.addEventListener(\"focus\",()=>window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))}));window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))});})();</scr'+'ipt>'+html.slice(bbOrderBody);\n" + body_marker, 1)
     if repo != "big-brother-invoice-generator" or relative != "index.html":
         return data
     # The unified selector owns the wallet API. The old pilot overwrites it.
@@ -181,6 +181,13 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         if sum(legacy in line for line in lines) != 1:
             raise RuntimeError("Legacy wallet loader marker changed: " + legacy)
         data = "".join(line for line in lines if legacy not in line)
+    # The two removed pilot script lines leave their concatenation operators.
+    # Collapse the exact dangling operators so the date/order script is emitted
+    # as a script tag, not unary-plus NaN.
+    dangling = r"(featureScripts\s*\+)\s*\+\s*\+(?='<scr'\+'ipt src=\"batch-selling-date-window-v1\.js)"
+    data, fixes = re.subn(dangling, r"\1\n        ", data)
+    if fixes != 1:
+        raise RuntimeError("Invoice feature script join changed")
     # Retain the installed loader, changing only reviewed invoice asset versions.
     for previous, current in (
         ("desktop-source-v20260924-invoiceseq1.html?v=20261120-date-default1", "desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2"),
