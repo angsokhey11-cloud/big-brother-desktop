@@ -140,9 +140,13 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
 def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
     if repo == "big-brother-stock-managemenet" and relative in ("index.html", "mobile.html"):
         previous = "back-sale-prefill-v1.js?v=" + ("20261024-manual-refresh1" if relative == "index.html" else "20261003-damagevisibility1")
-        if data.count(previous) != 1:
-            raise RuntimeError("Back Sale import loader marker changed")
-        return data.replace(previous, "back-sale-prefill-v1.js?v=20261217-prefill-lock1", 1)
+        current = "back-sale-prefill-v1.js?v=20261217-prefill-lock1"
+        if data.count(previous) == 1:
+            return data.replace(previous, current, 1)
+        if relative == "mobile.html" and data.count(current) == 1:
+            # The reviewed order-aware mobile source already contains the lock.
+            return data
+        raise RuntimeError("Back Sale import loader marker changed")
     if repo == "invoice-history" and relative == "index.html":
         for previous in ("legacy-google-v4.6.3.html?v=20261214-edit-permission1",
                          "supabase-history-adapter.js?v=20261216-workspace2"):
@@ -160,7 +164,12 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
             if data.count(previous) != 1:
                 raise RuntimeError("Mobile invoice loader marker changed: " + previous)
             data = data.replace(previous, current, 1)
-        return data
+        head_marker = "        +html.slice(headClose);"
+        body_marker = "      document.open();"
+        if data.count(head_marker) != 1 or data.count(body_marker) != 1:
+            raise RuntimeError("Mobile product ordering injection markers changed")
+        data = data.replace(head_marker, "        +'<scr'+'ipt src=\"../big-brother-products-editor/company-product-order.js?v=20261221-order1\"></scr'+'ipt>'\n" + head_marker, 1)
+        return data.replace(body_marker, "      html=html.replace('</body>','<scr'+'ipt>(function(){const base=getInvoiceSearchPool;getInvoiceSearchPool=function(){const rows=base.apply(this,arguments);return rows.slice().sort((a,b)=>window.BBProductOrder?.compare(a,b)||0)};document.getElementById(\"productSearch\")?.addEventListener(\"focus\",()=>window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))}));window.BBProductOrder?.ready().then(()=>{if(document.getElementById(\"productSearch\")?.value)document.getElementById(\"productSearch\").dispatchEvent(new Event(\"input\"))});})();</scr'+'ipt></body>');\n" + body_marker, 1)
     if repo != "big-brother-invoice-generator" or relative != "index.html":
         return data
     # The unified selector owns the wallet API. The old pilot overwrites it.
@@ -255,7 +264,6 @@ def bundle() -> None:
                      ("invoice-history", "supabase-history-adapter.js"),
                      ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
                      ("big-brother-invoice-generator", "desktop-product-picker-v1.js"),
-                     ("big-brother-invoice-generator", "mobile.html"),
                      ("big-brother-stock-managemenet", "desktop-keyin-parity-v1.js"),
                      ("big-brother-stock-managemenet", "stock-allocation-prefill-v1.js"),
                      ("big-brother-stock-managemenet", "batch-transfer-prefill-v1.js"),
