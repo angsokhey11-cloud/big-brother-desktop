@@ -17,6 +17,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
   });
   assert.deepEqual(errors,[],name);
   assert.ok(output.includes('<script src="batch-selling-date-window-v1.js?v=20261221-row-order-date3">'),name+' date/order script not emitted');
+  assert.ok(output.includes('<script src="invoice-bank-currency-equivalent-v1.js?v=20261222-matching-rate1">'),name+' matching rate script not emitted');
   assert.ok(!/NaN\s*<\/body>/i.test(output),name+' invalid feature concatenation');
   const scripts=[...output.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi)];
   for(const [i,match] of scripts.entries())new vm.Script(match[1],{filename:name+' inline #'+i});
@@ -26,4 +27,16 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
   }
   console.log('PASS '+name+' emits date/order asset and all rendered inline scripts parse');
  }
+ const rateSource=read('invoice-bank-currency-equivalent-v1.js');
+ const first=rateSource.indexOf('function matchingRate('),last=rateSource.indexOf('function renderMatchingRate(',first);
+ assert.ok(first>=0&&last>first,'matching-rate helper not bundled');
+ const sandbox={};vm.runInNewContext(rateSource.slice(first,last),sandbox);
+ const rate=sandbox.matchingRate;
+ assert.equal(rate({from:'KHR',to:'USD',method:'Bank',total:30,actual:120000}),4000);
+ assert.equal(rate({from:'USD',to:'KHR',method:'Bank',total:120000,actual:30}),4000);
+ assert.equal(rate({from:'KHR',to:'USD',method:'Partially Paid in Bank',total:30,actual:120000}),null);
+ assert.equal(rate({from:'KHR',to:'USD',method:'Cash + Bank',total:30,actual:120000}),null);
+ assert.equal(rate({from:'USD',to:'USD',method:'Bank',total:30,actual:30}),null);
+ assert.equal(rate({from:'USD',to:'KHR',method:'Bank',total:120000,actual:0}),null);
+ console.log('PASS bundled matching exchange rate in both directions and invalid/partial guard');
 })().catch(e=>{console.error(e);process.exitCode=1});

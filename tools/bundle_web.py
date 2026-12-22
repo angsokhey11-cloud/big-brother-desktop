@@ -159,7 +159,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
             ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261218-unified-wallet1"),
             ("split-payment-v1.js?v=20260925-mobile-desktopcore1", "split-payment-v1.js?v=20261217-payment-balance1"),
             ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261220-consolidated-wallet1"),
-            ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261218-unified-wallet1"),
+            ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261222-matching-rate1"),
         ):
             if data.count(previous) != 1:
                 raise RuntimeError("Mobile invoice loader marker changed: " + previous)
@@ -196,7 +196,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         ("invoice-customer-bank-balance-header-v1.js?v=20261020-bulk-bank-v1", "invoice-customer-bank-balance-header-v1.js?v=20261220-consolidated-wallet1"),
         ("desktop-invoice-range-v1.js?v=20261210-exact-skip1", "desktop-invoice-range-v1.js?v=20261217-batch-reset2"),
         ("split-payment-v1.js?v=20260924-cashbank1", "split-payment-v1.js?v=20261217-payment-balance1"),
-        ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261218-unified-wallet1"),
+        ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261222-matching-rate1"),
         ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261220-consolidated-wallet1"),
     ):
         if data.count(previous) != 1:
