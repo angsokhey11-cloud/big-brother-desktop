@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.72
+APPROVED_VERSION=0.3.73
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -445,3 +445,7 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 
 - Stock-Flow 038991273029fe03b00db00d3d7d400b4e6a3274 for desktop and mobile layouts. Preserve the app shell and earlier module pins.
 - Development build and review only. Distribution remains pending testing and approval.
+
+## v0.3.73 Stock-Flow layout approval
+
+Owner requested publication on 23-Dec-2026 after reviewing the live PWA. Use approved Stock-Flow revision 8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0, with compact receiving headers, desktop/mobile typography, centered quantities and smaller mobile buttons. Preserve all existing packaging and release guards. Publish only after exact main CI succeeds.

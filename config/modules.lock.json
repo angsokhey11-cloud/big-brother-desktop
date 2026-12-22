@@ -60,16 +60,16 @@
       "sha": "01f80d059213639f37ea3c8941a5e14846136b84",
       "fileOverrides": {
         "back-sale-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
-        "desktop-keyin-parity-v1.js": "038991273029fe03b00db00d3d7d400b4e6a3274",
+        "desktop-keyin-parity-v1.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
         "stock-allocation-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
         "batch-transfer-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
-        "mobile.html": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "index.html": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "legacy-google-v3.html": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "batch-v2-stock-guard.js": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "batch-existing-rollover-keyin-v1.js": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "damaged-clearance-keyin.js": "038991273029fe03b00db00d3d7d400b4e6a3274",
-        "stock-flow.js": "038991273029fe03b00db00d3d7d400b4e6a3274"
+        "mobile.html": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "index.html": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "legacy-google-v3.html": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "batch-v2-stock-guard.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "batch-existing-rollover-keyin-v1.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "damaged-clearance-keyin.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "stock-flow.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0"
       }
     },
     {
