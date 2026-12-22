@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.71
+APPROVED_VERSION=0.3.72
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -440,3 +440,8 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 - Owner requested both updates together for Windows development auto-update. Pin only the reviewed desktop-product-picker-v1.js (df6bd600656d46579fd82a79dbf88bc7d4bd935a) and shared supabase-adapter.js (bda4f784da700dd75f424d9f94ba81473ebc609c); refresh corresponding loader markers.
 - Four-row scrollable desktop picker, recent added product, duplicate opt-in, preserve invoice rows and stock safeguards. Customer suggestions rank local name matches, ignore spacing/punctuation, tolerate bounded spelling errors, and preserve location-first, explicit other-location RPC and exact selection/identity. No database migrations or financial changes.
 - Preserve existing native shell, update identity, other module pins, and all prior release gates. Publish only after exact main CI passes.
+
+## v0.3.72 development build
+
+- Stock-Flow 038991273029fe03b00db00d3d7d400b4e6a3274 for desktop and mobile layouts. Preserve the app shell and earlier module pins.
+- Development build and review only. Distribution remains pending testing and approval.
