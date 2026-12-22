@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.70
+APPROVED_VERSION=0.3.71
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -434,3 +434,9 @@ To approve the next version, bump the app/pack version, validate CI, update `APP
 ## Approved v0.3.70 — Matching exchange rate
 
 - Owner requested the approved cross-currency full bank-payment matching-rate UI in Windows via the existing development updater. Pin only invoice-bank-currency-equivalent-v1.js at 578669d08695d5b48c153573eacac1a4da29b6a6, refresh both loader markers, keep all existing module pins and accounting/security logic. Release only after exact main CI passes.
+
+## Approved v0.3.71 — Compact invoice picker and smart customer search
+
+- Owner requested both updates together for Windows development auto-update. Pin only the reviewed desktop-product-picker-v1.js (df6bd600656d46579fd82a79dbf88bc7d4bd935a) and shared supabase-adapter.js (bda4f784da700dd75f424d9f94ba81473ebc609c); refresh corresponding loader markers.
+- Four-row scrollable desktop picker, recent added product, duplicate opt-in, preserve invoice rows and stock safeguards. Customer suggestions rank local name matches, ignore spacing/punctuation, tolerate bounded spelling errors, and preserve location-first, explicit other-location RPC and exact selection/identity. No database migrations or financial changes.
+- Preserve existing native shell, update identity, other module pins, and all prior release gates. Publish only after exact main CI passes.

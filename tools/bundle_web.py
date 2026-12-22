@@ -156,7 +156,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         return data
     if repo == "big-brother-invoice-generator" and relative == "mobile.html":
         for previous, current in (
-            ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261218-unified-wallet1"),
+            ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261222-smart-customer1"),
             ("split-payment-v1.js?v=20260925-mobile-desktopcore1", "split-payment-v1.js?v=20261217-payment-balance1"),
             ("bank-payment-protection-v2.js?v=20261112-received-date-rule1", "bank-payment-protection-v2.js?v=20261220-consolidated-wallet1"),
             ("invoice-bank-currency-equivalent-v1.js?v=20261027-customer-bank-reset1", "invoice-bank-currency-equivalent-v1.js?v=20261222-matching-rate1"),
@@ -191,7 +191,8 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
     # Retain the installed loader, changing only reviewed invoice asset versions.
     for previous, current in (
         ("desktop-source-v20260924-invoiceseq1.html?v=20261120-date-default1", "desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2"),
-        ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261218-unified-wallet1"),
+        ("supabase-adapter.js?v=20261210-location-v2", "supabase-adapter.js?v=20261222-smart-customer1"),
+        ("desktop-product-picker-v1.js?v=20261216-product-list2", "desktop-product-picker-v1.js?v=20261222-compact-picker1"),
         ("invoice-workspace-v1.js?v=20261216-workspace2", "invoice-workspace-v1.js?v=20261217-personal-scan-upload1"),
         ("invoice-customer-bank-balance-header-v1.js?v=20261020-bulk-bank-v1", "invoice-customer-bank-balance-header-v1.js?v=20261220-consolidated-wallet1"),
         ("desktop-invoice-range-v1.js?v=20261210-exact-skip1", "desktop-invoice-range-v1.js?v=20261217-batch-reset2"),

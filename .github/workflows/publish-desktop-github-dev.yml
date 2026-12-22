@@ -241,6 +241,8 @@ jobs:
         run: |
           node tests/desktop-product-list-v0349.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Product selector regression failed' }
+          node tests/invoice-smart-customer-search.cjs build/web/big-brother-invoice-generator/supabase-adapter.js
+          if ($LASTEXITCODE -ne 0) { throw 'Smart customer search regression failed' }
           node tests/customer-workspace-v0349.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Customer workspace regression failed' }
           node tests/desktop-invoice-workspace-v0349.cjs

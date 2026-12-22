@@ -33,11 +33,11 @@ check(
     "Stale Batch invoice-number RPC responses cannot replace a newer selection",
 )
 check(
-    "supabase-adapter.js?v=20261218-unified-wallet1" in invoice_loader,
+    "supabase-adapter.js?v=20261222-smart-customer1" in invoice_loader,
     "Desktop generator uses revised Supabase adapter",
 )
 check(
-    "supabase-adapter.js?v=20261218-unified-wallet1" in mobile_loader,
+    "supabase-adapter.js?v=20261222-smart-customer1" in mobile_loader,
     "Mobile PWA generator uses revised Supabase adapter",
 )
 check(

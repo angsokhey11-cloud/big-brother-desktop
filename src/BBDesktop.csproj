@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.70: Matching exchange rate for cross-currency bank invoices. -->
-    <Version>0.3.70</Version>
+    <!-- v0.3.71: Compact product picker and smart customer search. -->
+    <Version>0.3.71</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

@@ -19,7 +19,7 @@ assert "#moduleFrame{display:block;width:100%!important" in dashboard
 assert "doc.location.origin!==location.origin" in dashboard
 assert "bbDesktopPwaViewportFitV1" in invoice
 assert "bbNativeFitHead" in invoice
-assert "desktop-product-picker-v1.js?v=20261216-product-list2" in invoice
+assert "desktop-product-picker-v1.js?v=20261222-compact-picker1" in invoice
 assert "invoice-workspace-v1.js?v=20261217-personal-scan-upload1" in invoice
 assert "bbDesktopPwaViewportFitV1" not in mobile
 assert "@media screen" in css and "max-width:none!important" in css
