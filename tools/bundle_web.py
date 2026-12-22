@@ -143,7 +143,7 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         current = "back-sale-prefill-v1.js?v=20261217-prefill-lock1"
         if data.count(previous) == 1:
             return data.replace(previous, current, 1)
-        if relative == "mobile.html" and data.count(current) == 1:
+        if data.count(current) == 1:
             # The reviewed order-aware mobile source already contains the lock.
             return data
         raise RuntimeError("Back Sale import loader marker changed")
@@ -276,7 +276,13 @@ def bundle() -> None:
                      ("big-brother-stock-managemenet", "desktop-keyin-parity-v1.js"),
                      ("big-brother-stock-managemenet", "stock-allocation-prefill-v1.js"),
                      ("big-brother-stock-managemenet", "batch-transfer-prefill-v1.js"),
+                     ("big-brother-stock-managemenet", "index.html"),
                      ("big-brother-stock-managemenet", "mobile.html"),
+                     ("big-brother-stock-managemenet", "legacy-google-v3.html"),
+                     ("big-brother-stock-managemenet", "batch-v2-stock-guard.js"),
+                     ("big-brother-stock-managemenet", "batch-existing-rollover-keyin-v1.js"),
+                     ("big-brother-stock-managemenet", "damaged-clearance-keyin.js"),
+                     ("big-brother-stock-managemenet", "stock-flow.js"),
                      ("big-brother-stock-report", "index.html"),
                      ("big-brother-stock-report", "batch-v2-page.js"),
                  }:
@@ -324,6 +330,8 @@ def bundle() -> None:
                     if name == "big-brother-invoice-generator" and rel.as_posix() in ("index.html", "mobile.html"):
                         data = data.replace("batch-selling-date-window-v1.js?v=20261118-sticky-batch-date-v2", "batch-selling-date-window-v1.js?v=20261221-row-order-date3")
 
+                    if name == "big-brother-dashboard":
+                        data = data.replace("⌨️ Stock In-Out (Keyin)", "⇄ Stock-Flow").replace("Stock In / Out", "Stock-Flow").replace("'stock-keyin':'package'", "'stock-keyin':'arrow-left-right'")
                     for url in HTTP_RE.findall(data):
                         host = urlparse(url).netloc.lower()
                         if host not in ("app.bigbrother.test", "angsokhey11-cloud.github.io"):
