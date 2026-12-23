@@ -33,12 +33,7 @@
     },
     {
       "name": "invoice-history",
-      "sha": "4c549c5f5d43c0227e8a64f7adaf0d54b9f5ce49",
-      "fileOverrides": {
-        "index.html": "a2a5f38e0dcd0d296e4a6232a365aba501de2c22",
-        "legacy-google-v4.6.3.html": "41511df954d71bf46b3494708703db52c154699b",
-        "supabase-history-adapter.js": "fc8b842a3aa4b97e1a788c6ec907c6bd3ed28c1d"
-      }
+      "sha": "89a67dcf815f2b6fdc4c31902fab1351f2c15bcf"
     },
     {
       "name": "big-brother-ar",
@@ -99,7 +94,7 @@
     },
     {
       "name": "big-brother-admin-work",
-      "sha": "d8d326b6a069328f04d723633bb17e91c2531a48",
+      "sha": "2c4efdd842954b02b7b842c2341dcca80f8e52ea",
       "fileOverrides": {
         "bank-register.html": "892182fc3cd9b57c4bb8e444561d47981a7d37ea"
       }

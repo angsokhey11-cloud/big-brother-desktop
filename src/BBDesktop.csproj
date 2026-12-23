@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.75: Embedded invoice editor scroll repair. -->
-    <Version>0.3.75</Version>
+    <!-- v0.3.76: Permission-controlled invoice cancellation and scan cleanup. -->
+    <Version>0.3.76</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>
