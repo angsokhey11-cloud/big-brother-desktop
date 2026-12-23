@@ -79,3 +79,13 @@ console.log('PASS live payment balance: USD/KHR, bank cap, partial credit, full 
  for(const f of ['index.html','mobile.html'])assert(read('big-brother-stock-managemenet/'+f).includes('back-sale-prefill-v1.js?v=20261217-prefill-lock1'));
  console.log('PASS three prefill submit locks, stable retry identity and Back Sale claim-before-fill guard');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Embedded editor must have its own scrollport inside the fixed-height workspace iframe.
+const startScroll=h.indexOf('const workspaceEditCss=');const endScroll=h.indexOf(";\n      html=html.slice(0,head)+workspaceEditCss",startScroll);
+assert(startScroll>=0&&endScroll>startScroll);
+const editCss=new Function('return ('+h.slice(startScroll+'const workspaceEditCss='.length,endScroll)+')')();
+assert(editCss.includes('#editContent{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}'));
+assert(editCss.includes('#editModal .modal-head{flex:0 0 auto}'));
+assert(editCss.includes('max-height:100%!important;min-height:0;display:flex;flex-direction:column;flex:1 1 auto;overflow:hidden'));
+assert(h.includes('if(workspaceEdit){'));assert(editSource.includes('id="editSaveBtn"'));
+console.log('PASS bundled workspace editor scrollport, bounded card, stable header and existing Save control');

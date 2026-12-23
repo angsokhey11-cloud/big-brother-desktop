@@ -150,9 +150,13 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
     if repo == "invoice-history" and relative == "index.html":
         for previous in ("legacy-google-v4.6.3.html?v=20261214-edit-permission1",
                          "supabase-history-adapter.js?v=20261216-workspace2"):
-            if data.count(previous) != 1:
+            current = previous.split("?v=")[0] + "?v=20261217-paper-number1"
+            if data.count(current) == 1 and data.count(previous) == 0:
+                # The reviewed workspace scroll loader already has this marker.
+                continue
+            if data.count(previous) != 1 or data.count(current) != 0:
                 raise RuntimeError("History cache marker changed: " + previous)
-            data = data.replace(previous, previous.split("?v=")[0] + "?v=20261217-paper-number1", 1)
+            data = data.replace(previous, current, 1)
         return data
     if repo == "big-brother-invoice-generator" and relative == "mobile.html":
         for previous, current in (

@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.74
+APPROVED_VERSION=0.3.75
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -454,3 +454,8 @@ Owner requested publication on 23-Dec-2026 after reviewing the live PWA. Use app
 ## Approved v0.3.74 — Stock-Flow stable startup
 
 Owner approved the usual Windows development auto-update on 23-Dec-2026. Pin only the five reviewed Stock-Flow presentation/loader files at a6166c6a3b9d26899584f4803b0c4ae778aefce0. Render SVGs directly, remove redundant startup rerenders and reveal only the ready UI. Preserve stock logic, existing permissions, native app and all other module pins. Exact main CI (including the Stock-Flow regression) is required before publishing; device acceptance remains separate.
+
+
+## Approved v0.3.75 — My Recent Invoices editor scroll
+
+Owner requested the usual Windows development auto-update on 23-Dec-2026. Only invoice-history/index.html is overridden at a2a5f38e0dcd0d296e4a6232a365aba501de2c22. The workspace editor's fixed-height card now has a flex-based internal scrollport so all invoice rows, totals, and existing Save Changes control are reachable. Preserve existing invoice data, edit permission checks, save RPC, app shell and all other module pins. The bundled loader accepts only the existing paper-number cache markers, and the scrollport has a packaging regression assertion. Publish only after the exact Windows development CI and Invoice History browser regression pass; device acceptance remains separate.
