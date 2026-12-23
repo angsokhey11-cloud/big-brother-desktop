@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.76
+APPROVED_VERSION=0.3.77
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -464,3 +464,8 @@ Owner requested the usual Windows development auto-update on 23-Dec-2026. Only i
 ## Approved v0.3.76 — Cancel Invoice and original photo cleanup
 
 Owner confirmed the live PWA flow works and requested the usual Windows development auto-update on 23-Dec-2026. Pin Invoice History at 89a67dcf815f2b6fdc4c31902fab1351f2c15bcf (includes earlier scroll and paper-number fixes; remove obsolete overrides) and Admin Work at 2c4efdd842954b02b7b842c2341dcca80f8e52ea (dedicated action permission controls; preserve Bank Register override). The app exposes Cancel Invoice only for permitted users, the immutable cancelled-invoice history, and original photo cleanup status. The backend has already been deployed and separately validated; Windows packaging performs no live database, accounting, storage or schema mutations. Preserve Invoice Reversal and all other module pins, upgrade identity and consent gates. History source CI passed all three workflows. Bundled permission/cancellation and editor checks, exact Windows main CI and release verification must pass before publication. Device acceptance remains separate.
+
+
+## Approved v0.3.77 — Invoice History editor V2
+
+Owner confirmed the redesigned PWA editor looks good and requested Windows auto-update only on 23-Dec-2026. Pin Invoice History at 172f79cd363eff149fc675d3eb0143412b6da932; include the product-name-first table and company-order lookup, accessible sticky Save, distinctive row actions, original-stock allocation and numeric Cash + Bank split totals. Preserve all existing accounting RPCs, cancellation permissions, original photo cleanup, other pinned module revisions, desktop shell and Android distribution. Publish to the existing development updater only after exact source browser and Windows CI checks pass; installed-device acceptance remains separate.
