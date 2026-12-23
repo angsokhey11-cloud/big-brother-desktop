@@ -98,6 +98,9 @@ jobs:
           python tools/bundle_web.py
           if ($LASTEXITCODE -ne 0) { throw 'Frontend bundling failed' }
 
+      - name: Verify Stock-Flow startup and stable SVG rendering
+        run: node tests/stock-flow-init.cjs build/web/big-brother-stock-managemenet
+
       - name: Verify bundled consolidated balances and cash deductions
         run: node tests/accounting-deductions-v0361.cjs
 
