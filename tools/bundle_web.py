@@ -272,6 +272,7 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "invoice-bank-currency-equivalent-v1.js"),
                      ("big-brother-invoice-generator", "bank-payment-protection-v2.js"),
                      ("big-brother-invoice-generator", "invoice-customer-bank-balance-header-v1.js"),
+                     ("invoice-history", "index.html"),
                      ("invoice-history", "legacy-google-v4.6.3.html"),
                      ("invoice-history", "supabase-history-adapter.js"),
                      ("big-brother-stock-managemenet", "back-sale-prefill-v1.js"),
