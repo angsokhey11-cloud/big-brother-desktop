@@ -74,9 +74,15 @@ console.log('PASS live payment balance: USD/KHR, bank cap, partial credit, full 
   assert.equal(t.prepare({id:'TEST-2',created:'second',items:[{code:'test',qty:1}]}).id,'TEST-1');
   assert(!nodes.save.disabled);assert.throws(()=>t.prepare({id:'TEST-3',items:[{code:'test',qty:2}]}));assert(t.clear());assert.equal(t.pending(),null);
  }
+ for(const repo of ['big-brother-stock-allocation','big-brother-stock-managemenet']){
+   assert(read(repo+'/expiry-lots.js').includes('bb_flow_plan_lots'));
+   assert(read(repo+'/lots.css').includes('.lot-box'));
+ }
+ assert(read('big-brother-stock-managemenet/phone.css').includes('.sf-phone'));
+ assert(read('big-brother-stock-allocation/planner-ui.js').includes('expiryParts'));
  const loader=read('big-brother-stock-managemenet/back-sale-prefill-v1.js');
  new Function(loader);assert(loader.indexOf("await req('consume'")<loader.indexOf("setFlow('INFLOW')"));assert(loader.includes('if(importing||panel.dataset.loading)return'));assert(loader.includes("event.stopImmediatePropagation()"));
- for(const f of ['index.html','mobile.html'])assert(read('big-brother-stock-managemenet/'+f).includes('back-sale-prefill-v1.js?v=20261217-prefill-lock1'));
+ for(const f of ['index.html','mobile.html'])assert(read('big-brother-stock-managemenet/'+f).includes('back-sale-prefill-v1.js?v=20261224-lots1'));
  console.log('PASS three prefill submit locks, stable retry identity and Back Sale claim-before-fill guard');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
