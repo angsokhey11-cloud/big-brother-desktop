@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.78: Remove invoice-number search from receivables. -->
-    <Version>0.3.78</Version>
+    <!-- v0.3.79: Stock Flow layouts and expiry planning. -->
+    <Version>0.3.79</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

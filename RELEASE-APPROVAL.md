@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.78
+APPROVED_VERSION=0.3.79
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -474,3 +474,7 @@ Owner confirmed the redesigned PWA editor looks good and requested Windows auto-
 ## Approved v0.3.78 — A/R filter cleanup
 
 Owner requested publication to the existing Windows development auto-update channel on 24-Dec-2026. Pin only big-brother-ar at 3f02a90e88af8b44606918e54d41524bf7d755cc, the deployed PWA revision with All/Your Receivable invoice-number search removed; customer, location, currency, status, date and amount filters remain. Keep affected payment/data behavior and every other native and module revision unchanged. Publish only after exact Windows CI passes.
+
+## Approved v0.3.79 — Stock Flow and Stock Control
+
+Owner approved the internal auto-update on 24-Dec-2026. Bundle responsive controls and expiry-aware allocation, returns, transfers and reports from b1a07bd32603980d439dbbdf3a9ce96487663b73 and b619dbb1ac012e0e5d9c5886feab938b7c569b4d. Existing updater unchanged.

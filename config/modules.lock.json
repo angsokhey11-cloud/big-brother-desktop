@@ -55,17 +55,21 @@
       "name": "big-brother-stock-managemenet",
       "sha": "01f80d059213639f37ea3c8941a5e14846136b84",
       "fileOverrides": {
-        "back-sale-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
+        "back-sale-prefill-v1.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
         "desktop-keyin-parity-v1.js": "a6166c6a3b9d26899584f4803b0c4ae778aefce0",
-        "stock-allocation-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
-        "batch-transfer-prefill-v1.js": "2a039ab149a3f089c5ce372f0a3ce95d9e8264f7",
-        "mobile.html": "a6166c6a3b9d26899584f4803b0c4ae778aefce0",
-        "index.html": "a6166c6a3b9d26899584f4803b0c4ae778aefce0",
+        "stock-allocation-prefill-v1.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "batch-transfer-prefill-v1.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "mobile.html": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "index.html": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
         "legacy-google-v3.html": "a6166c6a3b9d26899584f4803b0c4ae778aefce0",
         "batch-v2-stock-guard.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
-        "batch-existing-rollover-keyin-v1.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
+        "batch-existing-rollover-keyin-v1.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
         "damaged-clearance-keyin.js": "8f9c8bc498b1ee2ea2ae5466dac99f72df5fa1f0",
-        "stock-flow.js": "a6166c6a3b9d26899584f4803b0c4ae778aefce0"
+        "stock-flow.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "expiry-lots.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "lots.css": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "phone.css": "b1a07bd32603980d439dbbdf3a9ce96487663b73",
+        "mobile-back-sale-edit-v1.js": "b1a07bd32603980d439dbbdf3a9ce96487663b73"
       }
     },
     {
@@ -172,7 +176,7 @@
     },
     {
       "name": "big-brother-stock-allocation",
-      "sha": "3314a7c2c09df65b62b85544c099f79123addcc4"
+      "sha": "b619dbb1ac012e0e5d9c5886feab938b7c569b4d"
     }
   ]
 }

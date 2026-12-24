@@ -140,7 +140,7 @@ def patch_desktop_native_ar_pdf(repo: str, relative: str, data: str) -> str:
 def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
     if repo == "big-brother-stock-managemenet" and relative in ("index.html", "mobile.html"):
         previous = "back-sale-prefill-v1.js?v=" + ("20261024-manual-refresh1" if relative == "index.html" else "20261003-damagevisibility1")
-        current = "back-sale-prefill-v1.js?v=20261217-prefill-lock1"
+        current = "back-sale-prefill-v1.js?v=20261224-lots1"
         if data.count(previous) == 1:
             return data.replace(previous, current, 1)
         if data.count(current) == 1:
@@ -294,6 +294,10 @@ def bundle() -> None:
                      ("big-brother-stock-managemenet", "batch-existing-rollover-keyin-v1.js"),
                      ("big-brother-stock-managemenet", "damaged-clearance-keyin.js"),
                      ("big-brother-stock-managemenet", "stock-flow.js"),
+                     ("big-brother-stock-managemenet", "expiry-lots.js"),
+                     ("big-brother-stock-managemenet", "lots.css"),
+                     ("big-brother-stock-managemenet", "phone.css"),
+                     ("big-brother-stock-managemenet", "mobile-back-sale-edit-v1.js"),
                      ("big-brother-stock-report", "index.html"),
                      ("big-brother-stock-report", "batch-v2-page.js"),
                  }:
