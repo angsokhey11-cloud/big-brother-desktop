@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.77
+APPROVED_VERSION=0.3.78
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -469,3 +469,8 @@ Owner confirmed the live PWA flow works and requested the usual Windows developm
 ## Approved v0.3.77 — Invoice History editor V2
 
 Owner confirmed the redesigned PWA editor looks good and requested Windows auto-update only on 23-Dec-2026. Pin Invoice History at 172f79cd363eff149fc675d3eb0143412b6da932; include the product-name-first table and company-order lookup, accessible sticky Save, distinctive row actions, original-stock allocation and numeric Cash + Bank split totals. Preserve all existing accounting RPCs, cancellation permissions, original photo cleanup, other pinned module revisions, desktop shell and Android distribution. Publish to the existing development updater only after exact source browser and Windows CI checks pass; installed-device acceptance remains separate.
+
+
+## Approved v0.3.78 — A/R filter cleanup
+
+Owner requested publication to the existing Windows development auto-update channel on 24-Dec-2026. Pin only big-brother-ar at 3f02a90e88af8b44606918e54d41524bf7d755cc, the deployed PWA revision with All/Your Receivable invoice-number search removed; customer, location, currency, status, date and amount filters remain. Keep affected payment/data behavior and every other native and module revision unchanged. Publish only after exact Windows CI passes.
