@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.79
+APPROVED_VERSION=0.3.80
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -478,3 +478,7 @@ Owner requested publication to the existing Windows development auto-update chan
 ## Approved v0.3.79 — Stock Flow and Stock Control
 
 Owner approved the internal auto-update on 24-Dec-2026. Bundle responsive controls and expiry-aware allocation, returns, transfers and reports from b1a07bd32603980d439dbbdf3a9ce96487663b73 and b619dbb1ac012e0e5d9c5886feab938b7c569b4d. Existing updater unchanged.
+
+## Approved v0.3.80 — Stock Control reports
+
+Publish report dates and item units through the development updater. Batch Transfer stays copy-only.
