@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.83
+APPROVED_VERSION=0.3.84
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -494,3 +494,7 @@ Correct the Windows receipt sharing flow for the requested auto-update. Include 
 ## v0.3.83 — Closing receipt picture
 
 Follow-up to the requested Windows auto-update. Size the shared and saved PNG to its receipt rows while preserving print layout.
+
+## v0.3.84 — Daily Sale Cash Collection topics
+
+Telegram Manager can map a dedicated closing receipt group or topic per location. No destinations are preconfigured.
