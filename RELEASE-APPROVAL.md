@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.80
+APPROVED_VERSION=0.3.81
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -482,3 +482,7 @@ Owner approved the internal auto-update on 24-Dec-2026. Bundle responsive contro
 ## Approved v0.3.80 — Stock Control reports
 
 Publish report dates and item units through the development updater. Batch Transfer stays copy-only.
+
+## Approved v0.3.81 — Daily cash and sale preview
+
+Owner requested publication through the Windows dev updater on 25-Dec-2026. Includes combined cash allocation, scoped old A/R search, receipt pictures and daily sale filters.
