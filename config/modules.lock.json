@@ -14,8 +14,8 @@
         "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4",
         "split-payment-v1.js": "4cda2ace08d9ab8334cdd9322b632a47618f125e",
         "invoice-bank-currency-equivalent-v1.js": "578669d08695d5b48c153573eacac1a4da29b6a6",
-        "bank-payment-protection-v2.js": "ef5af20d27127ee1958eadda5b6b872109914875",
-        "invoice-customer-bank-balance-header-v1.js": "ef5af20d27127ee1958eadda5b6b872109914875",
+        "bank-payment-protection-v2.js": "d693bcd9cdd16b3b6d924639bae673671daf2925",
+        "invoice-customer-bank-balance-header-v1.js": "d693bcd9cdd16b3b6d924639bae673671daf2925",
         "desktop-product-picker-v1.js": "df6bd600656d46579fd82a79dbf88bc7d4bd935a",
         "batch-selling-date-window-v1.js": "34eaf45f6c04d0ca2eb7c975ee99586259042a66"
       }
@@ -45,7 +45,7 @@
     },
     {
       "name": "big-brother-daily-sale-summary",
-      "sha": "58b30b1fc73c1142a66d8747879f028f4d0daaa7"
+      "sha": "31a695f6fab01760f54f8af6296786e640cab299"
     },
     {
       "name": "bigbrother-staff-management",
