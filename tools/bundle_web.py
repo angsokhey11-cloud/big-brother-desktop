@@ -262,6 +262,8 @@ def bundle() -> None:
             # unrelated upstream changes into the installed application.
             for relative, override_sha in item.get("fileOverrides", {}).items():
                 if (name, relative) not in {
+                     ("big-brother-notification-center", "index.html"),
+                     ("big-brother-notification-center", "location-routing-v1.js"),
                      ("big-brother-notification-center", "staff-assistant-mapping.html"),
                      ("big-brother-notification-center", "bank-transaction-bulk-review.html"),
                      ("big-brother-admin-work", "bank-register.html"),
