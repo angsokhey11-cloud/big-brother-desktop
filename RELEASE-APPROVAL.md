@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.82
+APPROVED_VERSION=0.3.83
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -490,3 +490,7 @@ Owner requested publication through the Windows dev updater on 25-Dec-2026. Incl
 ## Approved v0.3.82 — Closing receipt delivery
 
 Correct the Windows receipt sharing flow for the requested auto-update. Include private Telegram and authorized location topic selection.
+
+## v0.3.83 — Closing receipt picture
+
+Follow-up to the requested Windows auto-update. Size the shared and saved PNG to its receipt rows while preserving print layout.

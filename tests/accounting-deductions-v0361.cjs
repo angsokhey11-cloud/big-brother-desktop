@@ -18,3 +18,4 @@ assert(read('big-brother-daily-cash-collection/closing-receipts-v1.js').includes
 assert(read('big-brother-daily-sale-summary/legacy-google-v1.html').includes('saleMatches'));
 const receipt=read('big-brother-daily-cash-collection/closing-receipts-v1.js');
 for(const marker of ['bb-closing-receipt-telegram','chooseTelegram','reply.sent!==true','bbTgPane'])assert(receipt.includes(marker),marker);
+assert(receipt.includes('Math.ceil(y+76)') && !receipt.includes('height=1188'));
