@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.85: Credit reporting and selected customer bank funds. -->
-    <Version>0.3.85</Version>
+    <!-- v0.3.86: Share preview table pages. -->
+    <Version>0.3.86</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

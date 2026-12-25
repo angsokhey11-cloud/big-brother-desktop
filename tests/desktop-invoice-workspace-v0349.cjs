@@ -18,7 +18,9 @@ const sale=read('big-brother-daily-sale-summary/legacy-google-v1.html'),saleLoad
 const cash=read('big-brother-daily-cash-collection/legacy-google-v4.7.html'),cashLoader=read('big-brother-daily-cash-collection/index.html'),receipts=read('big-brother-daily-cash-collection/closing-receipts-v1.js'),refund=read('big-brother-daily-cash-collection/admin-salesman-refund-overview-v1.js');
 for(const code of [saleAdapter,receipts,refund])new Function(code);
 for(const page of [sale,saleLoader,cash,cashLoader,scanner])for(const m of page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(m[1].trim())new Function(m[1]);
-assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261225-credit1'));
+assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261226-preview1'));
+assert(sale.includes('pages=onlyCredit?creditPages(report,credit):buildDailySalePdfPages()'));
+assert(!sale.includes('buildDigitalSalePages('));
 assert(sale.includes('id="sendCreditBtn"') && saleAdapter.includes('report:params.report'));
 const credits=new Function('num','dateOnly','invoiceCompare','displaySaleDate',sale.slice(sale.indexOf('function creditSet('),sale.indexOf('function creditPages('))+';return creditSet')(Number,String,(a,b)=>a.localeCompare(b),String);
 const sample=credits([{currency:'USD',invoiceDate:'2026-12-25',grandTotal:80,outstanding:50},{currency:'KHR',invoiceDate:'2026-12-22',grandTotal:250000,outstanding:150000},{currency:'USD',invoiceDate:'2026-12-24',grandTotal:10,outstanding:0}]);

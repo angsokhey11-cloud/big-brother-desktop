@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.85
+APPROVED_VERSION=0.3.86
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -502,3 +502,7 @@ Telegram Manager can map a dedicated closing receipt group or topic per location
 ## v0.3.85 — Daily credit reports and bank balances
 
 Verify selected customer funds in Invoice Generator and share current outstanding invoices by currency from Daily Sale Preview.
+
+## v0.3.86 — Daily Sale Summary sharing
+
+Share the same table pages as Preview Summary and show the picture count before sending.
