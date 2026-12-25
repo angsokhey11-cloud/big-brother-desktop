@@ -10,5 +10,9 @@ assert(read('big-brother-invoice-generator/invoice-customer-bank-balance-header-
 const cash=read('big-brother-daily-cash-collection/admin-close-salesman-refunds-v1.js');
 for(const x of ['amountUSD','autoRate','Use calculated rate','bbCustomerRefundChoices'])assert(cash.includes(x),x);
 assert(read('big-brother-daily-cash-collection/admin-salesman-refund-overview-v1.js').includes('Salesman Cash Deductions'));
-for(const p of ['index.html','mobile.html'])assert(read('big-brother-daily-cash-collection/'+p).includes('20261220-recorded-expense-fx1'));
+for(const p of ['index.html','mobile.html'])assert(read('big-brother-daily-cash-collection/'+p).includes('20261225-combined'));
 console.log('PASS packaged consolidated wallets, refund history, deductions and closing rate');
+const split=read('big-brother-daily-cash-collection/daily-cash-collection-ar-cash-v1.js');
+for(const k of ['physicalUSD:allocation.total.USD','physicalKHR:allocation.total.KHR','bbCustomerRank'])assert(split.includes(k),k);
+assert(read('big-brother-daily-cash-collection/closing-receipts-v1.js').includes('Share to Telegram'));
+assert(read('big-brother-daily-sale-summary/legacy-google-v1.html').includes('saleMatches'));
