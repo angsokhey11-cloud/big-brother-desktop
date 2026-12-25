@@ -18,7 +18,13 @@ const sale=read('big-brother-daily-sale-summary/legacy-google-v1.html'),saleLoad
 const cash=read('big-brother-daily-cash-collection/legacy-google-v4.7.html'),cashLoader=read('big-brother-daily-cash-collection/index.html'),receipts=read('big-brother-daily-cash-collection/closing-receipts-v1.js'),refund=read('big-brother-daily-cash-collection/admin-salesman-refund-overview-v1.js');
 for(const code of [saleAdapter,receipts,refund])new Function(code);
 for(const page of [sale,saleLoader,cash,cashLoader,scanner])for(const m of page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(m[1].trim())new Function(m[1]);
-assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261225-summary'));
+assert(saleAdapter.includes('bb_daily_sale_grouped_source_v2'));assert(sale.includes('function groupKey(inv)'));assert(saleLoader.includes('20261225-credit1'));
+assert(sale.includes('id="sendCreditBtn"') && saleAdapter.includes('report:params.report'));
+const credits=new Function('num','dateOnly','invoiceCompare','displaySaleDate',sale.slice(sale.indexOf('function creditSet('),sale.indexOf('function creditPages('))+';return creditSet')(Number,String,(a,b)=>a.localeCompare(b),String);
+const sample=credits([{currency:'USD',invoiceDate:'2026-12-25',grandTotal:80,outstanding:50},{currency:'KHR',invoiceDate:'2026-12-22',grandTotal:250000,outstanding:150000},{currency:'USD',invoiceDate:'2026-12-24',grandTotal:10,outstanding:0}]);
+assert.equal(sample.list.length,2);assert.equal(sample.list[0].currency,'KHR');
+assert.equal(sample.totals.USD.due,5000);assert.equal(sample.totals.KHR.due,150000);
+assert(read('big-brother-invoice-generator/bank-payment-protection-v2.js').includes('bb_invoice_selected_customer_bank_v1'));
 assert(cashLoader.includes('20261220-deduction-rate2'));assert(cashLoader.includes('bb-dcc-compact-actions'));assert(cashLoader.includes('bb-dcc-selected-salesman{display:none!important}'));assert(cash.includes('dccDisplayCollectionDate'));assert(cash.includes('dccSalesmanHeader'));
 assert(receipts.includes('width:90vw;height:90dvh'));assert(receipts.includes('@page{size:A4 landscape'));assert(receipts.includes('bb_dcc_closing_receipts_v1'));assert(refund.includes("createElement('details')"));assert(refund.includes("if(loading)return;"));assert(refund.includes("section.addEventListener('toggle',()=>{if(section.open)void refresh();});"));assert(refund.includes("headline.textContent=open.length+' unsettled · '+fmtTotals(totals(open));"));assert(refund.includes("result.expenses.map"));assert(refund.includes(" void refresh();\n}"));
 console.log('PASS packaged batch sales, compact cash and landscape receipt contracts');
