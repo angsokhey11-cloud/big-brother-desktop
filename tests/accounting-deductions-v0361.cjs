@@ -16,3 +16,5 @@ const split=read('big-brother-daily-cash-collection/daily-cash-collection-ar-cas
 for(const k of ['physicalUSD:allocation.total.USD','physicalKHR:allocation.total.KHR','bbCustomerRank'])assert(split.includes(k),k);
 assert(read('big-brother-daily-cash-collection/closing-receipts-v1.js').includes('Share to Telegram'));
 assert(read('big-brother-daily-sale-summary/legacy-google-v1.html').includes('saleMatches'));
+const receipt=read('big-brother-daily-cash-collection/closing-receipts-v1.js');
+for(const marker of ['bb-closing-receipt-telegram','chooseTelegram','reply.sent!==true','bbTgPane'])assert(receipt.includes(marker),marker);

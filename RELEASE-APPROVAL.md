@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.81
+APPROVED_VERSION=0.3.82
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -486,3 +486,7 @@ Publish report dates and item units through the development updater. Batch Trans
 ## Approved v0.3.81 — Daily cash and sale preview
 
 Owner requested publication through the Windows dev updater on 25-Dec-2026. Includes combined cash allocation, scoped old A/R search, receipt pictures and daily sale filters.
+
+## Approved v0.3.82 — Closing receipt delivery
+
+Correct the Windows receipt sharing flow for the requested auto-update. Include private Telegram and authorized location topic selection.
