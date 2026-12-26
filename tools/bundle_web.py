@@ -269,6 +269,7 @@ def bundle() -> None:
                      ("big-brother-notification-center", "staff-assistant-mapping.html"),
                      ("big-brother-notification-center", "bank-transaction-bulk-review.html"),
                      ("big-brother-admin-work", "bank-register.html"),
+                     ("big-brother-admin-work", "bank-history.html"),
                      ("big-brother-customers-editor", "legacy-google-v2.1.html"),
                      ("big-brother-customers-editor", "index.html"),
                      ("big-brother-payment-history", "legacy-google-v6.6.html"),
