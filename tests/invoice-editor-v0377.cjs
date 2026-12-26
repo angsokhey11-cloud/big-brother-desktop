@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.join(__dirname,'../build/web'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const loader=read('invoice-history/index.html'),source=read('invoice-history/legacy-google-v4.6.3.html'),products=read('invoice-history/invoice-history-add-product-v1.js'),wallet=read('invoice-history/invoice-history-registered-wallet-v1.js');
 const marker='20261223-editor-v2-split1';
-assert(loader.includes('legacy-google-v4.6.3.html?v='+marker));
+assert(loader.includes('legacy-google-v4.6.3.html?v=20261226-smart-search1'));
 assert(loader.includes('supabase-history-adapter.js?v='+marker));
 assert(loader.includes('invoice-history-registered-wallet-v1.js?v='+marker));
 assert(source.includes('invoice-history-add-product-v1.js?v='+marker));
