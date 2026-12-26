@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.86
+APPROVED_VERSION=0.3.87
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -506,3 +506,8 @@ Verify selected customer funds in Invoice Generator and share current outstandin
 ## v0.3.86 — Daily Sale Summary sharing
 
 Share the same table pages as Preview Summary and show the picture count before sending.
+
+
+## Approved v0.3.87 — Smart customer search
+
+Owner requested desktop and Android updates. Pin only the reviewed search files; preserve native shell, existing permission scopes, payment identities and all unrelated module pins. Local search matches Khmer spacing, punctuation and limited name typos. Publish only after exact main CI passes.

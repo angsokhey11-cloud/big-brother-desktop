@@ -149,6 +149,8 @@ def patch_desktop_invoice_viewport(repo: str, relative: str, data: str) -> str:
         raise RuntimeError("Back Sale import loader marker changed")
     if repo == "invoice-history" and relative == "index.html":
         # The reviewed History revisions already emit exact cache markers.
+        if data.count("legacy-google-v4.6.3.html?v=20261226-smart-search1") == 1 and data.count("supabase-history-adapter.js?v=20261223-editor-v2-split1") == 1:
+            return data
         for version in ("20261223-editor-v2-split1", "20261223-cancel-photo2"):
             reviewed = (f"legacy-google-v4.6.3.html?v={version}",
                         f"supabase-history-adapter.js?v={version}")

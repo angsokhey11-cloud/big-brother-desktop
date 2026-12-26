@@ -33,7 +33,13 @@
     },
     {
       "name": "invoice-history",
-      "sha": "172f79cd363eff149fc675d3eb0143412b6da932"
+      "sha": "172f79cd363eff149fc675d3eb0143412b6da932",
+      "fileOverrides": {
+        "legacy-google-v4.6.3.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
+        "index.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
+        "invoice-history-all.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
+        "invoice-history-mobile.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd"
+      }
     },
     {
       "name": "big-brother-ar",
@@ -41,7 +47,11 @@
     },
     {
       "name": "big-brother-payment-history",
-      "sha": "fa3625b2683d618ffaadf1615f1553a0ef81ec61"
+      "sha": "fa3625b2683d618ffaadf1615f1553a0ef81ec61",
+      "fileOverrides": {
+        "legacy-google-v6.6.html": "1755909ee5b222df3189f5505c29d00381923b54",
+        "index.html": "1755909ee5b222df3189f5505c29d00381923b54"
+      }
     },
     {
       "name": "big-brother-daily-sale-summary",
@@ -100,12 +110,17 @@
       "name": "big-brother-admin-work",
       "sha": "2c4efdd842954b02b7b842c2341dcca80f8e52ea",
       "fileOverrides": {
-        "bank-register.html": "892182fc3cd9b57c4bb8e444561d47981a7d37ea"
+        "bank-register.html": "892182fc3cd9b57c4bb8e444561d47981a7d37ea",
+        "company-control.html": "eef51edd96a07979502c47aad376192b744959a9"
       }
     },
     {
       "name": "big-brother-customers-editor",
-      "sha": "787d7150c26d9e8f0d129d2092a18f755b97690b"
+      "sha": "787d7150c26d9e8f0d129d2092a18f755b97690b",
+      "fileOverrides": {
+        "legacy-google-v2.1.html": "0c1a5734e9bea75ed17dc742fda89a248d7bc90e",
+        "index.html": "0c1a5734e9bea75ed17dc742fda89a248d7bc90e"
+      }
     },
     {
       "name": "big-brother-clients-editor",
@@ -117,7 +132,11 @@
     },
     {
       "name": "big-brother-sales-support",
-      "sha": "78fa1702c9884632f3c6ee5e9db25f3a933d1bf9"
+      "sha": "78fa1702c9884632f3c6ee5e9db25f3a933d1bf9",
+      "fileOverrides": {
+        "legacy-google-v1.10.html": "161f935fc50c8da0635612501bcd21906aaa3641",
+        "index.html": "161f935fc50c8da0635612501bcd21906aaa3641"
+      }
     },
     {
       "name": "big-brother-public-cal",
@@ -165,7 +184,9 @@
         "location-routing-v1.js": "0dac678da502f9318433a49a8f25753f585c3c0d",
         "index.html": "0dac678da502f9318433a49a8f25753f585c3c0d",
         "staff-assistant-mapping.html": "b9ee33eaae5f5ef10cdfbf940d4508510daa2969",
-        "bank-transaction-bulk-review.html": "3f5307e385f22b7c0ecbc6d28114045fed95dbfc"
+        "bank-transaction-bulk-review.html": "a9e590054be58e531102b1b793ef48d167d196e4",
+        "bank-transaction-batch-review.html": "a9e590054be58e531102b1b793ef48d167d196e4",
+        "bank-new-invoice-review.html": "a9e590054be58e531102b1b793ef48d167d196e4"
       }
     },
     {
