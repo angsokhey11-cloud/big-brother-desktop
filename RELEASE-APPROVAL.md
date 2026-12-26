@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.87
+APPROVED_VERSION=0.3.88
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -511,3 +511,8 @@ Share the same table pages as Preview Summary and show the picture count before 
 ## Approved v0.3.87 — Smart customer search
 
 Owner requested desktop and Android updates. Pin only the reviewed search files; preserve native shell, existing permission scopes, payment identities and all unrelated module pins. Local search matches Khmer spacing, punctuation and limited name typos. Publish only after exact main CI passes.
+
+
+## Approved v0.3.88 — Batch A/R bank wallet converter
+
+Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate for a single-customer full selected batch. All same-currency, manual Admin, multi-outlet, and insufficient-balance guards remain. Existing native shell and other pins unchanged. Release only after exact main CI passes.
