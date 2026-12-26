@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.90
+APPROVED_VERSION=0.3.91
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -519,4 +519,4 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 
 0.3.89 includes customer group wallets, manual and bulk review, FIFO, paginated bank search and sortable A/R dates.
 
-0.3.90 includes smart A/R clearing, multi-outlet payments, customer and bank workspaces.
+0.3.91 includes smart A/R clearing, multi-outlet payments, customer and bank workspaces.
