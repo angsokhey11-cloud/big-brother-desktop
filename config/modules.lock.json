@@ -43,7 +43,7 @@
     },
     {
       "name": "big-brother-ar",
-      "sha": "8b618ceeced253d2893e75670fe0e4263fa64e31"
+      "sha": "865ac1b040f3a156314b51cf711783919cfb51b6"
     },
     {
       "name": "big-brother-payment-history",
@@ -112,7 +112,7 @@
       "fileOverrides": {
         "bank-register.html": "807dff0ab5e33c1ab4735cc74506d5c70ff3559d",
         "company-control.html": "eef51edd96a07979502c47aad376192b744959a9",
-        "bank-history.html": "807dff0ab5e33c1ab4735cc74506d5c70ff3559d"
+        "bank-history.html": "fc6f623cdc206f750b8259394339ba4bb81d5631"
       }
     },
     {
@@ -120,7 +120,7 @@
       "sha": "787d7150c26d9e8f0d129d2092a18f755b97690b",
       "fileOverrides": {
         "legacy-google-v2.1.html": "0c1a5734e9bea75ed17dc742fda89a248d7bc90e",
-        "index.html": "43373daab82533a0c59888500bae33e2ebf1eb02"
+        "index.html": "a2269f9c8bf1c6d2184ca068e9705d55955033ca"
       }
     },
     {
