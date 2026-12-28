@@ -90,7 +90,7 @@ console.log('PASS live payment balance: USD/KHR, bank cap, partial credit, full 
  assert(read('big-brother-stock-allocation/planner-ui.js').includes('expiryParts'));
  const loader=read('big-brother-stock-managemenet/back-sale-prefill-v1.js');
  new Function(loader);assert(loader.indexOf("await req('consume'")<loader.indexOf("setFlow('INFLOW')"));assert(loader.includes('if(importing||panel.dataset.loading)return'));assert(loader.includes("event.stopImmediatePropagation()"));
- for(const f of ['index.html','mobile.html'])assert(read('big-brother-stock-managemenet/'+f).includes('back-sale-prefill-v1.js?v=20261224-lots1'));
+ for(const f of ['index.html','mobile.html'])assert(read('big-brother-stock-managemenet/'+f).includes('back-sale-prefill-v1.js?v=20261227-prefillv2'));
  console.log('PASS three prefill submit locks, stable retry identity and Back Sale claim-before-fill guard');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
