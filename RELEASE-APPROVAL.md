@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.92
+APPROVED_VERSION=0.3.93
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -526,3 +526,7 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Exact disabled-compatible 44-file native overlay from the verified V2 prep candidate, preserving all existing native-specific edits and module pins. Release must pass current CI and overlay syntax validation.
 - Production schema installed separately, disabled and unseeded. No activation or database writes from installer. Start only with the approved 01-Jan-2027 cutover.
 - Existing Velopack dev channel and application identity unchanged; no stable release.
+
+## Approved v0.3.93 user-requested accounting fixes
+- Apply exact pinned expense, customer wallet, stock expiry and supplier-label source deltas over the existing Inventory V2 bundle.
+- Publish to the existing development channel only after build validation.

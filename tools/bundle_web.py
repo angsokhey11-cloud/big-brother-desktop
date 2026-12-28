@@ -380,6 +380,9 @@ def bundle() -> None:
     from inventory_v2_overlay import apply as apply_inventory_v2
     apply_inventory_v2(OUT, "Windows", ROOT / "config" / "inventory-v2-overlay.json")
 
+    from accounting_fixes_overlay import apply as apply_accounting_fixes
+    apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
+
     for required in ("big-brother-dashboard/index.html",
                      "big-brother-dashboard/legacy-dashboard-v3.40.html",
                      "big-brother-invoice-generator/index.html",
