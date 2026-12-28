@@ -26,7 +26,7 @@ def validate(base,manifest,overlay):
   path=base/entry['repository']/entry['path']
   content=path.read_text(encoding='utf-8-sig')
   pins=lambda text: Counter(re.findall(r"[\w.-]+[.]js[?]v=(?:20261227-|inventory-v2-)[\w.-]+",text))
-  expected=pins((overlay/path.relative_to(base)).read_text())
+  expected=pins((overlay/path.relative_to(base)).read_text(encoding='utf-8-sig'))
   if expected-pins(content): raise ValueError(("Missing candidate script references",path,expected-pins(content)))
   if path.suffix=='.html':
    parser=Scripts()
@@ -37,7 +37,7 @@ def validate(base,manifest,overlay):
    assert path.suffix=='.js'
    items=[('commonjs',content)]
   for index,(kind,data) in enumerate(items):
-   result=subprocess.run(['node','--check','--input-type='+kind],input=data,text=True,capture_output=True)
+   result=subprocess.run(['node','--check','--input-type='+kind],input=data,text=True,encoding='utf-8',capture_output=True)
    if result.returncode:
     reasons=[line for line in result.stderr.splitlines() if 'SyntaxError:' in line or line.startswith('[stdin]')]
     raise ValueError((str(path.relative_to(base)),index,reasons))
