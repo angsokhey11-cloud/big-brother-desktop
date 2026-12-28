@@ -376,6 +376,10 @@ def bundle() -> None:
             # context-manager cleanup, which handles read-only Git objects on Windows.
             print(f"Bundled {name} @ {sha[:12]}", flush=True)
 
+    # Preserve the installed native frontend and apply only the reviewed Inventory V2 delta.
+    from inventory_v2_overlay import apply as apply_inventory_v2
+    apply_inventory_v2(OUT, "Windows", ROOT / "config" / "inventory-v2-overlay.json")
+
     for required in ("big-brother-dashboard/index.html",
                      "big-brother-dashboard/legacy-dashboard-v3.40.html",
                      "big-brother-invoice-generator/index.html",

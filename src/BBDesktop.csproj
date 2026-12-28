@@ -8,8 +8,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
-    <!-- v0.3.91: Customer group wallets, register pagination and A/R Excel dates. -->
-    <Version>0.3.91</Version>
+    <!-- v0.3.92: Inventory V2 disabled-compatible client preparation. -->
+    <Version>0.3.92</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>
