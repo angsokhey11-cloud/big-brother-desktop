@@ -35,10 +35,13 @@
       "name": "invoice-history",
       "sha": "172f79cd363eff149fc675d3eb0143412b6da932",
       "fileOverrides": {
-        "legacy-google-v4.6.3.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
-        "index.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
-        "invoice-history-all.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd",
-        "invoice-history-mobile.html": "8e868f2d590a24ba133b579ed0264fbc5f150bcd"
+        "legacy-google-v4.6.3.html": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "index.html": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "invoice-history-all.html": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "invoice-history-mobile.html": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "invoice-history-registered-wallet-v1.js": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "supabase-history-mobile-adapter.js": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b",
+        "invoice-history-cancellation-v1.js": "fd17910270ad1aedfd877b1b18b4b8a00ca72c5b"
       }
     },
     {

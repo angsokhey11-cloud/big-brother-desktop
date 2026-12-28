@@ -2,9 +2,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.join(__dirname,'../build/web'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const loader=read('invoice-history/index.html'),source=read('invoice-history/legacy-google-v4.6.3.html'),products=read('invoice-history/invoice-history-add-product-v1.js'),wallet=read('invoice-history/invoice-history-registered-wallet-v1.js');
 const marker='20261223-editor-v2-split1';
-assert(loader.includes('legacy-google-v4.6.3.html?v=20261226-smart-search1'));
+assert(loader.includes('legacy-google-v4.6.3.html?v=20261229-actions1'));
 assert(loader.includes('supabase-history-adapter.js?v='+marker));
-assert(loader.includes('invoice-history-registered-wallet-v1.js?v='+marker));
+assert(loader.includes('invoice-history-registered-wallet-v1.js?v=20261228-mixed-currency1'));
 assert(source.includes('invoice-history-add-product-v1.js?v='+marker));
 assert(source.includes('id="editSaveBtn"')&&source.includes('edit-row-number')&&source.includes('edit-name'));
 assert(source.includes('el.dataset.value=String(v)'));
@@ -13,6 +13,9 @@ assert(products.includes('window.BBProductOrder')&&products.includes('../big-bro
 assert(read('big-brother-products-editor/company-product-order.js').includes('window.BBProductOrder='));
 assert(wallet.includes("dataset.value??"));
 new Function(products);new Function(wallet);
+assert(wallet.includes('function proposed(row)')&&wallet.includes('function floorMoney(v)'));
+assert(!wallet.includes('if(clean(row.invoice_currency||bank).toUpperCase()!==inv)return false'));
+assert(read('invoice-history/invoice-history-mobile.html').includes('Actions ⋮'));
 const start=source.indexOf('  function handleEditPaymentMethodChange(){');
 const end=source.indexOf('  function editMoney(',start);
 assert(start>=0&&end>start);

@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.93
+APPROVED_VERSION=0.3.94
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -530,3 +530,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 ## Approved v0.3.93 user-requested accounting fixes
 - Apply exact pinned expense, customer wallet, stock expiry and supplier-label source deltas over the existing Inventory V2 bundle.
 - Publish to the existing development channel only after build validation.
+
+## Approved v0.3.94 — Invoice History payment and mobile actions
+
+- User requested the Windows dev update. Pin the reviewed mixed USD/KHR wallet correction and shared mobile action menu files only.
+- Existing accounting data, permission scopes, Inventory V2 preparation, updater identity, and all unrelated module pins remain unchanged.
+- Publish only after exact main CI succeeds.
