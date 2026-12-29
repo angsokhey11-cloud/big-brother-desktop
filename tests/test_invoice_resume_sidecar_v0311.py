@@ -1,5 +1,6 @@
 """Regression guard for installed Desktop v0.3.11 (no DB / browser needed)."""
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "build" / "web"
@@ -32,12 +33,15 @@ check(
     "if(request!==seqRequest||seqBatch.value!==batch)return;" in adapter,
     "Stale Batch invoice-number RPC responses cannot replace a newer selection",
 )
+version = re.search(r"supabase-adapter\.js\?v=(bbui-[a-f0-9]{16})", invoice_loader)
+check(version is not None, "Desktop invoice loader uses content fingerprint")
+rev = version.group(1)
 check(
-    "supabase-adapter.js?v=20261222-smart-customer1" in invoice_loader,
+    f"supabase-adapter.js?v={rev}" in invoice_loader,
     "Desktop generator uses revised Supabase adapter",
 )
 check(
-    "supabase-adapter.js?v=20261222-smart-customer1" in mobile_loader,
+    f"supabase-adapter.js?v={rev}" in mobile_loader,
     "Mobile PWA generator uses revised Supabase adapter",
 )
 check(
@@ -53,7 +57,7 @@ check(
     "Installed Dashboard reloads the revised sidebar stylesheet",
 )
 check(
-    "big-brother-invoice-generator/index.html?embed=1&v=20261123-batch-restore-sidecar1" in dash,
+    f"big-brother-invoice-generator/index.html?embed=1&v={rev}" in dash,
     "Installed Dashboard loads the corrected Invoice Generator version",
 )
 bank = (invoice_dir / "bank-payment-protection-v2.js").read_text(encoding="utf-8")

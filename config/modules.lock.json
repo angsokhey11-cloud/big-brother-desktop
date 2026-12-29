@@ -10,14 +10,15 @@
       "fileOverrides": {
         "desktop-invoice-range-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
         "invoice-workspace-v1.js": "c22be35f54291639bfcfce01b6fabce840715d3b",
-        "supabase-adapter.js": "bda4f784da700dd75f424d9f94ba81473ebc609c",
-        "desktop-source-v20260924-invoiceseq1.html": "e3ef3352492c415e2dd45c6484404df0fe7cbea4",
+        "supabase-adapter.js": "d682ca32834c967c44f0733baebcff278f27758a",
+        "desktop-source-v20260924-invoiceseq1.html": "d682ca32834c967c44f0733baebcff278f27758a",
         "split-payment-v1.js": "4cda2ace08d9ab8334cdd9322b632a47618f125e",
         "invoice-bank-currency-equivalent-v1.js": "578669d08695d5b48c153573eacac1a4da29b6a6",
         "bank-payment-protection-v2.js": "d693bcd9cdd16b3b6d924639bae673671daf2925",
         "invoice-customer-bank-balance-header-v1.js": "d693bcd9cdd16b3b6d924639bae673671daf2925",
         "desktop-product-picker-v1.js": "df6bd600656d46579fd82a79dbf88bc7d4bd935a",
-        "batch-selling-date-window-v1.js": "34eaf45f6c04d0ca2eb7c975ee99586259042a66"
+        "batch-selling-date-window-v1.js": "34eaf45f6c04d0ca2eb7c975ee99586259042a66",
+        "invoice-quick-actions-admin-v1.js": "d682ca32834c967c44f0733baebcff278f27758a"
       }
     },
     {

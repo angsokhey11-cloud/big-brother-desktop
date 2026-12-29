@@ -212,6 +212,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Product selector regression failed' }
           node tests/invoice-smart-customer-search.cjs build/web/big-brother-invoice-generator/supabase-adapter.js
           if ($LASTEXITCODE -ne 0) { throw 'Smart customer search regression failed' }
+          node tests/customer-location-cache.cjs build/web/big-brother-invoice-generator/supabase-adapter.js
+          if ($LASTEXITCODE -ne 0) { throw 'Customer location cache regression failed' }
           node tests/customer-workspace-v0349.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Customer workspace regression failed' }
           node tests/desktop-invoice-workspace-v0349.cjs
@@ -282,7 +284,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          vpk pack --packId BigBrother.Desktop --packVersion 0.3.95 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
+          vpk pack --packId BigBrother.Desktop --packVersion 0.3.96 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
           if ($LASTEXITCODE -ne 0) { throw "Windows Setup.exe packaging failed" }
           $setup = Get-ChildItem releases -Filter '*Setup.exe'
           if (-not $setup) { throw "No Windows Setup.exe produced" }

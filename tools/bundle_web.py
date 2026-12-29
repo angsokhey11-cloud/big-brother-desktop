@@ -295,6 +295,7 @@ def bundle() -> None:
                      ("big-brother-invoice-generator", "desktop-invoice-range-v1.js"),
                      ("big-brother-invoice-generator", "invoice-workspace-v1.js"),
                      ("big-brother-invoice-generator", "supabase-adapter.js"),
+                     ("big-brother-invoice-generator", "invoice-quick-actions-admin-v1.js"),
                      ("big-brother-invoice-generator", "desktop-source-v20260924-invoiceseq1.html"),
                      ("big-brother-invoice-generator", "split-payment-v1.js"),
                      ("big-brother-invoice-generator", "invoice-bank-currency-equivalent-v1.js"),
@@ -389,6 +390,33 @@ def bundle() -> None:
     from accounting_fixes_overlay import apply as apply_accounting_fixes
     apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
 
+    # Derive invoice loader and dashboard route asset versions from final installed bytes.
+    # Do this after overlays, so no subsequent patch can reintroduce an old loader URL.
+    inv = OUT / "big-brother-invoice-generator"
+    fingerprint = hashlib.sha256()
+    for relative in ("supabase-adapter.js", "desktop-source-v20260924-invoiceseq1.html", "invoice-quick-actions-admin-v1.js"):
+        fingerprint.update(relative.encode("utf-8"))
+        fingerprint.update((inv / relative).read_bytes())
+    invoice_revision = "bbui-" + fingerprint.hexdigest()[:16]
+    adapter = (inv / "supabase-adapter.js").read_text(encoding="utf-8")
+    if "bbCustomerListForLocation" not in adapter or "bbCustomerSearchTimer" in adapter:
+        raise RuntimeError("Pinned Invoice Generator customer engine is stale")
+    for loader in ("index.html", "mobile.html"):
+        target = inv / loader
+        data = target.read_text(encoding="utf-8")
+        for relative in ("supabase-adapter.js", "desktop-source-v20260924-invoiceseq1.html"):
+            data, count = re.subn(r"(" + re.escape(relative) + r"\?v=)[\w.-]+", lambda m: m.group(1) + invoice_revision, data)
+            if count != 1:
+                raise RuntimeError("Missing installed invoice loader reference: " + loader + "/" + relative)
+        target.write_text(data, encoding="utf-8", newline="\n")
+    for target in (OUT / "big-brother-dashboard").rglob("*"):
+        if target.is_file() and target.suffix in (".html", ".js"):
+            data = target.read_text(encoding="utf-8")
+            updated = re.sub(r"(big-brother-invoice-generator/(?:mobile|index)\.html\?embed=1&v=)[\w.-]+", lambda m: m.group(1) + invoice_revision, data)
+            if updated != data:
+                target.write_text(updated, encoding="utf-8", newline="\n")
+    print("Invoice static assets version:", invoice_revision)
+
     # V2.14 terminology only; preserve the previous reviewed V2 overlay and all routes.
     for rel in ("big-brother-dashboard/index.html", "big-brother-dashboard/legacy-dashboard-v3.40.html",
                 "big-brother-dashboard/mobile.js", "big-brother-dashboard/mobile-main-menu-stockcontrol-v5.js",
@@ -415,6 +443,7 @@ def bundle() -> None:
     report = {
         "moduleCount": len(lock["modules"]), "fileCount": files,
         "assetBytes": bytes_count, "assetHash": digest.hexdigest(),
+        "invoiceAssetRevision": invoice_revision,
         "remainingExternalHosts": dict(sorted(hosts.items())),
         "sourceRevisions": {m["name"]: m["sha"] for m in lock["modules"]},
         "fileOverrides": {m["name"]: m["fileOverrides"] for m in lock["modules"] if m.get("fileOverrides")},

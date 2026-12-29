@@ -6,6 +6,9 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
  for(const name of ['index.html','mobile.html']){
   let output='',errors=[];
   const source=read(name);
+  const version=source.match(/supabase-adapter\.js\?v=(bbui-[a-f0-9]{16})/);
+  assert(version,name+' missing content-based adapter version');
+  assert(source.includes('desktop-source-v20260924-invoiceseq1.html?v='+version[1]),name+' source and adapter versions differ');
   const script=[...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script\s*>/gi)].map(m=>m[1]).find(x=>x.includes('sourceResponse')&&x.includes('document.write'));
   assert.ok(script,name+' missing loader');
   const window={};
@@ -19,6 +22,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
   assert.ok(output.includes('<script src="batch-selling-date-window-v1.js?v=20261221-row-order-date3">'),name+' date/order script not emitted');
   assert.ok(output.includes('<script src="invoice-bank-currency-equivalent-v1.js?v=20261222-matching-rate1">'),name+' matching rate script not emitted');
   assert.ok(output.includes('function bbCustomerSearchText('),name+' smart search not emitted');
+  assert.ok(output.includes('bbCustomerListForLocation')&&!output.includes('bbCustomerSearchTimer'),name+' customer caching or stale global search');
   if(name==='index.html')assert.ok(output.includes('<script src="desktop-product-picker-v1.js?v=20261222-compact-picker1">'),name+' compact picker not emitted');
   else assert.ok(!output.includes('desktop-product-picker-v1.js?v=20261222-compact-picker1'),name+' desktop picker leaked into mobile');
   assert.ok(!/NaN\s*<\/body>/i.test(output),name+' invalid feature concatenation');

@@ -35,7 +35,7 @@ assert(saleAdapter.includes('bb_daily_sale_fast_summary_v3'));assert(saleAdapter
 assert(sale.includes('const SALE_PAGE_SIZE=15'));assert(sale.includes("saleGroupCache.set('batch'"));assert(sale.includes("saleGroupCache.set('direct'"));assert(sale.includes("action:'reportDetail'"));
 assert(sale.includes('#previewOverlay>.modal,#summaryPreviewOverlay>.modal{width:90vw;max-width:none;height:90dvh'));assert(sale.includes('function saleHeaderHtml(g)'));assert(!sale.includes('id="previewMeta"'));assert(sale.includes("new jsPDF('l','mm','a4')"));assert(sale.includes("pdf.addPage('a4','l')"));
 const confirmation=read('big-brother-invoice-generator/desktop-source-v20260924-invoiceseq1.html');
-assert(i.includes('desktop-source-v20260924-invoiceseq1.html?v=20261217-confirm-prices2'));
+assert(/desktop-source-v20260924-invoiceseq1\.html\?v=bbui-[a-f0-9]{16}/.test(i));
 const prompt=confirmation.slice(confirmation.indexOf('function bbConfirmInvoiceCompletion(payload)'),confirmation.indexOf('function bbShowInvoiceSuccess('));
 assert(prompt.includes('productName || item.sku'));assert(prompt.includes('sku,unit,validPrice'));assert(prompt.includes('item?.amount ?? item?.total'));assert(prompt.includes('bb-invoice-prompt-item-price'));assert(prompt.includes('bb-invoice-prompt-item-total'));
 let markup='',handlers={};

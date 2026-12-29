@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.95
+APPROVED_VERSION=0.3.96
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -542,3 +542,10 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Pin the three reviewed Physical Stock Control assets. Require invoice numbers in every movement, show recent own entries, suggest location-scoped customer names, and convert pack counts in daily physical verification.
 - The cloud database migration is separate and does not change accounting inventory or COGS. Existing module locks, native release identity, and the disabled V2 preparation remain unchanged.
 - Publish only after exact main CI succeeds.
+
+## Approved v0.3.96 — Shared invoice customer lookup and release parity
+
+- Owner explicitly approved Windows, Android and PWA publication after tests pass.
+- Pin only the reviewed invoice adapter, embedded quick creation and matching standalone quick creation source. Use final content hashes for invoice loader and dashboard route versions; block stale customer engines in CI.
+- Cache authorized names once per visited location per authenticated page, invalidate after customer creation, retain explicit other-location search and exact customer identity.
+- Existing accounting, permissions, Inventory V2 preparation and updater identity unchanged. Publish only after main CI succeeds.
