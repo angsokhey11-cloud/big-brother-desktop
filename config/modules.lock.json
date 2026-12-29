@@ -28,7 +28,10 @@
       "name": "big-brother-dashboard",
       "sha": "83f86179340532b619cb560f2f8d12af6449153a",
       "fileOverrides": {
-        "dashboard-sidebar-toggle-v1.js": "a80eba1ac17fd479c63f90709b0961cf8311614b"
+        "dashboard-sidebar-toggle-v1.js": "a80eba1ac17fd479c63f90709b0961cf8311614b",
+        "physical-stock-control.html": "f502f008840ac1f718a344b21cf3cf419832048c",
+        "physical-stock-control-v2.js": "f502f008840ac1f718a344b21cf3cf419832048c",
+        "physical-stock-control-v2.css": "f502f008840ac1f718a344b21cf3cf419832048c"
       }
     },
     {

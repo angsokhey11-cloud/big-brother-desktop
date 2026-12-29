@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.94
+APPROVED_VERSION=0.3.95
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -535,4 +535,10 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 
 - User requested the Windows dev update. Pin the reviewed mixed USD/KHR wallet correction and shared mobile action menu files only.
 - Existing accounting data, permission scopes, Inventory V2 preparation, updater identity, and all unrelated module pins remain unchanged.
+- Publish only after exact main CI succeeds.
+
+## Approved v0.3.95 — Physical Stock Control 2.14
+
+- Pin the three reviewed Physical Stock Control assets. Require invoice numbers in every movement, show recent own entries, suggest location-scoped customer names, and convert pack counts in daily physical verification.
+- The cloud database migration is separate and does not change accounting inventory or COGS. Existing module locks, native release identity, and the disabled V2 preparation remain unchanged.
 - Publish only after exact main CI succeeds.

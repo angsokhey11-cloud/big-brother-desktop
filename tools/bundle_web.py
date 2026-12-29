@@ -386,6 +386,18 @@ def bundle() -> None:
     from accounting_fixes_overlay import apply as apply_accounting_fixes
     apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
 
+    # V2.14 terminology only; preserve the previous reviewed V2 overlay and all routes.
+    for rel in ("big-brother-dashboard/index.html", "big-brother-dashboard/legacy-dashboard-v3.40.html",
+                "big-brother-dashboard/mobile.js", "big-brother-dashboard/mobile-main-menu-stockcontrol-v5.js",
+                "big-brother-dashboard/mobile-main-menu-v3.js", "big-brother-dashboard/mobile-sales-support-home.js",
+                "big-brother-stock-managemenet/pending-borrowed-stock.html"):
+        target = OUT / rel
+        if target.is_file():
+            data = target.read_text(encoding="utf-8")
+            updated = data.replace("Pending Borrowed Stock", "Outstanding Stock Loan").replace("Outstanding Stock Loans", "Outstanding Stock Loan")
+            if updated != data:
+                target.write_text(updated, encoding="utf-8", newline="\n")
+
     for required in ("big-brother-dashboard/index.html",
                      "big-brother-dashboard/legacy-dashboard-v3.40.html",
                      "big-brother-invoice-generator/index.html",
