@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.99
+APPROVED_VERSION=0.3.100
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -567,3 +567,10 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner approved PWA and Windows development publication (30-Dec-2026); Android remains unchanged.
 - Pin only the consolidated, reviewed Bank Register HTML source to its exact PWA commit; this supersedes the older Bank Register-only wallet and bank-name overlays and preserves standard native URL rewriting. All other module pins and scoped overlays remain unchanged. Remove Admin Work navigation; add local deterministic parsing based on deployed Sangha v112, exact payer/alias matching, existing shared-wallet routing and editable review before verified registration.
 - No new bank registration RPC, backend migration, accounting-data edits or updater changes. Fail closed on ambiguous payer, multiple receipts, missing fields or duplicate IDs. Require the bundled reader regression and exact main CI success before release.
+
+
+## Approved v0.3.100 — Bank Register customer search and new payer
+
+- Owner approved PWA and Windows development publication (30-Dec-2026); native Android unchanged.
+- Pin only Bank Register HTML to the exact reviewed PWA source. Replace native datalist with Khmer-aware full-list search by name, ID and location; preserve explicit customer selection and existing wallet logic. Offer an additional payer identity even when the customer has another registered payer. Require explicit save and separate transaction confirmation; prevent mismatched payer and duplicate retries.
+- No database migration, historical accounting-data edits, other module pin changes or updater changes. Require existing and new bundled regressions and exact main CI success before release.
