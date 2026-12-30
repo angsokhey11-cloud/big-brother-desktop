@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.97
+APPROVED_VERSION=0.3.98
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -555,3 +555,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner requested publishing the expiry recommendation and damage table label fix to all three platforms (30-Dec-2026).
 - Apply only three scoped stock source file deltas after existing Inventory V2 and accounting overlays. Preserve accounting engine, native platform, other module pins, and all data.
 - Require actual bundled picker-state, save-payload, loader and existing regressions to pass on Windows CI before prerelease publication.
+
+## Approved v0.3.98 — Manual bank registration receiving bank
+
+- Owner explicitly approved PWA and Windows dev auto-update on 30-Dec-2026; native Android unchanged.
+- Apply only the exact reviewed bank-register.html delta after the existing accounting and damage overlays. Require receiving bank/channel, preserve payer identity, include the bank in confirmation and registration for individual, shared wallet and split receipts.
+- No backend migration, historical data edits, unrelated module changes, or updater changes. Require the bundled registration regression and exact main CI to pass before publication.

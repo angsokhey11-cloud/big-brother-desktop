@@ -206,6 +206,9 @@ jobs:
       - name: Verify bundled cross-currency A/R wallet
         run: node tests/ar-bank-wallet-fx-v0348.cjs
 
+      - name: Verify manual Bank Register receiving bank and confirmation
+        run: node tests/manual-bank-register-name-v0398.cjs
+
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
         run: node tests/desktop-invoice-range-v0344.cjs
@@ -287,7 +290,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          vpk pack --packId BigBrother.Desktop --packVersion 0.3.97 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
+          vpk pack --packId BigBrother.Desktop --packVersion 0.3.98 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
           if ($LASTEXITCODE -ne 0) { throw "Windows Setup.exe packaging failed" }
           $setup = Get-ChildItem releases -Filter '*Setup.exe'
           if (-not $setup) { throw "No Windows Setup.exe produced" }

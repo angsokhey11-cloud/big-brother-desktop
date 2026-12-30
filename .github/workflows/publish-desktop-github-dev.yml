@@ -249,6 +249,9 @@ jobs:
       - name: Verify bundled cross-currency A/R wallet
         run: node tests/ar-bank-wallet-fx-v0348.cjs
 
+      - name: Verify manual Bank Register receiving bank and confirmation
+        run: node tests/manual-bank-register-name-v0398.cjs
+
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
         run: node tests/desktop-invoice-range-v0344.cjs

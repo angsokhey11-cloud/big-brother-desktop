@@ -392,6 +392,8 @@ def bundle() -> None:
 
     # Scoped damage expiry fix applied after both reviewed V2/accounting overlays.
     apply_accounting_fixes(OUT, ROOT / "config" / "damage-expiry-pins.json")
+    # Use the already-reviewed wallet overlay as the base; preserve native URL rewrites.
+    apply_accounting_fixes(OUT, ROOT / "config" / "manual-bank-name-pins.json")
     stock = OUT / "big-brother-stock-managemenet"
     for loader in ("index.html", "mobile.html"):
         if "stock-flow.js?v=20261230-damage-expiry1" not in (stock / loader).read_text(encoding="utf-8"):
