@@ -1,0 +1,10 @@
+[
+  {
+    "module": "big-brother-admin-work",
+    "path": "bank-register.html",
+    "before": "2165c11713855e405f8eb1c7da8ea7258ad89fb8",
+    "after": "6e6412a3757be690393af5765fcd4c12dd9d50cb",
+    "beforeSHA": "43ad29a650bc76dbf2459f92a1be908e6e6b85a48706f34961eb9a93e8999fbd",
+    "afterSHA": "5a0972c24d253f2b4a417b250096c77c02fffc6d27e8183aa3393d2c7e277212"
+  }
+]

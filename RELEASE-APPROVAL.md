@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.98
+APPROVED_VERSION=0.3.99
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -561,3 +561,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner explicitly approved PWA and Windows dev auto-update on 30-Dec-2026; native Android unchanged.
 - Apply only the exact reviewed bank-register.html delta after the existing accounting and damage overlays. Require receiving bank/channel, preserve payer identity, include the bank in confirmation and registration for individual, shared wallet and split receipts.
 - No backend migration, historical data edits, unrelated module changes, or updater changes. Require the bundled registration regression and exact main CI to pass before publication.
+
+## Approved v0.3.99 — Smart Transaction Reader
+
+- Owner approved PWA and Windows development publication (30-Dec-2026); Android remains unchanged.
+- Apply only the reviewed manual Bank Register HTML delta over prior overlays. Remove Admin Work navigation; add local deterministic parsing based on deployed Sangha v112, exact payer/alias matching, existing shared-wallet routing and editable review before verified registration.
+- No new bank registration RPC, backend migration, accounting-data edits or updater changes. Fail closed on ambiguous payer, multiple receipts, missing fields or duplicate IDs. Require the bundled reader regression and exact main CI success before release.
