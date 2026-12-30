@@ -99,15 +99,6 @@
     "androidSHA": "ec5f6610b742bd8675a9052bf48be5dce29e7f22b5b113ffec8b86256905462d"
   },
   {
-    "module": "big-brother-admin-work",
-    "path": "bank-register.html",
-    "before": "fc6f623cdc206f750b8259394339ba4bb81d5631",
-    "after": "2879a8eda852347451e6c1ed5ae94fb8d85eeab2",
-    "beforeSHA": "f0f34e15b32e224dd51ad5e60a0dcf3193541ab9476bf524f879ea2f9f9fb5f1",
-    "afterSHA": "f81bec822595002c5f8b596fd923a7ac3b27a4b00945761df3527dff34ccca68",
-    "androidSHA": "09e5f0182e3bfc41c5a8348b669a0e1be9fe2ebdfc8a63e105b56420bd82c706"
-  },
-  {
     "module": "big-brother-puchase-history",
     "path": "index.html",
     "before": "dbf6f1ade8bc76fe483528ad6d17e28913545aac",

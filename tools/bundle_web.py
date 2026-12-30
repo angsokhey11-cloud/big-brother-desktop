@@ -392,10 +392,8 @@ def bundle() -> None:
 
     # Scoped damage expiry fix applied after both reviewed V2/accounting overlays.
     apply_accounting_fixes(OUT, ROOT / "config" / "damage-expiry-pins.json")
-    # Use the already-reviewed wallet overlay as the base; preserve native URL rewrites.
-    apply_accounting_fixes(OUT, ROOT / "config" / "manual-bank-name-pins.json")
-    # Smart reader is a scoped delta of the exact installed bank register source.
-    apply_accounting_fixes(OUT, ROOT / "config" / "smart-bank-reader-pins.json")
+    # Bank Register is pinned directly to the reviewed consolidated source in modules.lock.json.
+    # Standard native URL rewriting happens before the remaining scoped overlays.
     stock = OUT / "big-brother-stock-managemenet"
     for loader in ("index.html", "mobile.html"):
         if "stock-flow.js?v=20261230-damage-expiry1" not in (stock / loader).read_text(encoding="utf-8"):
