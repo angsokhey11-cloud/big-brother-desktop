@@ -256,6 +256,8 @@ jobs:
         run: node tests/smart-bank-reader-v0399.cjs
       - name: Verify Khmer customer search and additional payer identity
         run: node tests/bank-customer-search-v03100.cjs
+      - name: Verify default alternative payer and identity-preserving save
+        run: node tests/bank-payer-alias-v03101.cjs
 
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
