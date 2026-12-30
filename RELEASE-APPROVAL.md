@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.101
+APPROVED_VERSION=0.3.102
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -581,3 +581,7 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner approved PWA and Windows development publication (31-Dec-2026); native Android unchanged.
 - Pin only Bank Register HTML to its exact reviewed PWA source. For customers with an active identity, recommend adding a payer alias via the existing atomic admin-only RPC, require explicit identity selection when multiple exist, and retain separate payer registration as an explicit option. Preserve existing identity bank/holder and the distinct, verified receiving bank; no automatic transaction registration.
 - No schema migration, unrelated module pin changes or updater changes. Require prior Bank Register, search, wallet and new alias-specific regression tests and exact main CI success before release.
+
+## Approved v0.3.102 — Register once without directory identity
+- User approved PWA and Windows. Pin only the reviewed Bank Register HTML to its exact PWA commit. Register once is the default when no active identity exists, and explicitly available alongside alias/new identity for existing customers. Preserve actual sender name on the verified receipt; reuse the existing admin-only no-directory registration RPC and shared wallet route. Preserve duplicate and confirmation checks. Manual linked-outlet splitting still requires an active directory identity.
+- No schema migration or customer directory edits. Require existing regression suites and the new one-time registration regression; release only after exact main CI success.

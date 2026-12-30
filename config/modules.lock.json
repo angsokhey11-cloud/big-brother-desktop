@@ -117,7 +117,7 @@
       "name": "big-brother-admin-work",
       "sha": "2c4efdd842954b02b7b842c2341dcca80f8e52ea",
       "fileOverrides": {
-        "bank-register.html": "b5f08c3b9c50ecad518c0d0080fefdc61ef46877",
+        "bank-register.html": "4691b49369a5e051652cd78b2c099631db89eda8",
         "company-control.html": "eef51edd96a07979502c47aad376192b744959a9",
         "bank-history.html": "fc6f623cdc206f750b8259394339ba4bb81d5631"
       }

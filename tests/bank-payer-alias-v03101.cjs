@@ -40,8 +40,8 @@ const tick=()=>new Promise(r=>setImmediate(r));
  // Multiple existing identities require explicit target, no guessing.
  identities.push({identity_id:77,customer_id:'DEMO-001',account_holder_name:'Other Payer',bank_name:'ACLEDA',alternative_names:[],active:true});await $('customerRefresh').onclick();
  $('noticeText').value=notice.replace('Demo New Payer','Third Payer').replace('6364000000','6364000002');$('readTransaction').onclick();await tick();win.__api.chooseCustomer(customers[0]);assert.equal($('identityAliasTarget').value,'');await $('identitySave').onclick();assert($('identityMessage').textContent.includes('Choose the existing active payer identity'));$('identityCancel').onclick();
- // A customer without any active identity still gets the first-identity form.
- win.__api.chooseCustomer(customers[1]);assert.equal($('identityModes').hidden,true);assert.equal($('identityNewPanel').hidden,false);
+ // A customer without any active identity defaults to register once; first-identity remains available.
+ win.__api.chooseCustomer(customers[1]);assert.equal($('identityModes').hidden,false);assert.equal($('identityModeAlias').hidden,true);assert.equal($('identityOncePanel').hidden,false);assert.equal($('identityNewPanel').hidden,true);$('identityModeNew').onclick();assert.equal($('identityNewPanel').hidden,false);
  assert(!calls.some(c=>c.name==='bb_customer_bank_identity_save'));
  console.log('PASS alias: default alternative name, explicit target, mismatch and conflict blocks, no duplicate on retry, canonical holder/bank unchanged, receipt retained, correct bank on register, future automatic match, first-identity fallback.');
 })().catch(e=>{console.error(e);process.exit(1)});

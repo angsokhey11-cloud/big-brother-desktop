@@ -258,6 +258,8 @@ jobs:
         run: node tests/bank-customer-search-v03100.cjs
       - name: Verify default alternative payer and identity-preserving save
         run: node tests/bank-payer-alias-v03101.cjs
+      - name: Verify one-time payer individual and shared-wallet registration
+        run: node tests/bank-register-once-v03102.cjs
 
       - name: Verify bundled exact invoice skip numbers and saved migration
         shell: pwsh
