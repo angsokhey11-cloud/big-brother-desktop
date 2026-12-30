@@ -59,7 +59,7 @@ async function main(){
  for(const file of ['index.html','mobile.html']){
   const doc=await assemble(file,'?embed=1');
   assert.match(doc,/<html lang="en" data-bb-stock-flow-boot="loading">/);
-  assert.match(doc,/stock-flow\.js\?v=20261228-accounting-fixes/);
+  assert.match(doc,/stock-flow\.js\?v=20261230-damage-expiry1/);
   assert.ok(doc.indexOf('bb-stock-flow-boot-style')<doc.indexOf('<body>'));
   assert.match(doc,/opacity:0!important;pointer-events:none!important/);
   assert.match(doc,/id="bbStockFlowRetry" hidden/);

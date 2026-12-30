@@ -110,6 +110,9 @@ jobs:
       - name: Verify Stock-Flow startup and stable SVG rendering
         run: node tests/stock-flow-init.cjs build/web/big-brother-stock-managemenet
 
+      - name: Verify actual bundled damage expiry selection and save payload
+        run: node tests/damage-expiry-state.cjs build/web/big-brother-stock-managemenet/stock-flow.js
+
       - name: Verify bundled consolidated balances and cash deductions
         run: node tests/accounting-deductions-v0361.cjs
 

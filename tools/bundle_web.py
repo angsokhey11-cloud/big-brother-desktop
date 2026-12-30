@@ -390,6 +390,19 @@ def bundle() -> None:
     from accounting_fixes_overlay import apply as apply_accounting_fixes
     apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
 
+    # Scoped damage expiry fix applied after both reviewed V2/accounting overlays.
+    apply_accounting_fixes(OUT, ROOT / "config" / "damage-expiry-pins.json")
+    stock = OUT / "big-brother-stock-managemenet"
+    for loader in ("index.html", "mobile.html"):
+        if "stock-flow.js?v=20261230-damage-expiry1" not in (stock / loader).read_text(encoding="utf-8"):
+            raise RuntimeError("Stale Stock-Flow expiry loader: " + loader)
+    for target in (OUT / "big-brother-dashboard").rglob("*"):
+        if target.is_file() and target.suffix in (".html", ".js"):
+            data = target.read_text(encoding="utf-8")
+            updated = re.sub(r"(big-brother-stock-managemenet/(?:mobile\.html\?embed=1|index\.html\?embed=1&view=keyin)&v=)[\w.-]+", lambda m: m.group(1) + "20261230-damage-expiry1", data)
+            if updated != data:
+                target.write_text(updated, encoding="utf-8", newline="\n")
+
     # Derive invoice loader and dashboard route asset versions from final installed bytes.
     # Do this after overlays, so no subsequent patch can reintroduce an old loader URL.
     inv = OUT / "big-brother-invoice-generator"

@@ -1,0 +1,26 @@
+[
+  {
+    "module": "big-brother-stock-managemenet",
+    "path": "stock-flow.js",
+    "before": "37bb95f42e59b83b1fd8480c9a4ae7b5fb26a399",
+    "after": "e1fa352cc1ed1b915d3d2b27526feb0b076ffe0f",
+    "beforeSHA": "ec5f6610b742bd8675a9052bf48be5dce29e7f22b5b113ffec8b86256905462d",
+    "afterSHA": "8067858f91a6bc3c5a99f527dd52ff0bf213e6a7619e365e51ba07ed2e0283dc"
+  },
+  {
+    "module": "big-brother-stock-managemenet",
+    "path": "index.html",
+    "before": "37bb95f42e59b83b1fd8480c9a4ae7b5fb26a399",
+    "after": "e1fa352cc1ed1b915d3d2b27526feb0b076ffe0f",
+    "beforeSHA": "88df0935f1471c6349317e4bf1da3185aaff763ccc4d79042ba3fcb18b408a8a",
+    "afterSHA": "48d1016b16b98506423bb32c82aac02241697170a0daab0f6997332ee514893a"
+  },
+  {
+    "module": "big-brother-stock-managemenet",
+    "path": "mobile.html",
+    "before": "37bb95f42e59b83b1fd8480c9a4ae7b5fb26a399",
+    "after": "e1fa352cc1ed1b915d3d2b27526feb0b076ffe0f",
+    "beforeSHA": "86060b9469407082b1451184a58a72f6627341ef6e6cac9245e2cf7006d5aa55",
+    "afterSHA": "8b0e7a64ce5aada31f772810db09b1ba2931248d6c783479babba079e9d90f11"
+  }
+]

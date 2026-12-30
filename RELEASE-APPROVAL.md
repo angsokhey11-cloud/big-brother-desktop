@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.96
+APPROVED_VERSION=0.3.97
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -549,3 +549,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Pin only the reviewed invoice adapter, embedded quick creation and matching standalone quick creation source. Use final content hashes for invoice loader and dashboard route versions; block stale customer engines in CI.
 - Cache authorized names once per visited location per authenticated page, invalidate after customer creation, retain explicit other-location search and exact customer identity.
 - Existing accounting, permissions, Inventory V2 preparation and updater identity unchanged. Publish only after main CI succeeds.
+
+## Approved v0.3.97 — Damage expiry picker consistency
+
+- Owner requested publishing the expiry recommendation and damage table label fix to all three platforms (30-Dec-2026).
+- Apply only three scoped stock source file deltas after existing Inventory V2 and accounting overlays. Preserve accounting engine, native platform, other module pins, and all data.
+- Require actual bundled picker-state, save-payload, loader and existing regressions to pass on Windows CI before prerelease publication.
