@@ -323,6 +323,20 @@ def bundle() -> None:
                      ("big-brother-stock-managemenet", "mobile-back-sale-edit-v1.js"),
                      ("big-brother-stock-report", "index.html"),
                      ("big-brother-stock-report", "batch-v2-page.js"),
+                     ("big-brother-daily-cash-collection", "legacy-google-v4.7.html"),
+                     ("big-brother-daily-cash-collection", "daily-cash-collection-ar-cash-v1.js"),
+                     ("big-brother-daily-cash-collection", "closing-receipts-v1.js"),
+                     ("big-brother-daily-cash-collection", "index.html"),
+                     ("big-brother-daily-cash-collection", "mobile.html"),
+                     ("big-brother-admin-work", "legacy-google-v6.5.html"),
+                     ("big-brother-admin-work", "pending-daily-cash-mobile.html"),
+                     ("big-brother-admin-work", "index.html"),
+                     ("big-brother-admin-work", "staff-request-mobile.html"),
+                     ("big-brother-admin-work", "staff-request-cash-settlement-v1.js"),
+                     ("big-brother-staff-relation", "staff-relation.js"),
+                     ("big-brother-staff-relation", "staff-relation-mobile-payment-history-v4.js"),
+                     ("big-brother-staff-relation", "index.html"),
+                     ("big-brother-staff-relation", "mobile.html"),
                  }:
                     raise ValueError(f"Unapproved file override: {name}/{relative}")
                 if not re.fullmatch(r"[0-9a-f]{40}", override_sha):
