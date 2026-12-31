@@ -107,7 +107,14 @@
     },
     {
       "name": "big-brother-daily-cash-collection",
-      "sha": "60953043683b1abf6a595522e1f7352c34558847"
+      "sha": "60953043683b1abf6a595522e1f7352c34558847",
+      "fileOverrides": {
+        "legacy-google-v4.7.html": "53015bafd15011b6b166c2b563560c58a0579897",
+        "daily-cash-collection-ar-cash-v1.js": "53015bafd15011b6b166c2b563560c58a0579897",
+        "closing-receipts-v1.js": "53015bafd15011b6b166c2b563560c58a0579897",
+        "index.html": "53015bafd15011b6b166c2b563560c58a0579897",
+        "mobile.html": "53015bafd15011b6b166c2b563560c58a0579897"
+      }
     },
     {
       "name": "big-brother-daily-receivable-cash-summary",
@@ -119,7 +126,12 @@
       "fileOverrides": {
         "bank-register.html": "4691b49369a5e051652cd78b2c099631db89eda8",
         "company-control.html": "eef51edd96a07979502c47aad376192b744959a9",
-        "bank-history.html": "fc6f623cdc206f750b8259394339ba4bb81d5631"
+        "bank-history.html": "fc6f623cdc206f750b8259394339ba4bb81d5631",
+        "legacy-google-v6.5.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
+        "pending-daily-cash-mobile.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
+        "index.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
+        "staff-request-mobile.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
+        "staff-request-cash-settlement-v1.js": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155"
       }
     },
     {
@@ -179,7 +191,13 @@
     },
     {
       "name": "big-brother-staff-relation",
-      "sha": "f626f50fa381d836c8bc840f1dcc2488047c892b"
+      "sha": "f626f50fa381d836c8bc840f1dcc2488047c892b",
+      "fileOverrides": {
+        "staff-relation.js": "c273a79ed7b4e58e1e5ae806c53979786a00b3cd",
+        "staff-relation-mobile-payment-history-v4.js": "c273a79ed7b4e58e1e5ae806c53979786a00b3cd",
+        "index.html": "c273a79ed7b4e58e1e5ae806c53979786a00b3cd",
+        "mobile.html": "c273a79ed7b4e58e1e5ae806c53979786a00b3cd"
+      }
     },
     {
       "name": "big-brother-report",
