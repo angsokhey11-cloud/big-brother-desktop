@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.102
+APPROVED_VERSION=0.3.103
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -585,3 +585,8 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 ## Approved v0.3.102 — Register once without directory identity
 - User approved PWA and Windows. Pin only the reviewed Bank Register HTML to its exact PWA commit. Register once is the default when no active identity exists, and explicitly available alongside alias/new identity for existing customers. Preserve actual sender name on the verified receipt; reuse the existing admin-only no-directory registration RPC and shared wallet route. Preserve duplicate and confirmation checks. Manual linked-outlet splitting still requires an active directory identity.
 - No schema migration or customer directory edits. Require existing regression suites and the new one-time registration regression; release only after exact main CI success.
+
+## Approved v0.3.103 — Expense correction and salesman cash source
+- Owner explicitly approved PWA and Windows on 31-Dec-2026.
+- Pin the reviewed Expense module correction. Use an application dialog instead of suppressed native confirmation, show save failures and require a verified server response before success. Keep salesman and location independently selectable. Keep the existing atomic admin RPC, closed-collection guards, and audit records unchanged.
+- Rollback-only database regression verified expense and deduction correction to $1.50 at an independently selected location; frontend logic exercised successful, failed, cancelled and unverified responses. No production expense was modified. Native Android unchanged. Require exact main CI success before release.
