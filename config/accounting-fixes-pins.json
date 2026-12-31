@@ -306,42 +306,6 @@
     "androidSHA": "115eba6e9f8bf99ee97710a16609f0aca10433803a4c64817a91ba040747b445"
   },
   {
-    "module": "big-brother-expenses",
-    "path": "index.html",
-    "before": "0ba2db72ea451600bbb3ff4b5123725d946958a7",
-    "after": "c30519c5d94813d719607b7af42a86555e32ae26",
-    "beforeSHA": "33bd55e8451e363041990b1da5dd02a4c5e83e69f874650dba2ae7cbf650dc74",
-    "afterSHA": "3da88cbb9f9faece935353d68deb5125779c8c9d74df921f360529f68d84bc7e",
-    "androidSHA": "be0deefa8c9564333e1a87a33dd14ca1909cfd54c9c1c0e1803c28f91c66ccef"
-  },
-  {
-    "module": "big-brother-expenses",
-    "path": "legacy-google-v1.7.html",
-    "before": "0ba2db72ea451600bbb3ff4b5123725d946958a7",
-    "after": "c30519c5d94813d719607b7af42a86555e32ae26",
-    "beforeSHA": "aad77d7f6078fdc143bcd0d436058a36f974336263200f04bc05cd91af08bc4a",
-    "afterSHA": "67b5ebd8a64fafeb8b29a89478d053891db1fd8c7bb9a653f175bed998dc9809",
-    "androidSHA": "3d4a815e48a857df5bf1f3c00a41396d9f7b0e7fe1b8a02b3b0f9ecfd66b338d"
-  },
-  {
-    "module": "big-brother-expenses",
-    "path": "mobile-expense.js",
-    "before": "0ba2db72ea451600bbb3ff4b5123725d946958a7",
-    "after": "c30519c5d94813d719607b7af42a86555e32ae26",
-    "beforeSHA": "19083c039f7e65525668eace74c685397c733dbb7c1df26cb3b537ee7f7a9131",
-    "afterSHA": "74a1630c1156fa625f42cf01d1b54c047409b62d268a207c07b0191b32576306",
-    "androidSHA": "74a1630c1156fa625f42cf01d1b54c047409b62d268a207c07b0191b32576306"
-  },
-  {
-    "module": "big-brother-expenses",
-    "path": "mobile.html",
-    "before": "0ba2db72ea451600bbb3ff4b5123725d946958a7",
-    "after": "c30519c5d94813d719607b7af42a86555e32ae26",
-    "beforeSHA": "f97608ed39bec545f0ab85158a319f722f12e6c3fba798393237bd2864187de2",
-    "afterSHA": "47402e71a1e8281bb43e45fde5f21ed4f6e2a8a44b3fda38647cd54299ac6c3c",
-    "androidSHA": "47402e71a1e8281bb43e45fde5f21ed4f6e2a8a44b3fda38647cd54299ac6c3c"
-  },
-  {
     "module": "big-brother-products-editor",
     "path": "legacy-google-v1.html",
     "before": "d23614bd4cf47256d822295aa8f06092598e540d",
