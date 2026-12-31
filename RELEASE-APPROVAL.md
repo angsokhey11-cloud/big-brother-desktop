@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.103
+APPROVED_VERSION=0.3.104
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -590,3 +590,8 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner explicitly approved PWA and Windows on 31-Dec-2026.
 - Pin the reviewed Expense module correction. Use an application dialog instead of suppressed native confirmation, show save failures and require a verified server response before success. Keep salesman and location independently selectable. Keep the existing atomic admin RPC, closed-collection guards, and audit records unchanged.
 - Rollback-only database regression verified expense and deduction correction to $1.50 at an independently selected location; frontend logic exercised successful, failed, cancelled and unverified responses. No production expense was modified. Native Android unchanged. Require exact main CI success before release.
+
+## v0.3.104 — Cash shortage closing and authorized staff settlement
+- User requested the cash shortage feature and uses the established PWA and Windows development channels. Keep native Android unchanged.
+- Pin only the reviewed Daily Cash Collection, Admin Work and Staff Relation files. Record actual physical cash, separate shortage review and documented lawful recovery, prevent repeated recovery, and show gross and net staff payouts separately. Include compact report and receipt rows. Database migration and Sangha edge deployments are separate from this installer.
+- Rollback-only database tests passed cash shortage, combined A/R handover, net cash and bank settlement, insufficient balance, explicit admin review and receipt reporting. Frontend syntax and pure paid-receipt rendering passed. Windows publication requires successful exact main CI; real-device acceptance remains pending.
