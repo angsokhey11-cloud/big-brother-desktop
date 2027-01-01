@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.105
+APPROVED_VERSION=0.3.106
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -601,3 +601,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner approved PWA, Windows and native Android on 01-Jan-2027. Pin the nine reviewed Admin Work assets to e5a93b9d419d164bec1dd9fa05227674b3f205b6.
 - Keep approval and settlement rules unchanged; expose Cash Shortages on desktop and mobile, isolate review event handlers, share session refresh, and fail closed when shortage context cannot be verified.
 - Chromium regression passed all four entry points, including delayed module startup (run 53073172413). No database writes or migrations. Require exact main CI and device acceptance remains pending.
+
+
+## v0.3.106 — Stock History reports
+- Owner approved PWA, Windows, native Android on 01-Jan-2027. Pin three reviewed Physical Stock Control assets to 79167ce7cf239fbda94453143815c31b6fc32cef.
+- Full-period closed report, daily detail, read-only verification history, scoped warehouse reader, real XLSX export and print. Preserve closed report guards, inventory and other module pins. Browser and workbook regression run 53078357442 passed desktop and mobile; no write RPCs. Database read-only reporting endpoint deployed independently; no stock records modified.
+- Require exact main CI and release feed validation; real-device acceptance remains pending.
