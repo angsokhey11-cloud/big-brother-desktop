@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.106
+APPROVED_VERSION=0.3.107
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -607,3 +607,10 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner approved PWA, Windows, native Android on 01-Jan-2027. Pin three reviewed Physical Stock Control assets to 79167ce7cf239fbda94453143815c31b6fc32cef.
 - Full-period closed report, daily detail, read-only verification history, scoped warehouse reader, real XLSX export and print. Preserve closed report guards, inventory and other module pins. Browser and workbook regression run 53078357442 passed desktop and mobile; no write RPCs. Database read-only reporting endpoint deployed independently; no stock records modified.
 - Require exact main CI and release feed validation; real-device acceptance remains pending.
+
+
+## Approved v0.3.107 — Inventory V2 beginning stock
+
+- Owner approved release on 01-Jan-2027, conditional on exact successful Windows CI, signed compatible Android candidate and production accounting reconciliation.
+- Preserves the V2 overlay and native shell; adds only the checked accounting-date beginning-stock UI after the original overlay. Production activation remains a separate guarded database transaction.
+- This document is authorization, not a claim that CI or publishing has completed. Keep release branch unchanged until all release gates pass.
