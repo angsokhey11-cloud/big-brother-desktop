@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.107
+APPROVED_VERSION=0.3.108
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -614,3 +614,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - Owner approved release on 01-Jan-2027, conditional on exact successful Windows CI, signed compatible Android candidate and production accounting reconciliation.
 - Preserves the V2 overlay and native shell; adds only the checked accounting-date beginning-stock UI after the original overlay. Production activation remains a separate guarded database transaction.
 - This document is authorization, not a claim that CI or publishing has completed. Keep release branch unchanged until all release gates pass.
+
+
+## Approved v0.3.108 — Warehouse view and physical product arrangement
+
+- Owner explicitly approved Windows and native Android publication on 01-Jan-2027. Apply the verified stock default/expiry scope overlay after the V2 beginning-stock overlay; pin only the reviewed Physical Stock Control HTML and JS. Preserve accounting logic, quantities, company-wide values, history and native identity.
+- Require exact Windows main CI and PWA browser checks before publishing. Installed-device acceptance remains separate.

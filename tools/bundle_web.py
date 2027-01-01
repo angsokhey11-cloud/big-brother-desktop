@@ -390,7 +390,7 @@ def bundle() -> None:
 
                     if name == "big-brother-dashboard":
                         if rel.as_posix() == "legacy-dashboard-v3.40.html":
-                            data = re.sub(r"(physical-stock-control\.html\?embed=1&v=)2\.\d+", r"\g<1>2.16", data)
+                            data = re.sub(r"(physical-stock-control\.html\?embed=1&v=)2\.\d+", r"\g<1>2.17-order", data)
                         data = data.replace("⌨️ Stock In-Out (Keyin)", "⇄ Stock-Flow").replace("Stock In / Out", "Stock-Flow").replace("'stock-keyin':'package'", "'stock-keyin':'arrow-left-right'")
                     for url in HTTP_RE.findall(data):
                         host = urlparse(url).netloc.lower()
@@ -412,6 +412,8 @@ def bundle() -> None:
     from beginning_stock_overlay import apply as apply_beginning_stock
     beginning_stock = OUT / "big-brother-stock-report" / "index.html"
     beginning_stock.write_bytes(apply_beginning_stock(beginning_stock.read_bytes()))
+    from warehouse_view_overlay import apply as apply_warehouse_view
+    apply_warehouse_view(OUT)
 
     from accounting_fixes_overlay import apply as apply_accounting_fixes
     apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
