@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.104
+APPROVED_VERSION=0.3.105
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -595,3 +595,9 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 - User requested the cash shortage feature and uses the established PWA and Windows development channels. Keep native Android unchanged.
 - Pin only the reviewed Daily Cash Collection, Admin Work and Staff Relation files. Record actual physical cash, separate shortage review and documented lawful recovery, prevent repeated recovery, and show gross and net staff payouts separately. Include compact report and receipt rows. Database migration and Sangha edge deployments are separate from this installer.
 - Rollback-only database tests passed cash shortage, combined A/R handover, net cash and bank settlement, insufficient balance, explicit admin review and receipt reporting. Frontend syntax and pure paid-receipt rendering passed. Windows publication requires successful exact main CI; real-device acceptance remains pending.
+
+
+## v0.3.105 — Cash Shortages review and Staff Request startup
+- Owner approved PWA, Windows and native Android on 01-Jan-2027. Pin the nine reviewed Admin Work assets to e5a93b9d419d164bec1dd9fa05227674b3f205b6.
+- Keep approval and settlement rules unchanged; expose Cash Shortages on desktop and mobile, isolate review event handlers, share session refresh, and fail closed when shortage context cannot be verified.
+- Chromium regression passed all four entry points, including delayed module startup (run 53073172413). No database writes or migrations. Require exact main CI and device acceptance remains pending.

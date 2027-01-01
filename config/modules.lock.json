@@ -129,9 +129,15 @@
         "bank-history.html": "fc6f623cdc206f750b8259394339ba4bb81d5631",
         "legacy-google-v6.5.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
         "pending-daily-cash-mobile.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
-        "index.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
-        "staff-request-mobile.html": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155",
-        "staff-request-cash-settlement-v1.js": "e31462eb2d9ea26e2fddaf46ff42f86ce8e00155"
+        "index.html": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request-mobile.html": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request-cash-settlement-v1.js": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request.html": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request-v2.html": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request-mobile-v1.js": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "staff-request-mobile-v1.css": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "batch-earning-review-v1.js": "e5a93b9d419d164bec1dd9fa05227674b3f205b6",
+        "driver-allowance-request-v1.js": "e5a93b9d419d164bec1dd9fa05227674b3f205b6"
       }
     },
     {
