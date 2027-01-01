@@ -9,7 +9,7 @@
     <AssemblyName>BIG-BROTHER-Desktop</AssemblyName>
     <RootNamespace>BBDesktop</RootNamespace>
     <!-- v0.3.92: Inventory V2 disabled-compatible client preparation. -->
-    <Version>0.3.106</Version>
+    <Version>0.3.107</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\build\icon\big-brother.ico</ApplicationIcon>
   </PropertyGroup>

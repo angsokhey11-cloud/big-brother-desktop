@@ -408,6 +408,10 @@ def bundle() -> None:
     # Preserve the installed native frontend and apply only the reviewed Inventory V2 delta.
     from inventory_v2_overlay import apply as apply_inventory_v2
     apply_inventory_v2(OUT, "Windows", ROOT / "config" / "inventory-v2-overlay.json")
+    # Verified beginning-stock screen, with the original native URL mapping retained.
+    from beginning_stock_overlay import apply as apply_beginning_stock
+    beginning_stock = OUT / "big-brother-stock-report" / "index.html"
+    beginning_stock.write_bytes(apply_beginning_stock(beginning_stock.read_bytes()))
 
     from accounting_fixes_overlay import apply as apply_accounting_fixes
     apply_accounting_fixes(OUT, ROOT / "config" / "accounting-fixes-pins.json")
