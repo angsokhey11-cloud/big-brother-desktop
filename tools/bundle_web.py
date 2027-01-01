@@ -389,7 +389,8 @@ def bundle() -> None:
                         data = data.replace("batch-selling-date-window-v1.js?v=20261118-sticky-batch-date-v2", "batch-selling-date-window-v1.js?v=20261221-row-order-date3")
 
                     if name == "big-brother-dashboard":
-                        data = re.sub(r"(physical-stock-control\.html\?embed=1&v=)2\.\d+", r"\g<1>2.16", data)
+                        if rel.as_posix() == "legacy-dashboard-v3.40.html":
+                            data = re.sub(r"(physical-stock-control\.html\?embed=1&v=)2\.\d+", r"\g<1>2.16", data)
                         data = data.replace("⌨️ Stock In-Out (Keyin)", "⇄ Stock-Flow").replace("Stock In / Out", "Stock-Flow").replace("'stock-keyin':'package'", "'stock-keyin':'arrow-left-right'")
                     for url in HTTP_RE.findall(data):
                         host = urlparse(url).netloc.lower()
