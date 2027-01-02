@@ -120,6 +120,8 @@ jobs:
         shell: pwsh
         run: node tests/stock-allocation-prefill-regression.js
 
+      - name: Verify dedicated Stock Adjustment route permissions
+        run: node tests/stock-adjustment-permission.cjs
       - name: Test bundled V2 stock swap cost consolidation
         run: node tests/stock-swap-v2-consolidation.cjs
       - name: Verify bundled Physical Stock Control and alerts

@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.109
+APPROVED_VERSION=0.3.110
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -623,3 +623,6 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 
 ## Approved v0.3.109 changes
 - V2 same-product-group stock swaps accept unequal positive carrying costs and conserve transferred value; legacy guard unchanged. Exact bundled regression required before release. User approved Windows, web and Android publication.
+
+## Approved v0.3.110 changes
+- Independent Stock Adjustment View/Create access and mobile dashboard route, view-only safety, admin count/expiry restriction preserved. Approved all platform publication after regressions.
