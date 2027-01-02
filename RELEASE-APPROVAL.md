@@ -1,5 +1,3 @@
-APPROVED_VERSION=0.3.111
+APPROVED_VERSION=0.3.112
 
-## Approved v0.3.111 changes
-- Safe Stock Swap request recovery on the same backend transaction lock; no stock quantity/cost changes.
-- Explicit user approval to publish PWA, Android and Windows after tests.
+Approved internal development update: restore stock adjustment menu for granted users, no inventory data or permission changes. Release only after exact main CI passes.

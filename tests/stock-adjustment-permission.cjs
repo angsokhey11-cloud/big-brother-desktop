@@ -10,6 +10,6 @@ vm.runInContext("const key=v=>String(v||'').toLowerCase();const isAdmin=()=>prof
 assert(!ctx.canRoute('stock-adjustment'));assert(ctx.canRoute('stock-keyin'));ctx.profile.modules.push({moduleKey:'route.stock-adjustment',canView:true,canCreate:false});assert(ctx.canRoute('stock-adjustment'));ctx.profile.modules.pop();ctx.profile.user.isAdmin=true;assert(ctx.canRoute('stock-adjustment'));
 for(const f of ['mobile.js','mobile-main-menu-v3.js','mobile-main-menu-stockcontrol-v5.js']){let s=read(f);assert.match(s,/['"]stock-adjustment['"]/);assert(s.includes('adjustment-mobile.html?embed=1&v=20270102-swap-recovery'));assert(s.includes('Stock Adjustment requires'))}
 assert(core.includes("'stock-adjustment':{module:'route.stock-adjustment',action:'view'}"));assert(read('supabase-submenu-permissions.js').includes("'stock-keyin','stock-adjustment'"));
-for(const f of ['mobile.html','pwa-install.js','sw.js'])assert(read(f).includes('bbui-99a0000000000001'));
-assert(read('sw.js').includes("const CACHE='bb-mobile-shell-bbui-99a0000000000001'"));
+for(const f of ['mobile.html','pwa-install.js','sw.js'])assert(read(f).includes('bbui-a100000000000001'));
+assert(read('sw.js').includes("const CACHE='bb-mobile-shell-bbui-a100000000000001'"));
 console.log('PASS mobile route, independent View permission, default denial, admin, desktop guard and online-only access');
