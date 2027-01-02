@@ -24,13 +24,22 @@ def patch_assets(read):
         source,n=re.subn(pattern,r'\g<1>20270102-adjustment-permission',source)
         if n!=1:raise RuntimeError(f'Unexpected desktop loader {rel}: {n}')
         updates[rel]=source
-    for name in ('mobile.html','pwa-install.js','sw.js'):
+    # The pinned Windows shell predates the Android bbui cache convention.
+    # Update each actual versioned route script reference in both the loader and precache.
+    revision='bbui-98a0000000000001'
+    for name,assets in (
+        ('mobile.html',('mobile.js','mobile-function-icons-v1.js','mobile-main-menu-stockcontrol-v5.js','pwa-install.js')),
+        ('pwa-install.js',('mobile-main-menu-v3.js',)),
+        ('sw.js',('mobile.js','mobile-function-icons-v1.js','mobile-main-menu-stockcontrol-v5.js','mobile-main-menu-v3.js','pwa-install.js'))):
         rel=DASH+name
         source=read(rel)
-        changed=re.sub(r'bbui-[a-f0-9]{16}', 'bbui-98a0000000000001',source)
-        # Only one shell version should exist in each baseline.
-        if changed==source:raise RuntimeError('No native shell cache version: '+rel)
-        updates[rel]=changed
+        for asset in assets:
+            source,n=re.subn(r'('+re.escape(asset)+r'\?v=)[a-zA-Z0-9.-]+',lambda m:m.group(1)+revision,source)
+            if n<1:raise RuntimeError(f'Missing native loader {rel}: {asset}')
+        if name=='sw.js':
+            source,n=re.subn(r"const CACHE='bb-mobile-shell-[^']+'",f"const CACHE='bb-mobile-shell-{revision}'",source)
+            if n!=1:raise RuntimeError('Missing native service worker cache declaration')
+        updates[rel]=source
     return updates
 
 def apply(root):
