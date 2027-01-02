@@ -85,6 +85,12 @@ jobs:
         run: node tests/stock-swap-recovery.cjs
       - name: Verify actual Stock Adjustment menu rendering
         run: node tests/stock-adjustment-menu.cjs
+      - name: Verify responsive stock adjustment history and distinct icon
+        shell: pwsh
+        run: |
+          $env:STOCK_ROOT='build/web/big-brother-stock-managemenet'
+          $env:DASH_ROOT='build/web/big-brother-dashboard'
+          node tests/stock-adjustment-ui.cjs
       - name: Verify bundled Physical Stock Control and alerts
         run: python tests/test_physical_stock_control_v038.py
 
@@ -307,7 +313,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          vpk pack --packId BigBrother.Desktop --packVersion 0.3.113 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
+          vpk pack --packId BigBrother.Desktop --packVersion 0.3.114 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
           if ($LASTEXITCODE -ne 0) { throw "Windows Setup.exe packaging failed" }
           $setup = Get-ChildItem releases -Filter '*Setup.exe'
           if (-not $setup) { throw "No Windows Setup.exe produced" }

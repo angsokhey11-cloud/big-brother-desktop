@@ -428,6 +428,8 @@ def bundle() -> None:
     apply_swap_recovery(OUT)
     from stock_adjustment_menu_overlay import apply as apply_adjustment_menu
     apply_adjustment_menu(OUT)
+    from stock_adjustment_ui_overlay import apply as apply_adjustment_ui
+    apply_adjustment_ui(OUT)
     # Bank Register is pinned directly to the reviewed consolidated source in modules.lock.json.
     # Standard native URL rewriting happens before the remaining scoped overlays.
     stock = OUT / "big-brother-stock-managemenet"
