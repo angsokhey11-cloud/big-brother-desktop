@@ -81,6 +81,8 @@ jobs:
         run: node tests/stock-adjustment-permission.cjs
       - name: Test bundled V2 stock swap cost consolidation
         run: node tests/stock-swap-v2-consolidation.cjs
+      - name: Verify safe Stock Swap request recovery
+        run: node tests/stock-swap-recovery.cjs
       - name: Verify bundled Physical Stock Control and alerts
         run: python tests/test_physical_stock_control_v038.py
 
@@ -303,7 +305,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          vpk pack --packId BigBrother.Desktop --packVersion 0.3.110 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
+          vpk pack --packId BigBrother.Desktop --packVersion 0.3.111 --packDir publish --mainExe BIG-BROTHER-Desktop.exe --runtime win-x64 --channel dev --packAuthors "BIG BROTHER" --packTitle "BIG BROTHER Desktop" --framework webview2 --icon build/icon/big-brother.ico --outputDir releases --noPortable
           if ($LASTEXITCODE -ne 0) { throw "Windows Setup.exe packaging failed" }
           $setup = Get-ChildItem releases -Filter '*Setup.exe'
           if (-not $setup) { throw "No Windows Setup.exe produced" }

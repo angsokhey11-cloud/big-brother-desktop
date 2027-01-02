@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=process.env.SWAP_ROOT||path.join(__dirname,'../build/web/big-brother-stock-managemenet');
 const src=fs.readFileSync(path.join(root,'adjustment.html'),'utf8');
 const mobile=fs.readFileSync(path.join(root,'adjustment-mobile.html'),'utf8');
-assert(mobile.includes('adjustment.html?v=20270102-adjustment-permission'));
+assert(mobile.includes('adjustment.html?v=20270102-swap-recovery'));
 const elig=src.slice(src.indexOf('function swapEligible('),src.indexOf('function searchProducts('));
 const totals=src.slice(src.indexOf('function swapTotals('),src.indexOf('function setDirection('));
 const render=src.slice(src.indexOf('function renderLines('),src.indexOf('function renderRecent('));
