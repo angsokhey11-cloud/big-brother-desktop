@@ -420,6 +420,8 @@ def bundle() -> None:
 
     # Scoped damage expiry fix applied after both reviewed V2/accounting overlays.
     apply_accounting_fixes(OUT, ROOT / "config" / "damage-expiry-pins.json")
+    from swap_price_consolidation_overlay import apply as apply_swap_consolidation
+    apply_swap_consolidation(OUT)
     # Bank Register is pinned directly to the reviewed consolidated source in modules.lock.json.
     # Standard native URL rewriting happens before the remaining scoped overlays.
     stock = OUT / "big-brother-stock-managemenet"

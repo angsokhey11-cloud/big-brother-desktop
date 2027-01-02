@@ -1,6 +1,6 @@
 # Approved Desktop Development Update
 
-APPROVED_VERSION=0.3.108
+APPROVED_VERSION=0.3.109
 
 This approval is **for the internal BIG BROTHER Desktop development channel only**.
 
@@ -620,3 +620,6 @@ Scope: reviewed A/R revision only. Use actual approved/entered payment FX rate f
 
 - Owner explicitly approved Windows and native Android publication on 01-Jan-2027. Apply the verified stock default/expiry scope overlay after the V2 beginning-stock overlay; pin only the reviewed Physical Stock Control HTML and JS. Preserve accounting logic, quantities, company-wide values, history and native identity.
 - Require exact Windows main CI and PWA browser checks before publishing. Installed-device acceptance remains separate.
+
+## Approved v0.3.109 changes
+- V2 same-product-group stock swaps accept unequal positive carrying costs and conserve transferred value; legacy guard unchanged. Exact bundled regression required before release. User approved Windows, web and Android publication.
