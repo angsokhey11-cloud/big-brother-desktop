@@ -61,5 +61,16 @@ function context(kind='individual'){
  await y.read(notices.aba);await y.read(notices.aba+'\n'+notices.aba.replace('DEMO-123456','DEMO-123457'));assert(y.$('noticeStatus').textContent.includes('More than one'));await y.$('verify').onclick();assert(y.$('message').textContent.includes('Read the pasted notice first'));
  const z=context();await z.read(notices.aba.replace('Dec 30, 2026','Dec 30, 2025'));assert.equal(z.$('receivedDate').value,'2025-12-30');await z.read(notices.aba.replace('Dec 30, 2026,','Dec 30,'));assert.equal(z.$('receivedDate').value,'2026-12-30');assert(z.$('noticeStatus').textContent.includes('did not state a year'));
  z.setStatus('ACTIVE');await z.read(notices.aba);await z.$('verify').onclick();assert(z.$('message').textContent.includes('registration blocked'));assert(!z.calls.some(c=>c.name==='bb_bank_register_invoice_tx_v4'));
+ // Regression: a December notice read after Cambodian New Year belongs to the previous year.
+ FakeDate.now=()=>Date.parse('2026-12-31T17:00:00Z');
+ const rollover=context();
+ await rollover.read(notices.aba.replace('Dec 30, 2026,','Dec 31,'));
+ assert.equal(rollover.$('receivedDate').value,'2026-12-31');
+ assert(rollover.$('noticeStatus').textContent.includes('did not state a year'));
+ await rollover.read(notices.aba.replace('Dec 30, 2026,','Jan 1,'));
+ assert.equal(rollover.$('receivedDate').value,'2027-01-01');
+ await rollover.read(notices.aba.replace('Dec 30, 2026,','Dec 31, 2027,'));
+ assert.equal(rollover.$('receivedDate').value,'');
+ assert(!rollover.calls.some(c=>c.name==='bb_bank_register_invoice_tx_v4'||c.name==='bb_wallet_admin'));
  console.log('PASS: ABA, ACLEDA, Khmer KHQR, generic, alias, shared wallet, unresolved payer, ambiguity, stale fields, actual reference, incomplete notices, date year, duplicate protection and manual confirmation.');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,3 +1,3 @@
-APPROVED_VERSION=0.3.112
+APPROVED_VERSION=0.3.113
 
-Approved internal development update: restore stock adjustment menu for granted users, no inventory data or permission changes. Release only after exact main CI passes.
+Approved internal development update: Cambodia year rollover for Smart Transaction Reader; no accounting record changes and no relaxation of registration safeguards. Release only after exact main CI passes.
